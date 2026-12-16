@@ -22,7 +22,8 @@ $data = [[
     'description' => '',
     'logo' => '',
     'type' => '2',
-  ],[
+  ],
+  [
     'id' => '3',
     'displayorder' => '2',
     'name' => 'เว็บไซต์ Discuz! TH อย่างเป็นทางการ',
@@ -30,7 +31,8 @@ $data = [[
     'description' => 'กลุ่มผู้ใช้งานเว็บบอร์ดดิสคัส! ทีเอช ในประเทศไทย!',
     'logo' => 'static/image/common/logo_discuzth_88_31.gif',
     'type' => '2',
-  ],[
+  ],
+  [
     'id' => '4',
     'displayorder' => '3',
     'name' => 'Discuz! TH Official Repositories',
@@ -38,7 +40,8 @@ $data = [[
     'description' => 'ขอเชิญร่วมพัฒนา Discuz! เวอร์ชันภาษาไทยกับเราได้ที่นี่',
     'logo' => 'static/image/common/logo_discuzth_repositories_88_31.gif',
     'type' => '2',
-  ],[
+  ],
+  [
     'id' => '5',
     'displayorder' => '4',
     'name' => 'Discord Discuz! TH Community',
@@ -46,7 +49,8 @@ $data = [[
     'description' => 'แชทสด/พูดคุย/แลกเปลี่ยน พร้อมอัปเดตความเคลื่อนไหวดิสคัสภาษาไทย',
     'logo' => 'static/image/common/logo_discord_discuzth_88_31.gif',
     'type' => '2',
-  ],[
+  ],
+  [
     'id' => '6',
     'displayorder' => '5',
     'name' => 'Facebook: Discuz! TH',

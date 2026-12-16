@@ -73,7 +73,7 @@ class pay_wechat extends pay_base {
 		if($this->settings['ec_wechat_version']) {
 			return $this->v3_wechat_refund($refund_no, $trade_no, $total_amount, $refund_amount, $refund_desc);
 		} else {
-			return $this->wechat_refund($refund_no, $trade_no, $total_amount, $refund_amount, $refund_desc);
+			return ['code' => 500, 'message' => 'API v2 not support refund.'];
 		}
 	}
 
@@ -84,7 +84,7 @@ class pay_wechat extends pay_base {
 		if($this->settings['ec_wechat_version']) {
 			return $this->v3_wechat_refund_query($refund_no);
 		} else {
-			return $this->wechat_refund_status($refund_no);
+			return ['code' => 500, 'message' => 'API v2 not support refund.'];
 		}
 	}
 
@@ -140,43 +140,138 @@ class pay_wechat extends pay_base {
 	public function wechat_sign_verify() {
 		$xml = file_get_contents('php://input');
 		$data = $this->wechat_x2o($xml);
+		if(empty($this->settings['v1_key'])) {
+			return ['code' => 50009, 'data' => $data];
+		}
+		if(!is_array($data) || empty($data['sign'])) {
+			return ['code' => 50000, 'data' => $data];
+		}
 		$sign = $this->wechat_sign($this->settings['v1_key'], $data, 1);
 		if($sign != $data['sign']) {
 			return ['code' => 50001, 'data' => $data];
 		}
-		if($data['return_code'] != 'SUCCESS') {
-			return ['code' => 50002, 'data' => $data];
+		if(($data['return_code'] ?? '') != 'SUCCESS') {
+			return ['code' => 50008, 'data' => $data];
 		}
-		if($data['result_code'] != 'SUCCESS') {
-			return ['code' => 50003, 'data' => $data];
+		if(($data['result_code'] ?? '') != 'SUCCESS') {
+			return ['code' => 50007, 'data' => $data];
 		}
 		return ['code' => 200, 'data' => $data];
 	}
 
 	public function v3_wechat_sign_verify() {
-		$nonce = $_SERVER['HTTP_WECHATPAY_NONCE'];
-		$timestamp = $_SERVER['HTTP_WECHATPAY_TIMESTAMP'];
-		$serial = $_SERVER['HTTP_WECHATPAY_SERIAL'];
+		$nonce = $_SERVER['HTTP_WECHATPAY_NONCE'] ?? '';
+		$timestamp = $_SERVER['HTTP_WECHATPAY_TIMESTAMP'] ?? '';
+		$serial = $_SERVER['HTTP_WECHATPAY_SERIAL'] ?? '';
+		$signature = $_SERVER['HTTP_WECHATPAY_SIGNATURE'] ?? '';
 		$json = file_get_contents('php://input');
-		$signature = $_SERVER['HTTP_WECHATPAY_SIGNATURE'];
-
-		$serial = strtoupper(ltrim($serial, '0'));
-		$public_key = $this->settings['v3_certificates'][$serial];
-		if(!$public_key) {
-			return ['code' => 50001, 'data' => $json];
+		if($nonce === '' || $timestamp === '' || $serial === '' || $signature === '' || $json === '') {
+			return ['code' => 50000, 'data' => $json, 'serial' => $serial];
 		}
-		$signature = base64_decode($signature);
+		$public_key = $this->v3_wechat_public_key($serial);
+		if(!$public_key) {
+			
+			return [
+				'code' => 50001,
+				'data' => $json,
+				'serial' => $serial,
+				'certs' => is_array($this->settings['v3_certificates'] ?? null) ? implode(',', array_keys($this->settings['v3_certificates'])) : '',
+			];
+		}
 		$signstr = $timestamp."\n".$nonce."\n".$json."\n";
-		if(!openssl_verify($signstr, $signature, $public_key, 'sha256WithRSAEncryption')) {
-			return ['code' => 50002, 'data' => $json];
+		if(openssl_verify($signstr, base64_decode($signature), $public_key, 'sha256WithRSAEncryption') !== 1) {
+			return ['code' => 50001, 'data' => $json, 'serial' => $serial];
 		}
 		$resource = json_decode($json, true);
-		if($resource['event_type'] != 'TRANSACTION.SUCCESS') {
-			return ['code' => 50003, 'data' => $resource];
+		if(!is_array($resource) || empty($resource['event_type'])) {
+			return ['code' => 50008, 'data' => $json, 'serial' => $serial];
 		}
-		$resource = $resource['resource'];
-		$data = $this->v3_wechat_decrypt2string($resource['associated_data'], $resource['nonce'], $resource['ciphertext']);
+		if($resource['event_type'] != 'TRANSACTION.SUCCESS') {
+			
+			return ['code' => 200, 'data' => '', 'ignored' => true, 'event_type' => $resource['event_type']];
+		}
+		$resource = $resource['resource'] ?? [];
+		$data = $this->v3_wechat_decrypt2string($resource['associated_data'] ?? '', $resource['nonce'] ?? '', $resource['ciphertext'] ?? '');
+		if(!$data) {
+			return ['code' => 50006, 'data' => $json, 'serial' => $serial];
+		}
 		return ['code' => 200, 'data' => $data];
+	}
+
+	
+	private function v3_wechat_public_key($serial) {
+		$serial = strtoupper(trim($serial));
+		if($serial === '') {
+			return '';
+		}
+		$publickeyid = strtoupper(trim($this->settings['v3_public_key_id'] ?? ''));
+		if(!empty($this->settings['v3_public_key']) && ($publickeyid === '' || $publickeyid === $serial)) {
+			$public_key = self::wechat_pem_format($this->settings['v3_public_key']);
+			if($public_key) {
+				return $public_key;
+			}
+		}
+		$public_key = $this->v3_wechat_certificate_find($serial);
+		if($public_key) {
+			return $public_key;
+		}
+		$this->v3_wechat_certificates_refresh();
+		return $this->v3_wechat_certificate_find($serial);
+	}
+
+	private function v3_wechat_certificate_find($serial) {
+		$certificates = is_array($this->settings['v3_certificates'] ?? null) ? $this->settings['v3_certificates'] : [];
+		if(empty($certificates)) {
+			return '';
+		}
+		if(!empty($certificates[$serial])) {
+			return $certificates[$serial];
+		}
+		
+		$normalized = strtoupper(ltrim($serial, '0'));
+		foreach($certificates as $k => $v) {
+			if(strtoupper(ltrim($k, '0')) === $normalized) {
+				return $v;
+			}
+		}
+		return '';
+	}
+
+	
+	private function v3_wechat_certificates_refresh() {
+		$lasttime = intval($this->settings['v3_certificates_time'] ?? 0);
+		if($lasttime && TIMESTAMP - $lasttime < 3600) {
+			return false;
+		}
+		$result = $this->v3_wechat_certificates();
+		$save = ['v3_certificates_time' => TIMESTAMP];
+		if($result['code'] == 200 && !empty($result['data'])) {
+			$save['v3_certificates'] = $result['data'];
+		}
+		$settings = table_common_setting::t()->fetch_setting('ec_wechat', true);
+		$settings = is_array($settings) ? array_filter($settings, 'is_string', ARRAY_FILTER_USE_KEY) : [];
+		table_common_setting::t()->update_setting('ec_wechat', array_merge($settings, $save));
+		$this->settings = array_merge((array)$this->settings, $save);
+		if(empty($save['v3_certificates'])) {
+			payment::notifylog('wechat', 0, 50005, '', ['detail' => 'platform certificates refresh failed', 'response' => $result['response'] ?? '']);
+		}
+		return !empty($save['v3_certificates']);
+	}
+
+	private static function wechat_pem_format($pem) {
+		$pem = trim(str_replace(["\r\n", "\r", '\\n'], ["\n", "\n", "\n"], (string)$pem));
+		if($pem === '') {
+			return '';
+		}
+		if(!str_contains($pem, '-----BEGIN')) {
+			
+			$body = preg_replace('/\s+/', '', $pem);
+			if($body === '') {
+				return '';
+			}
+			$pem = "-----BEGIN PUBLIC KEY-----\n".chunk_split($body, 64, "\n")."-----END PUBLIC KEY-----";
+		}
+		return $pem;
 	}
 
 	public function v3_wechat_support() {
@@ -194,10 +289,10 @@ class pay_wechat extends pay_base {
 	public function v3_wechat_certificates() {
 		global $_G;
 		$api = SDK_WEIXIN_PAY_V3_CERTIFICATES;
-		$res = $this->v3_wechat_request_json($api, '', 'GET');
-		$res = json_decode($res, true);
+		$raw = $this->v3_wechat_request_json($api, '', 'GET');
+		$res = json_decode($raw, true);
 		$list = [];
-		if($res['data']) {
+		if(!empty($res['data'])) {
 			foreach($res['data'] as $item) {
 				$serial_no = $item['serial_no'];
 				$item = $item['encrypt_certificate'];
@@ -205,7 +300,8 @@ class pay_wechat extends pay_base {
 				$list[$serial_no] = $data;
 			}
 		}
-		return ['code' => 200, 'data' => $list];
+		
+		return ['code' => 200, 'data' => $list, 'response' => $list ? '' : substr((string)$raw, 0, 300)];
 	}
 
 	protected function enable() {
@@ -348,7 +444,7 @@ class pay_wechat extends pay_base {
 			$order['subject'] = diconv($order['subject'], $_G['charset'], 'UTF-8');
 			$order['description'] = diconv($order['description'], $_G['charset'], 'UTF-8');
 		}
-		$data = ['appid' => $this->settings['appid'], 'mchid' => $this->settings['mch_id'], 'description' => $order['subject'].': '.$order['description'], 'out_trade_no' => $order['out_biz_no'], 'notify_url' => $this->notify_url, 'amount' => ['total' => intval($order['amount']), 'currency' => 'CNY'], 'scene_info' => ['payer_client_ip' => $_G['clientip'], 'h5_info' => ['type' => checkmobile()]]];
+		$data = ['appid' => $this->settings['appid'], 'mchid' => $this->settings['mch_id'], 'description' => $order['subject'].': '.$order['description'], 'out_trade_no' => $order['out_biz_no'], 'notify_url' => $this->notify_url, 'amount' => ['total' => intval($order['amount']), 'currency' => 'CNY'], 'scene_info' => ['payer_client_ip' => $_G['clientip'], 'h5_info' => ['type' => 'Wap']]];
 
 		$api = SDK_WEIXIN_PAY_V3_TRANSACTIONS_H5;
 		$res = $this->v3_wechat_request_json($api, json_encode($data));
@@ -371,7 +467,7 @@ class pay_wechat extends pay_base {
 		}
 		$data = ['appid' => $this->settings['appid'], 'mchid' => $this->settings['mch_id'], 'description' => $order['subject'].': '.$order['description'], 'out_trade_no' => $order['out_biz_no'], 'notify_url' => $this->notify_url, 'amount' => ['total' => intval($order['amount']), 'currency' => 'CNY'], 'payer' => ['openid' => $openid]];
 
-		$api = SDK_WEIXIN_PAY_V3_TRANSACTIONS_H5;
+		$api = SDK_WEIXIN_PAY_V3_TRANSACTIONS_JSAPI;
 		$res = $this->v3_wechat_request_json($api, json_encode($data));
 		$res = json_decode($res, true);
 		if($res['prepay_id']) {
@@ -414,7 +510,7 @@ class pay_wechat extends pay_base {
 		$res = json_decode($res, true);
 		if($res['status'] == 'SUCCESS') {
 			return ['code' => 200, 'data' => ['refund_time' => strtotime($res['success_time'])]];
-		} elseif($res['status']) {
+		} elseif($res['status'] == 'PROCESSING') {
 			return ['code' => 201, 'message' => $res['status']];
 		} elseif($res['status']) {
 			return ['code' => 500, 'message' => $res['status']];
@@ -433,7 +529,7 @@ class pay_wechat extends pay_base {
 		$res = json_decode($res, true);
 		if($res['status'] == 'SUCCESS') {
 			return ['code' => 200, 'data' => ['refund_time' => strtotime($res['success_time'])]];
-		} elseif($res['status']) {
+		} elseif($res['status'] == 'PROCESSING') {
 			return ['code' => 201, 'message' => $res['status']];
 		} elseif($res['status']) {
 			return ['code' => 500, 'message' => $res['status']];
@@ -455,11 +551,18 @@ class pay_wechat extends pay_base {
 	}
 
 	private function wechat_x2o($xml) {
+		if(!is_string($xml) || trim($xml) === '') {
+			return [];
+		}
 		if(function_exists('libxml_disable_entity_loader')) {
 			libxml_disable_entity_loader(true);
 		}
-		$data = json_decode(json_encode(simplexml_load_string($xml, 'SimpleXMLElement', LIBXML_NOCDATA)), true);
-		return $data;
+		$xmlobj = @simplexml_load_string($xml, 'SimpleXMLElement', LIBXML_NOCDATA);
+		if(!$xmlobj) {
+			return [];
+		}
+		$data = json_decode(json_encode($xmlobj), true);
+		return is_array($data) ? $data : [];
 	}
 
 	private function wechat_sign($token, $data, $sign = 0) {
@@ -487,7 +590,8 @@ class pay_wechat extends pay_base {
 	}
 
 	private function v3_wechat_jsapi_authorization($data) {
-		$message = $data['appId']."\n".$data['timeStamp']."\n".$data['nonceStr']."\n".$data['package'];
+		
+		$message = $data['appId']."\n".$data['timeStamp']."\n".$data['nonceStr']."\n".$data['package']."\n";
 		openssl_sign($message, $sign, $this->settings['v3_private_key'], 'sha256WithRSAEncryption');
 		$sign = base64_encode($sign);
 		return $sign;
@@ -558,15 +662,23 @@ class pay_wechat extends pay_base {
 	}
 
 	private function v3_wechat_request_json($api, $json = '', $method = 'POST') {
+		$header = [
+			'Accept' => 'application/json',
+			'Authorization' => 'WECHATPAY2-SHA256-RSA2048 '.$this->v3_wechat_authorization($api, $method, $json)
+		];
+		if(!empty($this->settings['v3_public_key_id'])) {
+			
+			$header['Wechatpay-Serial'] = $this->settings['v3_public_key_id'];
+		}
 		$client = filesock::open([
 			'url' => $api,
 			'method' => $method,
 			'rawdata' => $json,
 			'encodetype' => 'JSON',
-			'header' => [
-				'Accept' => 'application/json',
-				'Authorization' => 'WECHATPAY2-SHA256-RSA2048 '.$this->v3_wechat_authorization($api, $method, $json)
-			]
+			
+			
+			'failonerror' => false,
+			'header' => $header
 		]);
 		$data = $client->request();
 		if(!$data) {
@@ -577,7 +689,7 @@ class pay_wechat extends pay_base {
 
 	private function wechat_device() {
 		$useragent = $_SERVER['HTTP_USER_AGENT'];
-		if(str_contains($useragent, 'MicroMessenger')) {
+		if(weixin::in_event()) {
 			return 'wechat';
 		} else {
 			return checkmobile();

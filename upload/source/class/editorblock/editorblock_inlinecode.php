@@ -13,14 +13,14 @@ if(!defined('IN_DISCUZ')) {
 class editorblock_inlinecode {
 
 	var $version = '1.0.1';
-	var $name = 'โค้ดในแถว';
+	var $name = 'name';
 	var $available = 1; 
 	var $columns = 1; 
 	var $global_css = 1; 
 	var $identifier = 'inlinecode';
-	var $description = 'โค้ดในแถว';
+	var $description = 'description';
 	var $filename = 'inline-code';
-	var $copyright = '<a href="https://addon.dismall.com/developer-32563.html" target="_blank">Yunnuo</a>';
+	var $copyright = '<a href="https://addon.dismall.com/developer-32563.html" target="_blank">云诺</a>';
 	var $type = '0'; 
 
 	function __construct() {

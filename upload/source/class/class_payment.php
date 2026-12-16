@@ -39,18 +39,68 @@ class payment {
 		$param['enable'] = 1;
 		$channels[$channel] = $param;
 		table_common_setting::t()->update_setting('payment_channels', $channels);
+		self::cron_sync();
 	}
 
 	public static function channels_switch($channel, $boolean) {
 		$channels = self::channels_setting();
 		$channels[$channel]['enable'] = $boolean;
 		table_common_setting::t()->update_setting('payment_channels', $channels);
+		self::cron_sync();
 	}
 
 	public static function channels_delete($channel) {
 		$channels = self::channels_setting();
 		unset($channels[$channel]);
 		table_common_setting::t()->update_setting('payment_channels', $channels);
+		self::cron_sync();
+	}
+
+	
+	public static function cron_sync() {
+		$filename = 'cron_payment_check.php';
+		$cronid = table_common_cron::t()->get_cronid_by_filename($filename);
+		if(self::enable()) {
+			if(!$cronid) {
+				$name = '支付订单对账';
+				if(defined('IN_ADMINCP')) {
+					$langname = lang('admincp', 'ec_payment_check_cron');
+					if($langname && $langname != 'ec_payment_check_cron') {
+						$name = $langname;
+					}
+				}
+				table_common_cron::t()->insert([
+					'available' => 1,
+					'type' => 'system',
+					'name' => $name,
+					'filename' => $filename,
+					'lastrun' => 0,
+					'nextrun' => TIMESTAMP + 600,
+					'weekday' => -1,
+					'day' => -1,
+					'hour' => -1,
+					'minute' => "0\t10\t20\t30\t40\t50",
+				]);
+				return self::cron_reset_nextrun();
+			}
+			$cron = table_common_cron::t()->fetch($cronid);
+			if($cron && !$cron['available']) {
+				table_common_cron::t()->update($cronid, ['available' => 1, 'nextrun' => TIMESTAMP + 600]);
+				return self::cron_reset_nextrun();
+			}
+		} elseif($cronid) {
+			$cron = table_common_cron::t()->fetch($cronid);
+			if($cron && $cron['available']) {
+				table_common_cron::t()->update($cronid, ['available' => 0]);
+			}
+		}
+		return false;
+	}
+
+	
+	private static function cron_reset_nextrun() {
+		savecache('cronnextrun', TIMESTAMP);
+		return true;
 	}
 
 	public static function channels_setting() {
@@ -155,7 +205,7 @@ class payment {
 			} else {
 				$error = 50003;
 			}
-			self::paymentlog($channel, 0, 0, 0, $error, ['out_biz_no' => $out_biz_no, 'trade_no' => $trade_no]);
+			self::notifylog($channel, 0, $error, $out_biz_no, ['trade_no' => $trade_no], is_array($order) ? $order : []);
 			return true;
 		}
 
@@ -168,9 +218,62 @@ class payment {
 		if($status) {
 			self::retry_callback_order($order);
 		} else {
-			self::paymentlog($channel, 0, $order['uid'], $order['id'], 50004, ['out_biz_no' => $out_biz_no, 'trade_no' => $trade_no]);
+			self::notifylog($channel, 0, 50004, $out_biz_no, ['trade_no' => $trade_no], $order);
 		}
 		return true;
+	}
+
+	
+	public static function notifylog($channel, $status, $error, $out_biz_no = '', $data = [], $order = null) {
+		if($order === null) {
+			$order = $out_biz_no ? table_common_payment_order::t()->fetch_by_biz_no($out_biz_no) : [];
+		}
+		$logdata = array_merge(['out_biz_no' => $out_biz_no], is_array($data) ? $data : ['detail' => $data]);
+		self::paymentlog($channel, $status ? 1 : 0, (int)($order['uid'] ?? 0), (int)($order['id'] ?? 0), intval($error), self::notifylog_filter($logdata));
+	}
+
+	
+	public static function finish_order_notify($channel, $out_biz_no, $trade_no, $payment_time, $data = []) {
+		$order = $out_biz_no ? table_common_payment_order::t()->fetch_by_biz_no($out_biz_no) : [];
+		
+		
+		if($order && !empty($order['channel']) && $order['channel'] != $channel) {
+			self::notifylog($channel, 0, 50011, $out_biz_no, array_merge([
+				'trade_no' => $trade_no,
+				'order_channel' => $order['channel'],
+			], is_array($data) ? $data : []), $order);
+			
+			return true;
+		}
+		$unpaid = $order && empty($order['status']);
+		$is_success = self::finish_order($channel, $out_biz_no, $trade_no, $payment_time);
+		if($unpaid) {
+			$order = table_common_payment_order::t()->fetch_by_biz_no($out_biz_no);
+			if(!empty($order['status'])) {
+				self::notifylog($channel, 1, 0, $out_biz_no, array_merge([
+					'trade_no' => $trade_no,
+					'payment_time' => $payment_time ? dgmdate($payment_time, 'Y-m-d H:i:s') : ''
+				], is_array($data) ? $data : []), $order);
+			}
+		}
+		return $is_success;
+	}
+
+	private static function notifylog_filter($data) {
+		array_walk_recursive($data, function (&$v) {
+			if(!is_scalar($v) || is_bool($v)) {
+				$v = is_bool($v) ? intval($v) : '';
+				return;
+			}
+			$v = (string)$v;
+			if(strlen($v) > 500) {
+				$v = substr($v, 0, 500).'...';
+			}
+		});
+		
+		
+		$json = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+		return $json === false ? '{"detail":"encode failed"}' : $json;
 	}
 
 	public static function retry_callback_order($order) {
@@ -259,6 +362,11 @@ class payment {
 				'status' => 2,
 				'refund_time' => $result['data']['refund_time']
 			]);
+		} elseif($result['code'] == 201) {
+			table_common_payment_refund::t()->update_refund_by_no($refund_no, [
+				'status' => -1,
+				'error' => $result['message']
+			]);
 		} else {
 			table_common_payment_refund::t()->update_refund_by_no($refund_no, [
 				'status' => 2,
@@ -287,6 +395,7 @@ class payment {
 		if($result['code'] == 200) {
 			table_common_payment_refund::t()->update_refund_by_no($refund_no, [
 				'status' => 2,
+				'error' => '',
 				'refund_time' => $result['data']['refund_time']
 			]);
 		} else {

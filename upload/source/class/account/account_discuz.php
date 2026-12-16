@@ -9,7 +9,13 @@
 if(!defined('IN_DISCUZ')) {
 	exit('Access Denied');
 }
+
 class account_discuz extends account_base {
+
+	const aType = account::aType_discuz;
+	const iconId = 'icon-discuz';
+
+	public bool $interface_noAutoAvatar = true;
 
 	public bool $interface_loginAuto = false;
 
@@ -71,12 +77,14 @@ class account_discuz extends account_base {
 
 		$ret = $this->_request('/authtoken', array('authtoken' => $authtoken));
 		if(!$ret || $ret['ret'] > 0) {
+			account_base::error_logger('discuz login failed: /authtoken ret='.($ret['ret'] ?? 'null'));
 			showmessage('account_api_error', '', ['message' => ': '.$ret['ret'].', /authtoken']);
 		}
 
 		
 		$ret = $this->_request('/profile', array('uid' => $ret['data']['uid']));
 		if(!$ret || $ret['ret'] > 0) {
+			account_base::error_logger('discuz login failed: /profile ret='.($ret['ret'] ?? 'null'));
 			showmessage('account_api_error', '', ['message' => ': '.$ret['ret'].', /profile']);
 		}
 
@@ -100,7 +108,7 @@ class account_discuz extends account_base {
 					showmessage('register_disable');
 				}
 				dsetcookie('accountUDAuth', authcode(serialize($paramBase), 'ENCODE'), 3600);
-				dheader('Location: '.$_G['siteurl'].'member.php?mod=register&fromAccount='.formhash());
+				dheader('Location: '.$_G['siteurl'].'member.php?mod='.$_G['setting']['regname'].'&fromAccount='.formhash());
 			}
 
 			$username = $ret['data']['user']['username'];
@@ -115,7 +123,7 @@ class account_discuz extends account_base {
 				if($msg == 'profile_username_duplicate' || $msg == 'profile_email_duplicate') {
 					dsetcookie('accountUDAuth', authcode(serialize($paramBase), 'ENCODE'), 3600);
 					dsetcookie('accountHeadImg', $userInfo['figureurl_2'], 3600);
-					dheader('Location: '.$_G['siteurl'].'member.php?mod=register');
+					dheader('Location: '.$_G['siteurl'].'member.php?mod='.$_G['setting']['regname']);
 				}
 				showmessage($msg);
 			}

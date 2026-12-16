@@ -16,7 +16,10 @@ function build_cache_admincp_menu() {
 	$subperms = [];
 	foreach(table_common_admincp_menu_platform::t()->fetch_all_data() as $data) {
 		$menuData = dunserialize($data['menu']);
-		foreach($menuData['menu'] as $topmenu => $submenu) {
+		if(!empty($menuData['custom']) && is_array($menuData['custom'])) {
+			$menuData = $menuData['custom'];
+		}
+		foreach((array)($menuData['menu'] ?? []) as $topmenu => $submenu) {
 			foreach($submenu as $row) {
 				if(!empty($row[5])) {
 					foreach($row[5] as $perm) {
@@ -28,6 +31,8 @@ function build_cache_admincp_menu() {
 	}
 
 	$_G['cache']['admin']['subperms'] = $subperms;
+	
+	menu::platform_refresh();
 	savecache('admin', $_G['cache']['admin']);
 }
 

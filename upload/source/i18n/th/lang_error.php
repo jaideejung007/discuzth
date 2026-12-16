@@ -36,7 +36,7 @@ $lang =
 	'suggestion' => 'แนะนำให้คุณลองรีเฟรชหน้าเว็บ หรือปิดหน้าต่างเบราว์เซอร์ทั้งหมดแล้วลองดำเนินการใหม่อีกครั้ง',
 	'suggestion_user' => 'หากยังไม่สามารถแก้ไขได้ โปรดแจ้งปัญหานี้ให้ผู้ดูแลระบบทราบพร้อมระบุ BackTraceID เพื่อความรวดเร็วในการตรวจสอบครับ',
 	'suggestion_plugin' => 'แนะนำให้คุณลองปิดปลั๊กอิน <span class="guess">{guess}</span> ในศูนย์จัดการระบบ หากปัญหาหายไปหลังจากปิดปลั๊กอิน โปรดติดต่อผู้พัฒนาปลั๊กอินดังกล่าวพร้อมแนบภาพหน้าจอเพื่อขอความช่วยเหลือ',
-	'suggestion_admin' => 'หากยังไม่สามารถแก้ไขได้ โปรดเตรียมภาพหน้าจอที่ครบถ้วนเพื่อขอความช่วยเหลือผ่านทาง <a href="https://www.dismall.com/" target="_blank">เว็บบอร์ดทางการของ Discuz!</a> หรือ <a href="https://gitee.com/discuz/DiscuzX/issues" target="_blank">ส่ง Issue</a> ใน Git repository หลักของเราครับ',
+	'suggestion_admin' => 'หากยังไม่สามารถแก้ไขได้ โปรดเตรียมภาพหน้าจอที่ครบถ้วนเพื่อขอความช่วยเหลือผ่านทาง <a href="https://www.dismall.com/?form=discuz_error" target="_blank">เว็บบอร์ดทางการ Discuz!</a>, <a href="https://chat.discuz.vip/?group=pay" target="_blank">บริการแบบมีค่าใช้จ่ายของ Discuz!</a> หรือส่ง <a href="https://gitee.com/discuz/DiscuzX/issues" target="_blank">รายงานปัญหา (Issue)</a> ให้เราที่ Git ทางการ',
 
 	'file_upload_error_-101' => 'อัปโหลดไม่สำเร็จ! ไม่พบไฟล์หรือไฟล์ไม่ถูกต้อง โปรดลองใหม่อีกครั้ง',
 	'file_upload_error_-102' => 'อัปโหลดไม่สำเร็จ! ไฟล์ไม่ใช่ประเภทรูปภาพ โปรดลองใหม่อีกครั้ง',

@@ -19,6 +19,6 @@ $lang = [
 	'friend_group_5' => 'เพื่อนร่วมงาน',
 	'friend_group_6' => 'เพื่อนร่วมชั้น',
 	'friend_group_7' => 'ไม่รู้จัก',
-	'friend_group_more' => 'กำหนดเอง {num}',
+	'friend_group_more' => 'กำหนดเอง {num}'
 ];
 

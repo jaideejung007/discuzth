@@ -162,6 +162,8 @@ $lang =
 
 	'comment_add' => '{actor} ได้ให้เรตติ้งความคิดเห็นในโพสต์ที่คุณเคยเขียนไว้ในกระทู้ <a href="forum.php?mod=viewthread&tid={tid}" target="_blank">{subject}</a> &nbsp; <a href="forum.php?mod=redirect&goto=findpost&pid={pid}&ptid={tid}" target="_blank" class="lit">เข้าชม &rsaquo;</a>',
 
+	'comment_reply' => '{actor} ตอบกลับความคิดเห็นแทรกของคุณในกระทู้ <a href="forum.php?mod=viewthread&tid={tid}" target="_blank">{subject}</a> &nbsp; <a href="forum.php?mod=redirect&goto=findpost&pid={pid}&ptid={tid}" target="_blank" class="lit">ดูเพิ่มเติม &rsaquo;</a>',
+
 	'reppost_noticeauthor' => '{actor} ได้ตอบกลับโพสต์ของคุณในกระทู้ <a href="forum.php?mod=redirect&goto=findpost&ptid={tid}&pid={pid}" target="_blank">{subject}</a> &nbsp; <a href="forum.php?mod=redirect&goto=findpost&pid={pid}&ptid={tid}" target="_blank" class="lit">เข้าชม</a>',
 
 	'task_reward_credit' => 'ยินดีด้วยครับ คุณทำภารกิจสำเร็จ: <a href="home.php?mod=task&do=view&id={taskid}" target="_blank">{name}</a> ได้รับเครดิตรางวัล {creditbonus} &nbsp; <a href="home.php?mod=spacecp&ac=credit&op=base" target="_blank" class="lit">ดูเครดิตของฉัน &rsaquo;</a></p>',

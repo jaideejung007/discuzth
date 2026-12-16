@@ -9,7 +9,12 @@
 if(!defined('IN_DISCUZ')) {
 	exit('Access Denied');
 }
+
 class account_wechat extends account_base {
+
+	const aType = account::aType_wechatOpenid;
+	const iconId = 'icon-weixin';
+
 	private array $token = [];
 	private string $code = '';
 
@@ -29,7 +34,7 @@ class account_wechat extends account_base {
 	}
 
 	public function inEnv() {
-		return isset($_SERVER['HTTP_USER_AGENT']) && strpos($_SERVER['HTTP_USER_AGENT'], 'MicroMessenger') && !strpos($_SERVER['HTTP_USER_AGENT'], 'wxwork');
+		return weixin::in_event();
 	}
 
 	public function hideInCp() {
@@ -42,10 +47,9 @@ class account_wechat extends account_base {
 		$referer = $referer ?? account::referer();
 
 		if($this->inEnv()) {
-			list($authcode, $code) = $this->getAuthCode();
 			$query_data = [
 				'appid' => $this->conf['appId'],
-				'redirect_uri' => $this->conf['callbackUrl'].(str_contains($this->conf['callbackUrl'], '?') ? '&' : '?').'authcode='.rawurlencode(substr($authcode.'&referer_url='.rawurlencode($referer), 0)),
+				'redirect_uri' => $this->conf['callbackUrl'].(str_contains($this->conf['callbackUrl'], '?') ? '&' : '?').'referer_url='.rawurlencode($referer),
 			];
 			$url = (new wechat_user(''))->getAuthUrl($query_data);
 		} else {
@@ -172,9 +176,11 @@ class account_wechat extends account_base {
 		
 		$userInfo = $user->getAuthUser();
 		if(!$userInfo) {
+			account_base::error_logger('wechat login failed: empty userinfo');
 			dheader('Location: '.(!empty($_GET['referer_url']) ? $_GET['referer_url'] : $_G['siteurl']), true, 302);
 		}
 		if(!$userInfo['success']) {
+			account_base::error_logger('wechat login failed: '.$userInfo['errmsg']);
 			showmessage($userInfo['errmsg']);
 		}
 
@@ -225,7 +231,7 @@ class account_wechat extends account_base {
 					showmessage('register_disable');
 				}
 				dsetcookie('accountUDAuth', authcode(serialize($paramBase), 'ENCODE'), 3600);
-				dheader('Location: '.$_G['siteurl'].'member.php?mod=register&fromAccount='.formhash());
+				dheader('Location: '.$_G['siteurl'].'member.php?mod='.$_G['setting']['regname'].'&fromAccount='.formhash());
 			}
 
 			$username = $userInfo['nickname'];
@@ -242,7 +248,7 @@ class account_wechat extends account_base {
 				if(in_array($msg, ['profile_username_illegal', 'profile_username_protect', 'profile_username_duplicate', 'profile_email_illegal', 'profile_email_domain_illegal', 'profile_email_duplicate'])) {
 					dsetcookie('accountUDAuth', authcode(serialize($paramBase), 'ENCODE'), 3600);
 					dsetcookie('accountHeadImg', $userInfo['headimgurl'], 3600);
-					dheader('Location: '.$_G['siteurl'].'member.php?mod=register&fromAccount='.formhash());
+					dheader('Location: '.$_G['siteurl'].'member.php?mod='.$_G['setting']['regname'].'&fromAccount='.formhash());
 				}
 				showmessage($msg);
 			}
@@ -271,7 +277,7 @@ class account_wechat extends account_base {
 		} else {
 			if(!$authcode && $_G['uid']) {
 				showmessage('account_bind_other_exists', (!empty($_GET['referer_url']) ? $_GET['referer_url'] : $_G['siteurl']));
-			} elseif ($authcode && $account->getUid() > 0 && $_G['uid'] && $account->getUid() != $_G['uid']) {
+			} elseif($authcode && $account->getUid() > 0 && $_G['uid'] && $account->getUid() != $_G['uid']) {
 				showmessage('account_bind_other_exists', 'home.php?mod=spacecp&ac=account');
 			} else {
 				$account->userLogin();

@@ -12,6 +12,15 @@ if(!defined('IN_DISCUZ')) {
 
 class menu {
 
+	const defaultLogo = '<a href="{ADMINSCRIPT}?frames=yes&action=index" class="logo"><img src="static/image/admincp/logo.svg" alt="Discuz! Administrator\'s Control Panel"></a>';
+
+	const defaultNavbar = '
+<form name="search" method="post" autocomplete="off" action="{ADMINSCRIPT}?action=search" target="main">
+	<input type="text" name="keywords" value="" class="txt" required>
+	<button type="submit" name="searchsubmit" value="yes" class="btn"></button>
+</form>
+';
+
 	const newTemplate = '<?xml version="1.0" encoding="ISO-8859-1"?>
 <root>
 	<name><![CDATA[แพลตฟอร์มใหม่]]></name>
@@ -147,10 +156,90 @@ class menu {
 		return $menuData;
 	}
 
+	
+	private static function fixdefault(&$menuData) {
+		if(empty($menuData['logo']) || (stripos($menuData['logo'], '<img') === false && stripos($menuData['logo'], '<svg') === false)) {
+			$menuData['logo'] = self::defaultLogo;
+		}
+		if(empty($menuData['navbar'])) {
+			$menuData['navbar'] = self::defaultNavbar;
+		}
+	}
+
+	
+	
+	
+	
+	
+	public static function platform_refresh() {
+		global $_G;
+
+		$cache = is_array($_G['cache']['admin'] ?? null) ? $_G['cache']['admin'] : [];
+		$platforms = [];
+		foreach(table_common_admincp_menu_platform::t()->fetch_all_data() as $platform => $row) {
+			$menuData = dunserialize($row['menu']);
+			if(!empty($menuData['custom']) && is_array($menuData['custom'])) {
+				$menuData = $menuData['custom'];
+			}
+			if(!is_array($menuData) || empty($menuData['menu'])) {
+				continue;
+			}
+			unset($menuData['custom']);
+			self::fixdefault($menuData);
+			if(empty($menuData['name'])) {
+				$menuData['name'] = !empty($menuData['title']) ? $menuData['title'] : $platform;
+			}
+			$platforms[$platform] = $menuData;
+		}
+		
+		if(isset($platforms['system'])) {
+			$system = $platforms['system'];
+			unset($platforms['system']);
+			$platforms = ['system' => $system] + $platforms;
+		}
+
+		
+		if(isset($cache['platform']) && is_array($cache['platform']) && $cache['platform'] === $platforms) {
+			return $platforms;
+		}
+		
+		if(!isset($cache['platform'])) {
+			$stored = table_common_syscache::t()->fetch_syscache('admin');
+			if(is_array($stored)) {
+				$cache += $stored;
+			}
+		}
+		$cache['platform'] = $platforms;
+		$_G['cache']['admin'] = $cache;
+		savecache('admin', $cache);
+		return $platforms;
+	}
+
+	
+	public static function platform_cache_broken() {
+		global $_G;
+
+		$platforms = $_G['cache']['admin']['platform'] ?? null;
+		if(!is_array($platforms)) {
+			return true;
+		}
+		foreach($platforms as $platform_data) {
+			if(!is_array($platform_data) || empty($platform_data['name']) || empty($platform_data['menu'])) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	public static function platform_add($platform, $data, $isarray = false) {
 		global $_G;
 
 		$menuData = !$isarray ? self::menu2array($data) : $data;
+		if(!empty($menuData['custom'])) {
+			self::fixdefault($menuData['custom']);
+		} else {
+			self::fixdefault($menuData);
+		}
 		table_common_admincp_menu_platform::t()->insert([
 			'platform' => $platform,
 			'menu' => serialize($menuData)
@@ -161,8 +250,7 @@ class menu {
 			unset($menuData['custom']);
 		}
 
-		$_G['cache']['admin']['platform'][$platform] = $menuData;
-		savecache('admin', $_G['cache']['admin']);
+		self::platform_refresh();
 		if($platform != 'system') {
 			echo "<script type=\"text/javascript\">top.addplatform('$platform', '{$menuData['name']}')</script>";
 		}
@@ -173,12 +261,9 @@ class menu {
 			return;
 		}
 
-		global $_G;
-
 		table_common_admincp_menu_platform::t()->delete($platform);
 
-		unset($_G['cache']['admin']['platform'][$platform]);
-		savecache('admin', $_G['cache']['admin']);
+		self::platform_refresh();
 		echo "<script type=\"text/javascript\">top.removeplatform('$platform')</script>";
 	}
 

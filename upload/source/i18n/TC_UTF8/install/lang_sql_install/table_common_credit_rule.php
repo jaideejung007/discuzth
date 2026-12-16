@@ -5,6 +5,7 @@
  * This is NOT a freeware, use is subject to license terms
  * https://license.discuz.vip
  */
+
 $data = [[
     'rid' => '1',
     'rulename' => '發表主題',
@@ -92,7 +93,7 @@ $data = [[
     'fids' => '',
   ],[
     'rid' => '6',
-    'rulename' => '發短消息',
+    'rulename' => '發短訊',
     'action' => 'sendpm',
     'cycletype' => '4',
     'cycletime' => '0',
@@ -109,7 +110,7 @@ $data = [[
     'fids' => '',
   ],[
     'rid' => '7',
-    'rulename' => '搜索',
+    'rulename' => '搜尋',
     'action' => 'search',
     'cycletype' => '4',
     'cycletime' => '0',
@@ -194,7 +195,7 @@ $data = [[
     'fids' => '',
   ],[
     'rid' => '12',
-    'rulename' => '設置頭像',
+    'rulename' => '設定頭像',
     'action' => 'setavatar',
     'cycletype' => '0',
     'cycletime' => '0',
@@ -228,7 +229,7 @@ $data = [[
     'fids' => '',
   ],[
     'rid' => '15',
-    'rulename' => '每天登錄',
+    'rulename' => '每天登入',
     'action' => 'daylogin',
     'cycletype' => '1',
     'cycletime' => '0',
@@ -466,7 +467,7 @@ $data = [[
     'fids' => '',
   ],[
     'rid' => '31',
-    'rulename' => '淘專輯被訂閲',
+    'rulename' => '淘專輯被訂閱',
     'action' => 'followedcollection',
     'cycletype' => '1',
     'cycletime' => '0',

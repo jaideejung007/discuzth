@@ -13,13 +13,13 @@ if(!defined('IN_DISCUZ')) {
 class editorblock_codeflask {
 
 	var $version = '1.0.8';
-	var $name = 'โค้ด';
+	var $name = 'name';
 	var $available = 1; 
 	var $columns = 1; 
 	var $identifier = 'codeflask';
-	var $description = 'บล็อกโค้ด';
+	var $description = 'description';
 	var $filename = 'codeflask';
-	var $copyright = '<a href="https://addon.dismall.com/developer-32563.html" target="_blank">Yunnuo</a>';
+	var $copyright = '<a href="https://addon.dismall.com/developer-32563.html" target="_blank">云诺</a>';
 	var $type = '0'; 
 
 	function __construct() {

@@ -270,9 +270,9 @@ class discuz_application extends discuz_base {
 			if(!empty($this->var['config']['memory']['redis'])) {
 				$m->init($this->var['config']['memory']['redis']);
 				if($m->enable) {
-					$data = unserialize($m->get('rToken_'.$_COOKIE['token']));
+					$data = dunserialize($m->get('rToken_'.$_COOKIE['token']));
 					if(is_array($data) && !empty($data['_session'])) {
-						$cookies = unserialize(base64_decode($data['_session']));
+						$cookies = dunserialize(base64_decode($data['_session']));
 						if(is_array($cookies)
 							&& !empty($cookies[$this->config['cookie']['cookiepre'].'auth'])
 							&& !empty($cookies[$this->config['cookie']['cookiepre'].'saltkey'])) {
@@ -597,7 +597,7 @@ class discuz_application extends discuz_base {
 						$user['groupid'] = $groupnew['groupid'];
 					}
 					$user['adminid'] = $groupterms['main']['adminid'];
-					C::t('common_member')->update($user['uid'], ['groupexpiry' => 0, 'groupid' => $user['groupid'], 'adminid' => $user['adminid']]);
+					table_common_member::t()->update($user['uid'], ['groupexpiry' => 0, 'groupid' => $user['groupid'], 'adminid' => $user['adminid']]);
 					unset($groupterms['main'], $groupterms['ext'][$this->var['member']['groupid']]);
 					$this->var['member'] = $user;
 					table_common_member_field_forum::t()->update($discuz_uid, ['groupterms' => serialize($groupterms)]);
@@ -658,7 +658,7 @@ class discuz_application extends discuz_base {
 
 	private function _init_cron() {
 		$ext = empty($this->config['remote']['on']) || empty($this->config['remote']['cron']) || APPTYPEID == 200;
-		if($this->init_cron && $this->init_setting && $ext) {
+		if((!defined('DISABLEDEFENSE') && $this->init_cron && $this->init_setting && $ext) || (defined('CURSCRIPT') && CURSCRIPT == 'phpcli_cron')) {
 			if($this->var['cache']['cronnextrun'] <= TIMESTAMP) {
 				discuz_cron::run();
 			}
@@ -739,7 +739,7 @@ class discuz_application extends discuz_base {
 			}
 		}
 
-		if($this->var['setting']['ipaccess'] && !ipaccess($this->var['clientip'], $this->var['setting']['ipaccess'])) {
+		if(!defined('DISABLEDEFENSE') && $this->var['setting']['ipaccess'] && !ipaccess($this->var['clientip'], $this->var['setting']['ipaccess'])) {
 			if(!defined('IN_MOBILE_API')) {
 				showmessage('user_banned');
 			} else {
@@ -761,7 +761,7 @@ class discuz_application extends discuz_base {
 			}
 		}
 
-		if(CURSCRIPT != 'admin' && !(in_array($this->var['mod'], ['logging', 'seccode']))) {
+		if(!defined('DISABLEDEFENSE') && CURSCRIPT != 'admin' && !(in_array($this->var['mod'], ['logging', 'seccode']))) {
 			periodscheck('visitbanperiods');
 		}
 

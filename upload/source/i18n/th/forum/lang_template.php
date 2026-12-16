@@ -1351,6 +1351,13 @@ $lang = [
 	'json_editor_submit' => 'โพสต์',
 	'json_editor_title_seccode' => 'การยืนยันความปลอดภัย',
 	'json_editor_seccode_desc' => 'โปรดระบุรหัสยืนยัน',
+	'thread_imgmanager' => 'จัดการรูปภาพ',
+	'batch_delete' => 'ลบหลายรายการ',
+	'used' => 'กำลังใช้งาน',
+	'unused' => 'ไม่ได้ใช้งาน',
+	'no_images' => 'ยังไม่มีรูปภาพ',
+	'select_images' => 'โปรดเลือกรูปภาพที่ต้องการลบก่อน',
+	'confirm_delete' => 'ต้องการลบรูปภาพที่เลือกหรือไม่',
 
 	'collection_no_image' => 'ไม่ใช้รูปภาพ',
 	'collection_cover' => 'หน้าปกคลังกระทู้',

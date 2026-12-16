@@ -26,6 +26,6 @@ $lang =
 	'albumlist_orderby_comment' => 'เลือกฟิลด์หรือรูปแบบที่ต้องการใช้ในการเรียงลำดับอัลบั้ม',
 	'albumlist_orderby_dateline' => 'เรียงตามเวลาเผยแพร่ (ล่าสุดก่อน)',
 	'albumlist_orderby_picnum' => 'เรียงตามจำนวนรูปภาพ (มากที่สุดก่อน)',
-	'albumlist_orderby_updatetime' => 'เรียงตามเวลาที่อัปเดตล่าสุด (ล่าสุดก่อน)',
+	'albumlist_orderby_updatetime' => 'เรียงตามเวลาที่อัปเดตล่าสุด (ล่าสุดก่อน)'
 	];
 

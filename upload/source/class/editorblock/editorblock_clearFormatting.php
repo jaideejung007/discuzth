@@ -13,13 +13,13 @@ if(!defined('IN_DISCUZ')) {
 class editorblock_clearFormatting {
 
 	var $version = '1.0.0';
-	var $name = 'ล้างรูปแบบ';
+	var $name = 'name';
 	var $available = 1; 
 	var $columns = 1; 
 	var $identifier = 'clearFormatting';
-	var $description = 'ใช้สำหรับล้างรูปแบบข้อความ';
+	var $description = 'description';
 	var $filename = 'clear-formatting';
-	var $copyright = '<a href="https://addon.dismall.com/developer-32563.html" target="_blank">Yunnuo</a>';
+	var $copyright = '<a href="https://addon.dismall.com/developer-32563.html" target="_blank">云诺</a>';
 	var $type = '0'; 
 
 	function __construct() {

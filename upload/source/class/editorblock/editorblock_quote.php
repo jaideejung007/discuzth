@@ -13,13 +13,13 @@ if(!defined('IN_DISCUZ')) {
 class editorblock_quote {
 
 	var $version = '1.0.5';
-	var $name = 'คำอ้างอิง';
+	var $name = 'name';
 	var $available = 1; 
 	var $columns = 1; 
 	var $identifier = 'quote';
-	var $description = 'คำอ้างอิง';
+	var $description = 'description';
 	var $filename = 'quote';
-	var $copyright = '<a href="https://addon.dismall.com/developer-32563.html" target="_blank">Yunnuo</a>';
+	var $copyright = '<a href="https://addon.dismall.com/developer-32563.html" target="_blank">云诺</a>';
 	var $type = '0'; 
 
 	function __construct() {

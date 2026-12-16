@@ -4,7 +4,7 @@
 	<!--{template forum/find}-->
 <!--{else}-->
 	<!--{if $_G['setting']['mobile']['forum']['index'] == 1 && empty($_G['cache']['heats']['message']) && $_GET['forumlist'] != 1}-->
-		<!--{eval dheader('Location:forum.php?mod=guide&view=newthread');exit;}-->
+		<!--{eval dheader('Location:forum.php?mod=guide&view=newthread'.(!empty($_GET['mobilediy']) ? '&mobilediy=yes' : ''));exit;}-->
 	<!--{else}-->	
 	<!--{if ($_G['setting']['mobile']['forum']['index'] && $_GET['forumlist'] != 1) || !$_G['setting']['mobile']['forum']['index']}-->
 		<div class="header cl">
@@ -42,7 +42,6 @@
 		});
 		</script>
 		<!--{/if}-->
-		<!--{hook/index_top}-->	
 	<!--{/if}-->
 	<!--[diy=diy2]--><div id="diy2" class="area"></div><!--[/diy]-->
 	<!--{if $_G['setting']['mobile']['forum']['index'] > 1 && $_GET['forumlist'] != 1}-->
@@ -66,7 +65,6 @@
 			</div>
 		</div>
 		<!--{/if}-->
-		<!--{hook/index_catlist_top}-->
 		<!--{if !empty($_G['setting']['grid']['showgrid'])}-->
 		<div class="tabs flex-box mt10 cl">
 			<a href="javascript:;" class="flex mon">{lang collection_lastthread}</a>
@@ -168,7 +166,7 @@
 				<i class="{if !$_G['setting']['mobile']['forum']['forumview']}dm-minus-c{else}dm-plus-c{/if}"></i>
 				<h2><a href="javascript:;">$cat['name']</a></h2>
 			</div>
-			<div id="sub-forum_$cat['fid']" class="sub-forum mlist<!--{if $cat['forumcolumns'] == 3}-->3<!--{elseif $cat['forumcolumns'] == 2}-->2<!--{elseif $cat['forumcolumns'] == 1 || $cat['forumcolumns'] == 0}-->1<!--{else}-->4<!--{/if}--> cl">
+			<div id="sub-forum_$cat['fid']" class="sub-forum mlist<!--{if $cat['forumcolumns'] == 3}-->3<!--{elseif $cat['forumcolumns'] == 2}-->2<!--{elseif $cat['forumcolumns'] == 1 || $cat['forumcolumns'] == 0}-->1<!--{else}-->4<!--{/if}--><!--{if $cat['forumcolumns'] >= 3 && $_G['setting']['mobile']['forum']['mlistwrap']}-->-wrap<!--{/if}--> cl">
 				<ul>
 					<!--{loop $cat['forums'] $forumid}-->
 					<!--{eval $forum=$forumlist[$forumid];}-->
@@ -187,6 +185,14 @@
 			<!--{/loop}-->
 		</div>
 		<!--{hook/index_middle_mobile}-->
+		<!--{if empty($gid) && $_G['setting']['mobile']['forum']['onlineshow']}-->
+		<div class="onlinestat cl">
+			<a href="home.php?mod=space&do=friend&view=online&type=member" class="onlinestat-link flex-box">
+				<span class="onlinestat-tit"><i class="fico-person"></i>{lang onlinemember}</span>
+				<span class="onlinestat-num flex">{lang total} <strong>$onlinenum</strong> {lang onlines}</span>
+			</a>
+		</div>
+		<!--{/if}-->
 		<script type="text/javascript">
 			(function() {
 				<!--{if !$_G['setting']['mobile']['forum']['forumview']}-->

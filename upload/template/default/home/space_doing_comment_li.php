@@ -150,24 +150,24 @@ function toggle_child_comments(root_id) {
 	var toggle_icon = toggle_btn.querySelector('.toggle-icon');
 	
 	if (toggle_icon.textContent === '+') {
-		// 展开评论
+		// ขยายความคิดเห็น
 		toggle_icon.textContent = '-';
-		// 更新按钮文本
+		// อัปเดตข้อความปุ่ม
 		var btn_text = toggle_btn.textContent;
-		btn_text = btn_text.replace('查看更多', '收起');
-		toggle_btn.innerHTML = toggle_btn.innerHTML.replace('查看更多', '收起');
-		// 显示所有隐藏的评论
+		btn_text = btn_text.replace('ดูเพิ่มเติม', 'ย่อ');
+		toggle_btn.innerHTML = toggle_btn.innerHTML.replace('ดูเพิ่มเติม', 'ย่อ');
+		// แสดงความคิดเห็นที่ซ่อนอยู่ทั้งหมด
 		for (var i = 0; i < hidden_comments.length; i++) {
 			hidden_comments[i].style.display = 'block';
 		}
 	} else {
-		// 折叠评论
+		// ย่อความคิดเห็น
 		toggle_icon.textContent = '+';
-		// 更新按钮文本
+		// อัปเดตข้อความปุ่ม
 		var btn_text = toggle_btn.textContent;
-		btn_text = btn_text.replace('收起', '查看更多');
-		toggle_btn.innerHTML = toggle_btn.innerHTML.replace('收起', '查看更多');
-		// 隐藏所有评论
+		btn_text = btn_text.replace('ย่อ', 'ดูเพิ่มเติม');
+		toggle_btn.innerHTML = toggle_btn.innerHTML.replace('ย่อ', 'ดูเพิ่มเติม');
+		// ซ่อนความคิดเห็นทั้งหมด
 		for (var i = 0; i < hidden_comments.length; i++) {
 			hidden_comments[i].style.display = 'none';
 		}

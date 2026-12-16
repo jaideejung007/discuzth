@@ -1,4 +1,10 @@
 <?php exit('Access Denied');?>
+<!-- การคำนวณข้อมูลแผนภูมิล่วงหน้า: Regex ของแท็ก eval ในเทมเพลต Discuz เป็นแบบ Non-greedy ภายในบล็อกห้ามมีเครื่องหมายปีกกา จึงใช้ฟังก์ชันอาร์เรย์แบบคำสั่งเดียวทั้งหมด -->
+<!--{eval $mposts = array_map('intval', array_column((array)$memberlist, 'posts'));}-->
+<!--{eval $mnames = array_column((array)$memberlist, 'username');}-->
+<!--{eval array_multisort($mposts, SORT_DESC, SORT_NUMERIC, $mnames);}-->
+<!--{eval $mcats = array_map('strip_tags', array_slice($mnames, 0, 10));}-->
+<!--{eval $mvals = array_slice($mposts, 0, 10);}-->
 <!--{template common/header}-->
 <div id="pt" class="bm cl">
 	<div class="z">
@@ -9,40 +15,68 @@
 </div>
 <div id="ct" class="ct2_a wp cl">
 	<div class="mn">
-		<div class="bm bw0">
-			<div class="cl">
-				<form method="post" action="misc.php?mod=stat&op=memberlist" class="mbm y">
-					<input type="hidden" name="formhash" value="{FORMHASH}" />
-					<input type="text" name="srchmem" class="px vm" size="15" />
-					&nbsp;<button type="submit" class="pn vm"><em>{lang search}</em></button>
-				</form>
-				<h1 class="mt">{lang member_list}</h1>
-			</div>
-			<table summary="{lang member_list}" class="dt bm">
-				<tr>
-					<th><a href="misc.php?mod=stat&op=memberlist&order=username{if !$_GET[asc]}&asc=1{/if}" class="showmenu">{lang username}</a></th>
-					<th><a href="misc.php?mod=stat&op=memberlist&order=uid{if !$_GET[asc]}&asc=1{/if}" class="showmenu">{lang uid}</a></th>
-					<th><a href="misc.php?mod=stat&op=memberlist&order=gender{if !$_GET[asc]}&asc=1{/if}" class="showmenu">{lang gender}</a></th>
-					<th><a href="misc.php?mod=stat&op=memberlist&order=regdate{if !$_GET[asc]}&asc=1{/if}" class="showmenu">{lang regdate}</a></th>
-					<th><a href="misc.php?mod=stat&op=memberlist&order=lastvisit{if !$_GET[asc]}&asc=1{/if}" class="showmenu">{lang lastvisit}</a></th>
-					<th><a href="misc.php?mod=stat&op=memberlist&order=posts{if !$_GET[asc]}&asc=1{/if}" class="showmenu">{lang posts}</a></th>
-					<th><a href="misc.php?mod=stat&op=memberlist&order=credits{if !$_GET[asc]}&asc=1{/if}" class="showmenu">{lang credits}</a></th>
-				</tr>
-				<!--{loop $memberlist $member}-->
-					<tr class="{echo swapclass('alt')}">
-						<td><a href="home.php?mod=space&uid=$member[uid]" class="xw1">$member[username]</a></td>
-						<td>$member[uid]</td>
-						<td><!--{if $member['gender'] == '1'}-->{lang male}<!--{elseif $member['gender'] == 2}-->{lang female}<!--{else}-->&nbsp;<!--{/if}--></td>
-						<td>$member[regdate]</td>
-						<td>$member[lastvisit]</td>
-						<td>$member[posts]</td>
-						<td>$member[credits]</td>
-					</tr>
-				<!--{/loop}-->
-			</table>
-			<!--{if !empty($multipage)}--><div class="pgs cl">$multipage</div><!--{/if}-->
+		<div class="bm bw0 stat-page">
+
+			<h1 class="mt">{lang member_list}</h1>
+
+			<section class="stat-card">
+				<header class="stat-card-hd stat-card-hd-bar">
+					<div class="stat-card-hd-txt">
+						<h2>{lang member_list}</h2>
+						<p class="stat-card-sub">สมาชิก {echo count($memberlist)} คนในหน้านี้<!--{if !empty($_GET[srchmem])}--> · {lang search}: $_GET[srchmem]<!--{/if}--></p>
+					</div>
+					<form method="post" action="misc.php?mod=stat&op=memberlist" class="stat-search">
+						<input type="hidden" name="formhash" value="{FORMHASH}" />
+						<input type="text" name="srchmem" class="px vm" size="15" value="$_GET[srchmem]" />
+						<button type="submit" class="pn vm"><em>{lang search}</em></button>
+					</form>
+				</header>
+				<!--{eval $sortbase = 'misc.php?mod=stat&op=memberlist';}-->
+				<!--{eval $sortq = !empty($_GET['srchmem']) ? '&srchmem='.rawurlencode($_GET['srchmem']) : '';}-->
+				<!--{eval $so = isset($_GET['order']) ? $_GET['order'] : '';}-->
+				<!--{eval $sa = !empty($_GET['asc']);}-->
+				<!-- รวมการเรียงลำดับไว้ในส่วนหัวตาราง: คลิกหัวคอลัมน์เพื่อสลับการเรียงลำดับ ลูกศรแสดงทิศทางปัจจุบัน แทนที่แถวชิปเรียงลำดับที่แยกต่างหาก -->
+				<div class="stat-list">
+					<div class="stat-row stat-row-hd">
+						<span class="stat-cell"><a href="$sortbase&order=username{if $so == 'username'}&asc={if $sa}0{else}1{/if}{else}&asc=0{/if}$sortq" class="stat-cell-hd stat-sort{if $so == 'username'} on{if $sa} asc{/if}{/if}">{lang username}</a></span>
+						<span class="stat-cell-w1"><a href="$sortbase&order=gender{if $so == 'gender'}&asc={if $sa}0{else}1{/if}{else}&asc=0{/if}$sortq" class="stat-cell-hd stat-sort{if $so == 'gender'} on{if $sa} asc{/if}{/if}">{lang gender}</a></span>
+						<span class="stat-cell-w3"><a href="$sortbase&order=regdate{if $so == 'regdate'}&asc={if $sa}0{else}1{/if}{else}&asc=0{/if}$sortq" class="stat-cell-hd stat-sort{if $so == 'regdate'} on{if $sa} asc{/if}{/if}">{lang regdate}</a></span>
+						<span class="stat-cell-w3"><a href="$sortbase&order=lastvisit{if $so == 'lastvisit'}&asc={if $sa}0{else}1{/if}{else}&asc=0{/if}$sortq" class="stat-cell-hd stat-sort{if $so == 'lastvisit'} on{if $sa} asc{/if}{/if}">{lang lastvisit}</a></span>
+						<span class="stat-cell-num"><a href="$sortbase&order=posts{if $so == 'posts'}&asc={if $sa}0{else}1{/if}{else}&asc=0{/if}$sortq" class="stat-cell-hd stat-sort{if $so == 'posts'} on{if $sa} asc{/if}{/if}">{lang posts}</a></span>
+						<span class="stat-cell-num"><a href="$sortbase&order=credits{if $so == 'credits'}&asc={if $sa}0{else}1{/if}{else}&asc=0{/if}$sortq" class="stat-cell-hd stat-sort{if $so == 'credits'} on{if $sa} asc{/if}{/if}">{lang credits}</a></span>
+					</div>
+					<!--{loop $memberlist $member}-->
+						<div class="stat-row">
+							<span class="stat-cell stat-cell-user">{avatar($member['uid'], 'small')}<span class="stat-ava-txt"><a href="home.php?mod=space&uid=$member[uid]" target="_blank">$member[username]</a><em class="stat-ava-uid">UID $member[uid]</em></span></span>
+							<span class="stat-cell-w1"><!--{if $member['gender'] == 1}-->{lang male}<!--{elseif $member['gender'] == 2}-->{lang female}<!--{else}--><span class="xg1">-</span><!--{/if}--></span>
+							<span class="stat-cell-w3 xg1">$member[regdate]</span>
+							<span class="stat-cell-w3 xg1">$member[lastvisit]</span>
+							<span class="stat-cell-num">$member[posts]</span>
+							<span class="stat-cell-num">$member[credits]</span>
+						</div>
+					<!--{else}-->
+						<div class="stat-empty">{lang none}</div>
+					<!--{/loop}-->
+				</div>
+				<!--{if !empty($multipage)}--><div class="pgs cl stat-pgs">$multipage</div><!--{/if}-->
+			</section>
+
+			<!--{if $mcats}-->
+				<section class="stat-card">
+					<header class="stat-card-hd">
+						<h2>{lang posts} TOP 10</h2>
+						<p class="stat-card-sub">{lang stats_main_topposter} (สถิติหน้านี้)</p>
+					</header>
+					<div class="stat-chart stat-chart-h320" id="stat_bar_toppost"></div>
+				</section>
+			<!--{/if}-->
 		</div>
 	</div>
 	<!--{subtemplate common/stat}-->
 </div>
+<script src="{STATICURL}js/echarts/echarts.common.min.js"></script>
+<script src="{$_G['setting']['jspath']}stat.js?{VERHASH}"></script>
+<script type="text/javascript">
+<!--{if $mcats}-->statBarH($('stat_bar_toppost'), {echo json_encode($mcats)}, {echo json_encode($mvals)}, {labelWidth: 96});<!--{/if}-->
+</script>
 <!--{template common/footer}-->

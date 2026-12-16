@@ -12,14 +12,14 @@ if(!defined('IN_DISCUZ')) {
 
 class editorblock_image {
 
-	var $version = '1.2.2';
-	var $name = 'รูปภาพ';
+	var $version = '1.2.3';
+	var $name = 'name';
 	var $available = 1; 
 	var $columns = 1; 
 	var $identifier = 'image';
-	var $description = 'บล็อกรูปภาพ';
+	var $description = 'description';
 	var $filename = 'image';
-	var $copyright = '<a href="https://addon.dismall.com/developer-32563.html" target="_blank">Yunnuo</a>';
+	var $copyright = '<a href="https://addon.dismall.com/developer-32563.html" target="_blank">云诺</a>';
 	var $type = '1'; 
 
 	function __construct() {
@@ -280,6 +280,7 @@ EOF;
             <div class="cdx-input image-tool__caption" data-placeholder="{data.caption}">{data.caption}</div>
         </div>
     </div>
+    [jsfile imageview.js]
 </div>
 EOF;
 	}

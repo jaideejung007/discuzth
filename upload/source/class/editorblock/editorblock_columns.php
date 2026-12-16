@@ -13,13 +13,13 @@ if(!defined('IN_DISCUZ')) {
 class editorblock_columns {
 
 	var $version = '1.0.5';
-	var $name = 'หลายคอลัมน์';
+	var $name = 'name';
 	var $available = 1; 
 	var $columns = 0; 
 	var $identifier = 'columns';
-	var $description = 'บล็อกหลายคอลัมน์ รองรับแบบดั้งเดิม ไม่รองรับการตั้งค่า และไม่รองรับการซ้อนคอลัมน์ในตัวเอง';
+	var $description = 'description';
 	var $filename = 'editorjs-columns';
-	var $copyright = '<a href="https://addon.dismall.com/developer-32563.html" target="_blank">Yunnuo</a>';
+	var $copyright = '<a href="https://addon.dismall.com/developer-32563.html" target="_blank">云诺</a>';
 	var $type = '0'; 
 
 	function __construct() {

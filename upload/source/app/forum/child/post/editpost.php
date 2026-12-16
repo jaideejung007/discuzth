@@ -488,7 +488,7 @@ if(!submitcheck('editsubmit')) {
 			$identifiers = array_map(function($block) {
 				return $block['identifier'];
 			}, $blocks);
-			$requiredIdentifiers = ['attaches', 'audio', 'image', 'video'];
+			$requiredIdentifiers = ['attaches', 'audio', 'image', 'video', 'images'];
 			$missingIdentifiers = array_diff($requiredIdentifiers, $identifiers);
 			if (!empty($missingIdentifiers)) {
 				$identifiers = array_merge($identifiers, $missingIdentifiers);
@@ -496,9 +496,18 @@ if(!submitcheck('editsubmit')) {
 
 			foreach($blocksData['blocks'] as $key => $value) {
 				if(in_array($value['type'], $identifiers)) {
-					$_aid = $value['data']['file']['aid'];
-					if(!empty($_aid)) {
-						$_GET['attachnew'][$_aid] = ['description' => '', 'readperm' => '', 'price' => 0];
+					if(!empty($value['data']['files'])) {
+						$_aids = $value['data']['files'] ?? [];
+						foreach($_aids as $_aid) {
+							if(!empty($_aid)) {
+								$_GET['attachnew'][$_aid['aid']] = ['description' => '', 'readperm' => '', 'price' => 0];
+							}
+						}
+					} elseif(!empty($value['data']['file'])) {
+						$_aid = $value['data']['file']['aid'];
+						if(!empty($_aid)) {
+							$_GET['attachnew'][$_aid] = ['description' => '', 'readperm' => '', 'price' => 0];
+						}
 					}
 				}
 			}

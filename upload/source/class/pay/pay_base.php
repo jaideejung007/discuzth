@@ -26,6 +26,11 @@ class pay_base {
 		}
 	}
 
+	
+	public function enabled() {
+		return $this->enable();
+	}
+
 	public function pay($order) {
 	}
 

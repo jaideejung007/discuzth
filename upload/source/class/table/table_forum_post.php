@@ -179,7 +179,7 @@ class table_forum_post extends discuz_table {
 	}
 
 	public function fetch_attachment_by_tid($tid) {
-		return DB::result_first('SELECT attachment FROM %t WHERE tid=%d AND invisible=0 AND attachment>0 LIMIT 1', [self::get_tablename('tid:'.$tid), $tid]);
+		return DB::result_first('SELECT attachment FROM %t WHERE tid=%d AND invisible=0 AND attachment>0 ORDER BY attachment DESC LIMIT 1', [self::get_tablename('tid:'.$tid), $tid]);
 	}
 
 	public function fetch_maxid($tableid) {
@@ -878,7 +878,7 @@ class table_forum_post extends discuz_table {
 			for($i = 0; $i < count($keywords); $i++) {
 				if(preg_match('/\{(\d+)\}/', $keywords[$i])) {
 					$keywords[$i] = preg_replace("/\\\{(\d+)\\\}/", ".{0,\\1}", preg_quote($keywords[$i], '/'));
-					$sqlkeywords .= " $or p.subject REGEXP '".$keywords[$i]."' OR p.message REGEXP '".addslashes(stripsearchkey($keywords[$i]))."'";
+					$sqlkeywords .= " $or p.subject REGEXP '".addslashes($keywords[$i])."' OR p.message REGEXP '".addslashes(stripsearchkey($keywords[$i]))."'";
 				} else {
 					$keywords[$i] = addslashes($keywords[$i]);
 					$sqlkeywords .= " $or p.subject LIKE '%".$keywords[$i]."%' OR p.message LIKE '%".$keywords[$i]."%'";
@@ -926,7 +926,7 @@ class table_forum_post extends discuz_table {
 			for($i = 0; $i < count($keywords); $i++) {
 				if(preg_match('/\{(\d+)\}/', $keywords[$i])) {
 					$keywords[$i] = preg_replace("/\\\{(\d+)\\\}/", ".{0,\\1}", preg_quote($keywords[$i], '/'));
-					$sqlkeywords .= " $or p.subject REGEXP '".$keywords[$i]."' OR p.message REGEXP '".addslashes(stripsearchkey($keywords[$i]))."'";
+					$sqlkeywords .= " $or p.subject REGEXP '".addslashes($keywords[$i])."' OR p.message REGEXP '".addslashes(stripsearchkey($keywords[$i]))."'";
 				} else {
 					$keywords[$i] = addslashes($keywords[$i]);
 					$sqlkeywords .= " $or p.subject LIKE '%".$keywords[$i]."%' OR p.message LIKE '%".$keywords[$i]."%'";

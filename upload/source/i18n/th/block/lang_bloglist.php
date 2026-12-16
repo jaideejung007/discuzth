@@ -36,6 +36,6 @@ $lang =
 	'bloglist_orderby_dateline' => 'เรียงตามเวลาที่เผยแพร่ (ล่าสุดก่อน)',
 	'bloglist_orderby_viewnum' => 'เรียงตามจำนวนการเข้าชม (มากที่สุดก่อน)',
 	'bloglist_orderby_replynum' => 'เรียงตามจำนวนการตอบกลับ (มากที่สุดก่อน)',
-	'bloglist_orderby_hot' => 'เรียงตามยอดนิยม (มากที่สุดก่อน)',
+	'bloglist_orderby_hot' => 'เรียงตามยอดนิยม (มากที่สุดก่อน)'
 	];
 

@@ -732,9 +732,7 @@ function deletedoings($ids) {
 
 	
 	foreach($attachments as $attach) {
-		if($attach['isimage']) {
-			pic_delete($attach['attachment'], 'doing', 0, $attach['remote']);
-		}
+		pic_delete($attach['attachment'], 'doing', empty($attach['isimage']) ? 1 : 0, $attach['remote']);
 	}
 
 	

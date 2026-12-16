@@ -13,13 +13,13 @@ if(!defined('IN_DISCUZ')) {
 class editorblock_audio {
 
 	var $version = '1.1.0';
-	var $name = 'เสียง';
+	var $name = 'name';
 	var $available = 1; 
 	var $columns = 1; 
 	var $identifier = 'audio';
-	var $description = 'บล็อกเสียง';
+	var $description = 'description';
 	var $filename = 'audio';
-	var $copyright = '<a href="https://addon.dismall.com/developer-32563.html" target="_blank">Yunnuo</a>';
+	var $copyright = '<a href="https://addon.dismall.com/developer-32563.html" target="_blank">云诺</a>';
 	var $type = '4'; 
 
 	function __construct() {
@@ -155,16 +155,16 @@ EOF;
             width: 100%;
             height: 280px;
             border-radius: 8px;
-            object-fit: cover; /* คงสัดส่วนรูปหน้าปก */
+            object-fit: cover; /* 保持封面比例填充 */
             margin-bottom: 16px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.15);
         }
-        /* ปรับแต่งส่วนควบคุมเสียงแบบดั้งเดิม (รองรับเบราว์เซอร์หลัก) */
+        /* 原生音频控件美化（适配主流浏览器） */
     .audio-tool__audio audio {
             width: 100%;
             outline: none;
         }
-        /* สไตล์หัวข้อ */
+        /* 标题样式 */
         .audio-title {
             text-align: center;
             font-size: 18px;

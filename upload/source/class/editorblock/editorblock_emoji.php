@@ -13,13 +13,13 @@ if(!defined('IN_DISCUZ')) {
 class editorblock_emoji {
 
 	var $version = '1.1.5';
-	var $name = 'Emoji';
+	var $name = 'name';
 	var $available = 1; 
 	var $columns = 0; 
 	var $identifier = 'emoji';
-	var $description = 'Emoji';
+	var $description = 'description';
 	var $filename = 'emoji';
-	var $copyright = '<a href="https://addon.dismall.com/developer-32563.html" target="_blank">Yunnuo</a>';
+	var $copyright = '<a href="https://addon.dismall.com/developer-32563.html" target="_blank">云诺</a>';
 	var $type = '0'; 
 
 	function __construct() {

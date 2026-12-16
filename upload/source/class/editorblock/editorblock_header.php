@@ -13,13 +13,13 @@ if(!defined('IN_DISCUZ')) {
 class editorblock_header {
 
 	var $version = '2.7.7';
-	var $name = 'บล็อกหัวข้อ (Header)';
+	var $name = 'name';
 	var $available = 1; 
 	var $columns = 1; 
 	var $identifier = 'header';
-	var $description = 'ใช้สำหรับเพิ่มบล็อกประเภทหัวข้อ เช่น h1, h2, h3';
+	var $description = 'description';
 	var $filename = 'editorjs-header-with-alignment';
-	var $copyright = '<a href="https://addon.dismall.com/developer-32563.html" target="_blank">Yunnuo</a>';
+	var $copyright = '<a href="https://addon.dismall.com/developer-32563.html" target="_blank">云诺</a>';
 	var $type = '0'; 
 
 	function __construct() {

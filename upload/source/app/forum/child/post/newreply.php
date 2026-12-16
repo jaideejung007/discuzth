@@ -82,6 +82,16 @@ if($_G['setting']['commentnumber'] && !empty($_GET['comment'])) {
 	if(!$comment) {
 		showmessage('post_sm_isnull');
 	}
+	$rpid = !empty($_GET['rpid']) ? intval($_GET['rpid']) : 0;
+	$reply_authorid = 0;
+	if($rpid) {
+		$reply_comment = table_forum_postcomment::t()->fetch($rpid);
+		if($reply_comment && $reply_comment['pid'] == $post['pid']) {
+			$reply_authorid = intval($reply_comment['authorid']);
+		} else {
+			$rpid = 0;
+		}
+	}
 	$pcid = table_forum_postcomment::t()->insert([
 		'tid' => $post['tid'],
 		'pid' => $post['pid'],
@@ -91,14 +101,25 @@ if($_G['setting']['commentnumber'] && !empty($_GET['comment'])) {
 		'comment' => $comment,
 		'score' => $commentscore ? 1 : 0,
 		'useip' => $_G['clientip'],
-		'port' => $_G['remoteport']
+		'port' => $_G['remoteport'],
+		'rpid' => $rpid
 	], true);
 	table_forum_post::t()->update_post('tid:'.$_G['tid'], $_GET['pid'], ['comment' => 1]);
 
 	$comments = $thread['comments'] ? $thread['comments'] + 1 : table_forum_postcomment::t()->count_by_tid($_G['tid']);
 	table_forum_thread::t()->update($_G['tid'], ['comments' => $comments]);
 	!empty($_G['uid']) && $thread['displayorder'] != -4 && updatepostcredits('+', $_G['uid'], 'reply', $_G['fid']);
-	if(!empty($_G['uid']) && $_G['uid'] != $post['authorid']) {
+	if(!empty($_G['uid']) && $reply_authorid && $reply_authorid != $_G['uid']) {
+		notification_add($reply_authorid, 'pcomment', 'comment_reply', [
+			'tid' => $_G['tid'],
+			'pid' => $_GET['pid'],
+			'pcid' => $pcid,
+			'subject' => $thread['subject'],
+			'from_id' => $_G['tid'],
+			'from_idtype' => 'pcomment',
+			'commentmsg' => cutstr(str_replace(['[b]', '[/b]', '[/color]'], '', preg_replace('/\[color=([#\w]+?)\]/i', '', $comment)), 200)
+		]);
+	} elseif(!empty($_G['uid']) && $_G['uid'] != $post['authorid']) {
 		notification_add($post['authorid'], 'pcomment', 'comment_add', [
 			'tid' => $_G['tid'],
 			'pid' => $_GET['pid'],
@@ -388,7 +409,7 @@ if(!submitcheck('replysubmit', 0, $seccodecheck, $secqaacheck)) {
 		$identifiers = array_map(function($block) {
 			return $block['identifier'];
 		}, $blocks);
-		$requiredIdentifiers = ['attaches', 'audio', 'image', 'video'];
+		$requiredIdentifiers = ['attaches', 'audio', 'image', 'video', 'images'];
 		$missingIdentifiers = array_diff($requiredIdentifiers, $identifiers);
 		if (!empty($missingIdentifiers)) {
 			$identifiers = array_merge($identifiers, $missingIdentifiers);
@@ -396,9 +417,18 @@ if(!submitcheck('replysubmit', 0, $seccodecheck, $secqaacheck)) {
 
 		foreach($blocksData['blocks'] as $key => $value) {
 			if(in_array($value['type'], $identifiers)) {
-				$_aid = $value['data']['file']['aid'];
-				if(!empty($_aid)) {
-					$_GET['attachnew'][$_aid] = ['description' => '', 'readperm' => '', 'price' => 0];
+				if(!empty($value['data']['files'])) {
+					$_aids = $value['data']['files'] ?? [];
+					foreach($_aids as $_aid) {
+						if(!empty($_aid)) {
+							$_GET['attachnew'][$_aid['aid']] = ['description' => '', 'readperm' => '', 'price' => 0];
+						}
+					}
+				} elseif(!empty($value['data']['file'])) {
+					$_aid = $value['data']['file']['aid'];
+					if(!empty($_aid)) {
+						$_GET['attachnew'][$_aid] = ['description' => '', 'readperm' => '', 'price' => 0];
+					}
 				}
 			}
 		}
@@ -406,8 +436,6 @@ if(!submitcheck('replysubmit', 0, $seccodecheck, $secqaacheck)) {
 	
 
 
-	$attentionon = empty($_GET['attention_add']) ? 0 : 1;
-	$attentionoff = empty($attention_remove) ? 0 : 1;
 	$bfmethods[] = ['class' => 'forum\extend_thread_rushreply', 'method' => 'before_newreply'];
 	if($_G['group']['allowat']) {
 		$bfmethods[] = ['class' => 'forum\extend_thread_allowat', 'method' => 'before_newreply'];

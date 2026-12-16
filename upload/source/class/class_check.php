@@ -87,7 +87,7 @@ class check {
 		$this->checkfiles('data/download/', '\.htm', 0);
 		$this->checkfiles('data/addonmd5/', '\.htm', 0);
 		$this->checkfiles('source/', '\.php|\.md5|\.htm|\.table|\.xml', 0);
-		$this->checkfiles('source/data/', '\.md5|\.htm|\.table|\.xml|\.dat|\.txt|\.png|\.jpg|\.gif|\.ttf|\.php|\.mmdb|\.phar', 1, 'discuzfiles.md5'); /*discuzth*/
+		$this->checkfiles('source/data/', '\.md5|\.htm|\.table|\.xml|\.dat|\.txt|\.png|\.jpg|\.gif|\.ttf|\.php|\.js|\.json|\.mmdb|\.phar', 1, 'discuzfiles.md5'); /*discuzth*/
 		$this->checkfiles('source/archiver/', '\.php|\.md5|\.htm|\.table|\.xml');
 		$this->checkfiles('source/app/', '\.php|\.htm');
 		$this->checkfiles('source/i18n/', '\.php|\.htm');
@@ -156,9 +156,50 @@ class check {
 		table_common_cache::t()->insert([
 			'cachekey' => 'checktools_filecheck_result',
 			'cachevalue' => serialize($v),
-			'dateline' => $_G['timestamp'],
+			'dateline' => TIMESTAMP,
 		], false, true);
 
 		return $v;
+	}
+
+	const EXTENSIONS = [
+		'mysqli' => ['mysqli_connect', 'mysqli_query'],
+		'json' => ['json_encode', 'json_decode'],
+		'mbstring' => ['mb_convert_encoding'],
+		'curl' => ['curl_init', 'curl_setopt'],
+		'openssl' => ['openssl_random_pseudo_bytes', 'openssl_sign'],
+		'xml' => ['xml_parser_create'],
+		'filter' => ['filter_var'],
+		'ctype' => ['ctype_alnum'],
+		'spl' => ['spl_autoload_register'],
+	];
+
+	private static function _extensionCheck($extension, $testFunctions = []) {
+		if($extension && !extension_loaded($extension)) {
+			return ['extension', $extension];
+		}
+
+		if(!empty($testFunctions)) {
+			foreach($testFunctions as $func) {
+				if(!function_exists($func) && !class_exists($func)) {
+					return ['function', $func.'()'];
+				}
+			}
+		}
+
+		return ['', ''];
+	}
+
+	public static function extensions() {
+		$must = [];
+		$extensions = self::EXTENSIONS;
+		foreach($extensions as $ext => $funcs) {
+			list($type, $name) = self::_extensionCheck($ext, $funcs);
+			if(!empty($type)) {
+				$must[$type][] = $name;
+			}
+		}
+
+		return $must;
 	}
 }

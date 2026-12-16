@@ -695,16 +695,6 @@ function lang($file, $langvar = null, $vars = [], $default = null) {
 			}
 			$_G['lang'][$key] = (array)$lang;
 		}
-		if(defined('IN_MOBILE') && !defined('TPL_DEFAULT')) {
-			$f = 'touch/lang_template.php';
-			$lang = i18n::getLang($f);
-			if(!empty($_G['i18n']) && file_exists($loadfile = MITFRAME_APP(MITFRAME_APP).'/i18n/'.$_G['i18n'].'/'.$f)) {
-				include $loadfile;
-			} elseif(file_exists($loadfile = MITFRAME_APP(MITFRAME_APP).'/i18n/'.currentlang().'/'.$f)) {
-				include $loadfile;
-			}
-			$_G['lang'][$key] = array_merge((array)$_G['lang'][$key], (array)$lang);
-		}
 		if($file != 'error' && !isset($_G['cache']['pluginlanguage_system'])) {
 			loadcache('pluginlanguage_system');
 		}
@@ -915,8 +905,6 @@ function template($file, $templateid = 0, $tpldir = '', $gettplfile = 0, $primal
 		}
 	}
 
-	$file == 'common/header' && defined('CURMODULE') && CURMODULE && $file = 'common/header_'.$_G['basescript'].'_'.CURMODULE;
-
 	if((constant('HOOKTYPE') == 'hookscriptmobile' && defined('IN_MOBILE') && !defined('TPL_DEFAULT')) || defined('IN_PREVIEW')) {
 		if(strpos($tpldir, 'plugin')) {
 			if(!tplfile::file_exists($tpldir.'/'.$file.'.htm') && !tplfile::file_exists($tpldir.'/'.$file.'.php')) {
@@ -942,11 +930,13 @@ function template($file, $templateid = 0, $tpldir = '', $gettplfile = 0, $primal
 				$file = str_replace($_G['mobiletpl'][IN_MOBILE].'/', '', $file);
 			}
 			$mobiletplfile = DISCUZ_TEMPLATE('./template/default/'.$file.'.php');
-			if(!tplfile::file_exists($mobiletplfile) && !$_G['forcemobilemessage']) {
-				$tplfile = str_replace($_G['mobiletpl'][IN_MOBILE].'/', '', $tplfile);
-				$file = str_replace($_G['mobiletpl'][IN_MOBILE].'/', '', $file);
-				define('TPL_DEFAULT', true);
-				define('TPL_DEFAULT_FILE', $mobiletplfile);
+			if(!tplfile::file_exists($mobiletplfile) && !$_G['forcemobilemessage'] && empty($_GET['mobilediy'])) {
+				$url = $_SERVER['REQUEST_URI'].(strexists($_SERVER['REQUEST_URI'], '?') ? '&' : '?').'mobile=no';
+				if (isset($_G['config']['templatedeveloper']) && $_G['config']['templatedeveloper']) {
+					showmessage('template_developer_not_in_mobile', '', ['file' => $file, 'url' => $url]);
+				} else {
+					showmessage('mobile_template_no_found', '', ['url' => $url]);
+				}
 			} else {
 				$tplfile = $mobiletplfile;
 			}
@@ -965,7 +955,11 @@ function template($file, $templateid = 0, $tpldir = '', $gettplfile = 0, $primal
 		}
 	}
 	$i18n = $_G['i18n'] ? '_'.$_G['i18n'] : '';
-	$cachefile = './template/'.(defined('STYLEID') ? STYLEID.'_' : '_').$templateid.'_'.str_replace('/', '_', $file).$i18n.'.tpl.php';
+	$append = '';
+	if(defined('CURMODULE') && CURMODULE && ($file == 'common/header' || $file == 'touch/common/header')) {
+		$append = '_'.$_G['basescript'].'_'.CURMODULE;
+	}
+	$cachefile = './template/'.(defined('STYLEID') ? STYLEID.'_' : '_').$templateid.'_'.str_replace('/', '_', $file).$i18n.$append.'.tpl.php';
 	if($templateid != 1 && !tplfile::file_exists($tplfile) && !tplfile::file_exists(substr($tplfile, 0, -4).'.php')
 		&& !tplfile::file_exists(($tplfile = $tpldir.'/'.$filebak.'.htm'))) {
 		$tplfile = DISCUZ_TEMPLATE('./template/default/'.$filebak.'.php');
@@ -1563,7 +1557,13 @@ function hookscript($script, $hscript, $type = 'funcs', $param = [], $func = '',
 		$funcs = !$func ? $_G['setting'][HOOKTYPE][$hscript][$script][$type] : [$func => $_G['setting'][HOOKTYPE][$hscript][$script][$type][$func]];
 		foreach($funcs as $hookkey => $hookfuncs) {
 			foreach($hookfuncs as $hookfunc) {
-				if($hooksadminid[$hookfunc[0]]) {
+				$return = null;
+				if(!empty($hookfunc[2])) {
+					if(!method_exists($hookfunc[0], $hookfunc[1])) {
+						continue;
+					}
+					$return = call_user_func([$hookfunc[0], $hookfunc[1]], $param);
+				} elseif($hooksadminid[$hookfunc[0]]) {
 					$classkey = (HOOKTYPE != 'hookscriptmobile' ? '' : 'mobile').'plugin_'.($hookfunc[0].($hscript != 'global' ? '_'.$hscript : ''));
 					if(!class_exists($classkey, false)) {
 						continue;
@@ -1575,11 +1575,12 @@ function hookscript($script, $hscript, $type = 'funcs', $param = [], $func = '',
 						continue;
 					}
 					$return = call_user_func([$pluginclasses[$classkey], $hookfunc[1]], $param);
+				}
+				if(str_ends_with($hookkey, '_extend') && !empty($_G['setting']['pluginhooks'][$hookkey])) {
+					continue;
+				}
 
-					if(str_ends_with($hookkey, '_extend') && !empty($_G['setting']['pluginhooks'][$hookkey])) {
-						continue;
-					}
-
+				if($return !== null) {
 					if(is_array($return)) {
 						if(!isset($_G['setting']['pluginhooks'][$hookkey]) || is_array($_G['setting']['pluginhooks'][$hookkey])) {
 							foreach($return as $k => $v) {
@@ -1861,10 +1862,10 @@ function make_secqaa() {
 	return helper_seccheck::make_secqaa();
 }
 
-function adshow($parameter) {
+function adshow($parameter, $allowRegister = true) {
 	global $_G;
 	if(getgpc('inajax') || $_G['group']['closead']) {
-		return;
+		return '';
 	}
 	$return = (isset($_G['config']['plugindeveloper']) && $_G['config']['plugindeveloper'] == 2) ? '<hook>[ad '.$parameter.']</hook>' : '';
 	$params = explode('/', $parameter);
@@ -1877,10 +1878,12 @@ function adshow($parameter) {
 		loadcache('advs');
 		if(!empty($_G['cache']['advs']['addons'][$params[0]])) {
 			$customid = $_G['cache']['advs']['addons'][$params[0]];
-		} else {
+		} elseif($allowRegister) {
 			$customid = table_common_advertisement_custom::t()->insert(['name' => $params[0]], true);
 			require_once libfile('function/cache');
 			updatecache('advs');
+		} else {
+			return '';
 		}
 		$params[0] = 'custom';
 	}
@@ -2710,8 +2713,8 @@ function dunserialize($data) {
 	
 	if(is_array($data)) {
 		$ret = $data;
-	} elseif(($ret = @unserialize($data)) === false) {
-		$ret = @unserialize(stripslashes($data));
+	} elseif(($ret = @unserialize($data, ['allowed_classes' => false])) === false) {
+		$ret = @unserialize(stripslashes($data), ['allowed_classes' => false]);
 	}
 	return $ret;
 }

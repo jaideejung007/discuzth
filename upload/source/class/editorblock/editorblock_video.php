@@ -13,13 +13,13 @@ if(!defined('IN_DISCUZ')) {
 class editorblock_video {
 
 	var $version = '1.1.7';
-	var $name = 'วิดีโอ';
+	var $name = 'name';
 	var $available = 1; 
 	var $columns = 1; 
 	var $identifier = 'video';
-	var $description = 'บล็อกวิดีโอ';
+	var $description = 'description';
 	var $filename = 'video';
-	var $copyright = '<a href="https://addon.dismall.com/developer-32563.html" target="_blank">Yunnuo</a>';
+	var $copyright = '<a href="https://addon.dismall.com/developer-32563.html" target="_blank">云诺</a>';
 	var $type = '3'; 
 
 	function __construct() {

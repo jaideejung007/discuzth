@@ -22,7 +22,7 @@ class logging_ctl {
 		if(empty($_GET['lssubmit'])) {
 			return;
 		}
-		$auth = authcode($_GET['username']."\t".$_GET['password']."\t".($questionexist ? 1 : 0), 'ENCODE');
+		$auth = authcode($_GET['username']."\t".$_GET['password']."\t".($questionexist ? 1 : 0), 'ENCODE', '', 300);
 		$js = '<script type="text/javascript">showWindow(\'login\', \'member.php?mod=logging&action=login&auth='.rawurlencode($auth).'&referer='.rawurlencode(dreferer()).(!empty($_GET['cookietime']) ? '&cookietime=1' : '').'\')</script>';
 		showmessage('location_login', '', ['type' => 1], ['extrajs' => $js]);
 	}
@@ -200,7 +200,7 @@ class logging_ctl {
 					}
 					if($seccodecheck && !$secchecklogin2) {
 						clearcookies();
-						$auth = authcode($_GET['username']."\t".$_GET['password']."\t".($_GET['questionid'] ? 1 : 0)."\t1", 'ENCODE', $_G['config']['security']['authkey']);
+						$auth = authcode($_GET['username']."\t".$_GET['password']."\t".($_GET['questionid'] ? 1 : 0)."\t1", 'ENCODE', $_G['config']['security']['authkey'], 300);
 						$location = 'member.php?mod=logging&action=login&auth='.rawurlencode($auth).'&referer='.rawurlencode(dreferer()).(!empty($_GET['cookietime']) ? '&cookietime=1' : '');
 						if(defined('IN_MOBILE')) {
 							showmessage('login_seccheck2', $location);
@@ -214,8 +214,12 @@ class logging_ctl {
 				if($invite['id']) {
 					$result = table_common_invite::t()->count_by_uid_fuid($invite['uid'], $uid);
 					if(!$result) {
-						table_common_invite::t()->update($invite['id'], ['fuid' => $uid, 'fusername' => $_G['username']]);
-						updatestat('invite');
+						$consumed = table_common_invite::t()->update_consume($invite['id'], $uid, $_G['username']);
+						if(intval($consumed) !== 1) {
+							$invite = [];
+						} else {
+							updatestat('invite');
+						}
 					} else {
 						$invite = [];
 					}
@@ -367,7 +371,7 @@ class register_ctl {
 	function on_register() {
 		global $_G;
 
-		$_G['setting']['forgeemail'] = true;
+		$_G['setting']['forgeemail'] = $_G['setting']['regverify'] != 1;
 
 		if(!empty($_G['setting']['account']['registerRedirect']) || !empty($_G['setting']['account']['registerRedirectDefault'])) {
 			if((empty($_GET['fromAccount']) || $_GET['fromAccount'] != formhash()) && empty($_G['cookie']['accountUDAuth'])) {
@@ -590,7 +594,27 @@ class register_ctl {
 				$emailstatus = 1;
 			}
 
-			if($this->setting['regstatus'] == 2 && empty($invite) && !$invitestatus) {
+			$inviteLock = '';
+			if(!empty($invite['id'])) {
+				$inviteLock = 'invite_reg_'.intval($invite['id']);
+				if(discuz_process::islocked($inviteLock, 300, 1)) {
+					if($this->setting['regstatus'] == 2 && !$invitestatus) {
+						showmessage('not_open_registration_invite');
+					}
+					$invite = [];
+					$inviteLock = '';
+				} else {
+					$inviteRow = table_common_invite::t()->fetch($invite['id'], true);
+					if(empty($inviteRow) || !empty($inviteRow['fuid']) || $inviteRow['status'] != 1 || (!empty($inviteRow['endtime']) && $_G['timestamp'] >= $inviteRow['endtime'])) {
+						discuz_process::unlock($inviteLock);
+						$inviteLock = '';
+						if($this->setting['regstatus'] == 2 && !$invitestatus) {
+							showmessage('not_open_registration_invite');
+						}
+						$invite = [];
+					}
+				}
+			} elseif($this->setting['regstatus'] == 2 && !$invitestatus) {
 				showmessage('not_open_registration_invite');
 			}
 
@@ -643,6 +667,9 @@ class register_ctl {
 					}
 				}
 				$email = strtolower(trim($email));
+				if($this->setting['regverify'] == 1 && !$email) {
+					showmessage('profile_email_illegal');
+				}
 				if(empty($this->setting['ignorepassword'])) {
 					if($_GET['password'] !== $_GET['password2']) {
 						showmessage('profile_passwd_notmatch');
@@ -865,11 +892,21 @@ class register_ctl {
 			if($invite['id']) {
 				$result = table_common_invite::t()->count_by_uid_fuid($invite['uid'], $uid);
 				if(!$result) {
-					table_common_invite::t()->update($invite['id'], ['fuid' => $uid, 'fusername' => $_G['username'], 'regdateline' => $_G['timestamp'], 'status' => 2]);
-					updatestat('invite');
+					$consumed = table_common_invite::t()->update_consume($invite['id'], $uid, $_G['username'], [
+						'regdateline' => $_G['timestamp'],
+						'status' => 2,
+					]);
+					if(intval($consumed) !== 1) {
+						$invite = [];
+					} else {
+						updatestat('invite');
+					}
 				} else {
 					$invite = [];
 				}
+			}
+			if($inviteLock) {
+				discuz_process::unlock($inviteLock);
 			}
 			if($invite['uid']) {
 				if($this->setting['inviteconfig']['inviteaddcredit']) {

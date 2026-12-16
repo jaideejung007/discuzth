@@ -413,6 +413,9 @@ $lang = [
 	'finish_btn_cloudaddon' => 'ติดตั้งปลั๊กอินและเทมเพลต',
 	'finish_btn_direct' => 'เข้าสู่หน้าเว็บไซต์',
 
+	'finish_btn_install_style_x5' => 'โหมดเว็บบอร์ดโฉมใหม่',
+	'finish_btn_install_style_blog' => 'เข้าสู่โหมดบล็อก',
+
 	'upgrade_confirm' => '
 	<ul style="font-size: 14px;line-height: 30px;list-style-type: decimal;padding-left: 20px;">
 	<li>ระบบ Discuz! เดิมของคุณต้องเป็นเวอร์ชัน X3.5 เท่านั้น หากเป็นเวอร์ชันเก่ากว่านี้ กรุณาอัปเกรดให้เป็น X3.5 ก่อน</li>
@@ -491,6 +494,9 @@ $lang = [
 	'database_waiting_link' => 'เบราว์เซอร์จะเปลี่ยนหน้าโดยอัตโนมัติโดยไม่ต้องดำเนินการใด ๆ หากเบราว์เซอร์ไม่เปลี่ยนหน้าเป็นเวลานาน โปรดคลิกที่นี่',
 	'database_confirm' => 'ตกลง',
 	'database_cancel' => 'ยกเลิก',
+
+	'ext_missing' => 'โปรดติดตั้งส่วนเสริม PHP',
+	'func_missing' => 'ไม่สามารถใช้งานฟังก์ชัน/คลาสได้',
 ];
 
 $msglang = array(

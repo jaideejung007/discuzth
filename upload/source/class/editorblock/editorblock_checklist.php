@@ -13,13 +13,13 @@ if(!defined('IN_DISCUZ')) {
 class editorblock_checklist {
 
 	var $version = '1.5.6';
-	var $name = 'รายการเลือกหลายรายการ';
+	var $name = 'name';
 	var $available = 1; 
 	var $columns = 1; 
 	var $identifier = 'checklist';
-	var $description = 'ใช้สำหรับเพิ่มบล็อกประเภทรายการเลือกหลายรายการ';
+	var $description = 'description';
 	var $filename = 'checklist';
-	var $copyright = '<a href="https://addon.dismall.com/developer-32563.html" target="_blank">Yunnuo</a>';
+	var $copyright = '<a href="https://addon.dismall.com/developer-32563.html" target="_blank">云诺</a>';
 	var $type = '0'; 
 
 	function __construct() {
@@ -50,8 +50,8 @@ class editorblock_checklist {
             }
         ]
     },
-    "id": "UbEUIk82tj", // ไอดีบล็อก
-    "type": "checklist" // ประเภทบล็อก
+    "id": "UbEUIk82tj", // 区块id
+    "type": "checklist" // 区块类型
 }
 EOF;
 	}

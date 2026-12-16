@@ -8,17 +8,10 @@
 
 $data = [[
     'styleid' => '1',
-    'name' => '默認風格',
+    'name' => '預設風格',
     'available' => '1',
     'templateid' => '1',
     'extstyle' => 't1	t2	t3	t4	t5|',
     'version' => '1.0.0',
-  ],[
-    'styleid' => '2',
-    'name' => 'X5模版',
-    'available' => '1',
-    'templateid' => '2',
-    'extstyle' => '',
-    'version' => '',
   ],
 ];

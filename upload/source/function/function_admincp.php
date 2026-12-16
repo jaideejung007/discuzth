@@ -107,8 +107,12 @@ function cplang($name, $replace = [], $output = false, $mitframeApp = false) {
 	}
 	$lang = [];
 	$mitframeApp = $mitframeApp ?: (defined('MITFRAME_APP_ADMIN') ? MITFRAME_APP_ADMIN : '');
-	if($mitframeApp && file_exists($loadfile = MITFRAME_APP($mitframeApp).'/language/lang_admincp.php')) {
-		include $loadfile;
+	if($mitframeApp) {
+		if(!empty($_G['i18n']) && file_exists($loadfile = MITFRAME_APP($mitframeApp).'/i18n/'.$_G['i18n'].'/lang_admincp.php')) {
+			include $loadfile;
+		} elseif(file_exists($loadfile = MITFRAME_APP($mitframeApp).'/i18n/'.currentlang().'/lang_admincp.php')) {
+			include $loadfile;
+		}
 		$_G['lang']['admincp'] += $lang;
 	}
 
@@ -358,10 +362,10 @@ function cpmsg($message, $url = '', $type = 'error', $values = [], $extra = '', 
 				'</script>').
 			'</p></form><br />';
 	} elseif($type == 'loadingform') {
-		$message = "<form method=\"post\" action=\"$url\" id=\"loadingform\"><input type=\"hidden\" name=\"formhash\" value=\"".FORMHASH."\"><br />$message$extra<img src=\"".STATICURL."image/admincp/ajax_loader.gif\" class=\"marginbot\" /><br />".
+		$message = "<form method=\"post\" action=\"$url\" id=\"loadingform\"><input type=\"hidden\" name=\"formhash\" value=\"".FORMHASH."\"><br />$message$extra<div class=\"loading-wrap\" style=\"width: 100%\"><div class=\"loading-inner\"></div></div><br />".
 			'<p class="marginbot"><a href="###" onclick="$(\'loadingform\').submit();" class="lightlink">'.cplang('message_redirect').'</a></p></form><br /><script type="text/JavaScript">setTimeout("$(\'loadingform\').submit();", 2000);</script>';
 	} else {
-		$message .= $extra.($type == 'loading' ? '<img src="'.STATICURL.'image/admincp/ajax_loader.gif" class="marginbot" />' : '');
+		$message .= $extra.($type == 'loading' ? '<div class="loading-wrap"><div class="loading-inner"></div></div><br />' : '');
 		if($url) {
 			if($type == 'button') {
 				$message = "<br />$message<br /><p class=\"margintop\"><input type=\"submit\" class=\"btn\" name=\"submit\" value=\"".cplang('start')."\" onclick=\"location.href='$url'\" />";
@@ -1378,6 +1382,32 @@ function exportdata($name, $filename, $data, $return = false) {
 	dheader('Content-Type: text/json');
 	echo $plugin_export;
 	define('FOOTERDISABLED', 1);
+	exit();
+}
+
+function exportxmldata($name, $filename, $data) {
+	global $_G;
+	require_once libfile('class/xml');
+	$root = array(
+		'Title' => $name,
+		'Version' => $_G['setting']['version'],
+		'Time' => dgmdate(TIMESTAMP, 'Y-m-d H:i'),
+		'From' => $_G['setting']['bbname'].' ('.$_G['siteurl'].')',
+		'Data' => exportarray($data, 1)
+	);
+	$filename = strtolower(str_replace(array('!', ' '), array('', '_'), $name)).'_'.$filename.'.xml';
+	$plugin_export = array2xml($root, 1);
+	ob_end_clean();
+	dheader('Expires: Mon, 26 Jul 1997 05:00:00 GMT');
+	dheader('Last-Modified: '.gmdate('D, d M Y H:i:s').' GMT');
+	dheader('Cache-Control: no-cache, must-revalidate');
+	dheader('Pragma: no-cache');
+	dheader('Content-Encoding: none');
+	dheader('Content-Length: '.strlen($plugin_export));
+	dheader('Content-Disposition: attachment; filename='.$filename);
+	dheader('Content-Type: text/xml');
+	echo $plugin_export;
+	define('FOOTERDISABLED' , 1);
 	exit();
 }
 

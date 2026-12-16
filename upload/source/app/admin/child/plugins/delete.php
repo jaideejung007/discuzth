@@ -10,6 +10,10 @@ if(!defined('IN_DISCUZ') || !defined('IN_ADMINCP')) {
 	exit('Access Denied');
 }
 
+if(FORMHASH != $_GET['formhash']) {
+	cpmsg('undefined_action');
+}
+
 $plugin = table_common_plugin::t()->fetch($pluginid);
 $dir = substr($plugin['directory'], 0, -1);
 $modules = dunserialize($plugin['modules']);
@@ -26,8 +30,8 @@ if(!$importfile) {
 	$pluginarray = getimportdata('Discuz! Plugin');
 }
 if(!empty($pluginarray['checkfile']) && preg_match('/^[\w\.]+$/', $pluginarray['checkfile'])) {
-	$filename = DISCUZ_PLUGIN($plugin['identifier']).'/'.$pluginarray['checkfile'];
-	if(file_exists($filename)) {
+	$filename = issafepath(DISCUZ_PLUGIN($plugin['identifier']).'/'.$pluginarray['checkfile']);
+	if($filename) {
 		loadcache('pluginlanguage_install');
 		$installlang = $_G['cache']['pluginlanguage_install'][$plugin['identifier']];
 		@include $filename;
@@ -63,8 +67,8 @@ if(file_exists(DISCUZ_PLUGIN($dir).'/block/blockclass.php')) {
 }
 
 if(!empty($pluginarray['uninstallfile']) && preg_match('/^[\w\.]+$/', $pluginarray['uninstallfile'])) {
-	$filename = DISCUZ_PLUGIN($plugin['identifier']).'/'.$pluginarray['uninstallfile'];
-	if(file_exists($filename)) {
+	$filename = issafepath(DISCUZ_PLUGIN($plugin['identifier']).'/'.$pluginarray['uninstallfile']);
+	if($filename) {
 		loadcache('pluginlanguage_install');
 		$installlang = $_G['cache']['pluginlanguage_install'][$plugin['identifier']];
 		@include $filename;

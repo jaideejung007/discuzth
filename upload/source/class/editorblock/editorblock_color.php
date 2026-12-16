@@ -13,13 +13,13 @@ if(!defined('IN_DISCUZ')) {
 class editorblock_color {
 
 	var $version = '1.0.5';
-	var $name = 'สีข้อความ';
+	var $name = 'name';
 	var $available = 1; 
 	var $columns = 1; 
 	var $identifier = 'color';
-	var $description = 'ส่วนเสริมสีข้อความ';
+	var $description = 'description';
 	var $filename = 'color';
-	var $copyright = '<a href="https://addon.dismall.com/developer-32563.html" target="_blank">Yunnuo</a>';
+	var $copyright = '<a href="https://addon.dismall.com/developer-32563.html" target="_blank">云诺</a>';
 	var $type = '0'; 
 
 	function __construct() {

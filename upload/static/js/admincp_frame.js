@@ -121,8 +121,9 @@ function switchplatform(platform, newwindow) {
 
 function addplatform(platform, name) {
 	showMenu({'ctrlid': 'frameuinfo', 'pos': '34'});
+	var safename = htmlspecialchars(name);
 	document.querySelector('div.platform_box').insertAdjacentHTML('beforeend',
-	    '<a href="javascript:;" platform="' + platform + '" onclick="switchplatform(\'' + platform + '\', 0)"><i class="dzicon platform"></i> ' + htmlspecialchars(name) + '</a>')
+	    '<a href="javascript:;" platform="' + platform + '" title="' + safename + '" onclick="switchplatform(\'' + platform + '\', 0)"><i class="dzicon platform"></i><span class="platform_name">' + safename + '</span></a>')
 }
 
 function removeplatform(platform) {
@@ -706,5 +707,23 @@ function reloadmenu(selector) {
 		});
 	});
 };
+
+function switchColor() {
+	const form = new FormData(document.querySelector('#adminColor_form'));
+	const value = Object.fromEntries(new FormData(document.querySelector('#adminColor_form')));
+	if(!ADMIN_COLOR_VARS) {
+		return;
+	}
+	for(var v in ADMIN_COLOR_VARS) {
+		var _v = ADMIN_COLOR_VARS[v];
+		if(!value[_v]) {
+			continue;
+		}
+		document.documentElement.style.setProperty(_v, value[_v]);
+		document.querySelectorAll('.ifmcontainer .mainframe').forEach(function (iframe) {
+			iframe.contentWindow.document.documentElement.style.setProperty(_v, value[_v]);
+		});
+	}
+}
 
 _framemenu;

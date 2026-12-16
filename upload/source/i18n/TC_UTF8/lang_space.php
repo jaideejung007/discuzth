@@ -40,7 +40,7 @@ $lang = [
 	'friend_notice' => '好友',
 	'poll_comment' => '投票評論',
 	'poll_invite' => '投票邀請',
-	'default_albumname' => '默認相冊',
+	'default_albumname' => '預設相簿',
 	'credit' => '積分',
 	'credit_unit' => '個',
 	'man' => '男',
@@ -91,49 +91,48 @@ $lang = [
 	'friends' => '好友',
 	'blogs' => '日誌',
 	'threads' => '主題',
-	'albums' => '相冊',
+	'albums' => '相簿',
 	'sharings' => '分享',
 	'space_views' => '已有 <strong class="xi1">{views}</strong> 人來訪過',
 	'views' => '空間查看數',
-	'block1' => '自定義模塊1',
-	'block2' => '自定義模塊2',
-	'block3' => '自定義模塊3',
-	'block4' => '自定義模塊4',
-	'block5' => '自定義模塊5',
+	'block1' => '自定義模組1',
+	'block2' => '自定義模組2',
+	'block3' => '自定義模組3',
+	'block4' => '自定義模組4',
+	'block5' => '自定義模組5',
 	'blockdata' => ['personalinfo' => '個人資料', 'profile' => '頭像', 'doing' => '記錄', 'feed' => '動態',
-		'blog' => '日誌', 'stickblog' => '置頂日誌', 'album' => '相冊', 'friend' => '好友',
+		'blog' => '日誌', 'stickblog' => '置頂日誌', 'album' => '相簿', 'friend' => '好友',
 		'visitor' => '最近訪客', 'wall' => '留言板', 'share' => '分享',
-		'thread' => '主題', 'group' => ($_G['setting']['navs'][3]['navname'] ?? ''), 'music' => '音樂盒',
+		'thread' => '主題', 'group' => ($_G['setting']['navs'][3]['navname']??''), 'music' => '音樂盒',
 		'statistic' => '統計資訊',
-		'block1' => '自由模塊1', 'block2' => '自由模塊2', 'block3' => '自由模塊3',
-		'block4' => '自由模塊4', 'block5' => '自由模塊5'],
+		'block1' => '自由模組1', 'block2' => '自由模組2', 'block3' => '自由模組3',
+		'block4' => '自由模組4', 'block5' => '自由模組5'],
 
 	'block_title' => '<div class="blocktitle title"><span>{bname}</span>{more}</div>',
 	'blog_li' => '<dl class="bbda cl"><dt><a href="home.php?mod=space&uid={uid}&do=blog&id={blogid}" target="_blank">{subject}</a><span class="xg2 xw0"> {date}</span></dt>',
 	'blog_li_img' => '<dd class="atc"><a href="home.php?mod=space&uid={uid}&do=blog&id={blogid}" target="_blank"><img src="{src}" class="summaryimg" /></a></dd>',
-	'blog_li_ext' => '<dd class="xg1"><a href="home.php?mod=space&uid={uid}&do=blog&id={blogid}" target="_blank">({viewnum})次閲讀</a><span class="pipe">|</span><a href="home.php?mod=space&uid={uid}&do=blog&id={blogid}#comment" target="_blank">({replynum})個評論</a></dd>',
+	'blog_li_ext' => '<dd class="xg1"><a href="home.php?mod=space&uid={uid}&do=blog&id={blogid}" target="_blank">({viewnum})次閱讀</a><span class="pipe">|</span><a href="home.php?mod=space&uid={uid}&do=blog&id={blogid}#comment" target="_blank">({replynum})個評論</a></dd>',
 	'album_li' => '<li style="width:70px"><div class="c"><a href="home.php?mod=space&uid={uid}&do=album&id={albumid}" target="_blank" title="{albumname}, 更新 {date}"><img src="{src}" alt="{albumname}" width="70" height="70" /></a></div><p><a href="home.php?mod=space&uid={uid}&do=album&id={albumid}" target="_blank" title="{albumname}, 更新 {date}">{albumname}</a></p><span>圖片數: {picnum}</span></li>',
 	'doing_li' => '<li>{message}</li><br />{date} {from} 回覆({replynum})',
 	'visitor_anonymity' => '<div class="avatar48"><img src="image/magic/hidden.gif" alt="匿名"></div><p>匿名</p>',
 	'visitor_list' => '<a href="home.php?mod=space&uid={uid}" target="_blank" class="avt"><em class="{class}"></em><em class="{self}" onclick="javascript:removeVisitor(event, {cuid});" title="刪除訪問足跡"></em>{avatar}</a><p><a href="home.php?mod=space&uid={uid}" title="{username}">{username}</a></p>',
 	'wall_form' => '<div class="space_wall_post">
 						<form action="home.php?mod=spacecp&ac=comment" id="quickcommentform_{uid}" name="quickcommentform_{uid}" method="post" autocomplete="off" onsubmit="ajaxpost(\'quickcommentform_{uid}\', \'return_commentwall_{uid}\');doane(event);">
-							'.($_G['uid'] ? '<span id="message_face" onclick="showFace(this.id, \'comment_message\');return false;" class="cur1"><img src="'.STATICURL.'image/common/facelist.gif" alt="facelist" class="mbn vm" /></span>
+							'.($_G['uid']?'<span id="message_face" onclick="showFace(this.id, \'comment_message\');return false;" class="cur1"><img src="'.STATICURL.'image/common/facelist.gif" alt="facelist" class="mbn vm" /></span>
 							<br /><textarea name="message" id="comment_message" class="pt" rows="3" cols="60" onkeydown="ctrlEnter(event, \'commentsubmit_btn\');" style="width: 90%;"></textarea>
 							<input type="hidden" name="refer" value="home.php?mod=space&uid={uid}" />
 							<input type="hidden" name="id" value="{uid}" />
 							<input type="hidden" name="idtype" value="uid" />
-							<input type="hidden" name="commentsubmit" value="true" />' : ($_G['connectguest'] ? '<div class="pt hm">您需要 <a href="member.php?mod=connect" class="xi2">完善賬號資訊</a> 或 <a href="member.php?mod=connect&ac=bind" class="xi2">綁定已有賬號</a> 後才可以回帖</div>' : '<div class="pt hm">你需要登錄後才可以留言 <a href="member.php?mod=logging&action=login" onclick="showWindow(\'login\', this.href)" class="xi2">登錄</a> | <a href="member.php?mod='.$_G['setting']['regname'].'" class="xi2">'.$_G['setting']['reglinkname'].'</a></div>')).'
-							<p class="ptn"><button '.($_G['uid'] ? 'type="submit"' : 'type="button" onclick="showWindow(\'login\', \'member.php?mod=logging&action=login&guestmessage=yes\')"').' name="commentsubmit_btn" value="true" id="commentsubmit_btn" class="pn"><strong>留言</strong></button></p>
+							<input type="hidden" name="commentsubmit" value="true" />':($_G['connectguest']?'<div class="pt hm">您需要 <a href="member.php?mod=connect" class="xi2">完善賬號資訊</a> 或 <a href="member.php?mod=connect&ac=bind" class="xi2">綁定已有賬號</a> 後纔可以回帖</div>':'<div class="pt hm">你需要登入後纔可以留言 <a href="member.php?mod=logging&action=login" onclick="showWindow(\'login\', this.href)" class="xi2">登入</a> | <a href="member.php?mod='.$_G['setting']['regname'].'" class="xi2">'.$_G['setting']['reglinkname'].'</a></div>')).'
+							<p class="ptn"><button '.($_G['uid']?'type="submit"':'type="button" onclick="showWindow(\'login\', \'member.php?mod=logging&action=login&guestmessage=yes\')"').' name="commentsubmit_btn" value="true" id="commentsubmit_btn" class="pn"><strong>留言</strong></button></p>
 							<input type="hidden" name="handlekey" value="commentwall_{uid}" />
 							<span id="return_commentwall_{uid}"></span>
 							<input type="hidden" name="formhash" value="{FORMHASH}" />
-						</form>'.
-		($_G['uid'] ? '<script type="text/javascript">
+						</form>'.($_G['uid']?'<script type="text/javascript">
 							function succeedhandle_commentwall_{uid}(url, msg, values) {
 								wall_add(values[\'cid\']);
 							}
-						</script>' : '').'
+						</script>':'').'
 					</div>',
 	'wall_li' => '<dl class="bbda cl" id="comment_{cid}_li">
 				<dd class="m avt">
@@ -153,14 +152,14 @@ $lang = [
 	'wall_reply' => '<a href="home.php?mod=spacecp&ac=comment&op=reply&cid={cid}&handlekey=replycommenthk_{cid}" id="c_{cid}_reply" onclick="showWindow(this.id, this.href, \'get\', 0);">回覆</a>',
 	'group_li' => '<li><a href="forum.php?mod=group&fid={groupid}" target="_blank"><img src="{icon}" alt="{name}" /></a><p><a href="forum.php?mod=group&fid={groupid}" target="_blank">{name}</a></p></li>',
 	'poll_li' => '<div class="c z"><img alt="poll" src="'.STATICURL.'image/feed/poll.gif" alt="poll" class="t" /><h4 class="h"><a target="_blank" href="forum.php?mod=viewthread&tid={tid}" target="_blank">{subject}</a></h4><div class="mtn xg1">發佈時間：{dateline}</div></div>',
-	'music_no_content' => '還沒有設置音樂盒的內容',
+	'music_no_content' => '還沒有設定音樂盒的內容',
 	'block_profile_diy' => '裝扮空間',
 	'block_profile_wall' => '查看留言',
 	'block_profile_avatar' => '編輯頭像',
 	'block_profile_update' => '更新資料',
 	'block_profile_follow' => '查看廣播',
 	'block_profile_wall_to_me' => '給我留言',
-	'block_profile_friend_add' => '加為好友',
+	'block_profile_friend_add' => '加爲好友',
 	'block_profile_friend_ignore' => '解除好友',
 	'block_profile_poke' => '打個招呼',
 	'block_profile_sendmessage' => '發送消息',
@@ -169,7 +168,7 @@ $lang = [
 	'block_doing_no_content_publish' => '，<a href ="home.php?mod=space&uid={uid}&do=doing&view=me&from=space">更新記錄</a>',
 	'block_blog_no_content' => '現在還沒有日誌',
 	'block_blog_no_content_publish' => '，<a href ="home.php?mod=spacecp&ac=blog">發佈日誌</a>',
-	'block_album_no_content' => '現在還沒有相冊',
+	'block_album_no_content' => '現在還沒有相簿',
 	'block_album_no_content_publish' => '，<a href ="home.php?mod=spacecp&ac=upload">上傳圖片</a>',
 	'block_feed_no_content' => '現在還沒有動態',
 	'block_thread_no_content' => '現在還沒有主題',
@@ -189,13 +188,13 @@ $lang = [
 	'click_view' => '點擊查看',
 	'feed_view_only' => '只看此類動態',
 
-	'export_pm' => '導出短消息',
-	'pm_export_header' => 'Discuz! X 短消息記錄(此消息記錄不支持重新導入)',
+	'export_pm' => '導出短訊',
+	'pm_export_header' => 'Discuz! X 短訊記錄(此消息記錄不支持重新導入)',
 	'pm_export_touser' => '消息對象: {touser}',
 	'pm_export_subject' => '羣聊話題: {subject}',
 	'all' => '全部',
 	'manage_post' => '管理帖子',
-	'manage_album' => '管理相冊',
+	'manage_album' => '管理相簿',
 	'manage_blog' => '管理日誌',
 	'manage_comment' => '管理評論',
 	'manage_doing' => '管理記錄',
@@ -206,7 +205,7 @@ $lang = [
 	'manage_pic' => '管理圖片',
 
 	'sb_blog' => '{who}的日誌',
-	'sb_album' => '{who}的相冊',
+	'sb_album' => '{who}的相簿',
 	'sb_space' => '{who}的空間',
 	'sb_feed' => '{who}的動態',
 	'sb_doing' => '{who}的記錄',
@@ -226,20 +225,20 @@ $lang = [
 	'viewthread_userinfo_threads' => '主題',
 	'viewthread_userinfo_doings' => '記錄',
 	'viewthread_userinfo_blogs' => '日誌',
-	'viewthread_userinfo_albums' => '相冊',
+	'viewthread_userinfo_albums' => '相簿',
 	'viewthread_userinfo_sharings' => '分享',
 	'viewthread_userinfo_friends' => '好友',
 	'viewthread_userinfo_digest' => '精華',
 	'viewthread_userinfo_digestposts' => '精華',
 	'viewthread_userinfo_credits' => '積分',
-	'viewthread_userinfo_readperm' => '閲讀權限',
+	'viewthread_userinfo_readperm' => '閱讀權限',
 	'viewthread_userinfo_regtime' => '註冊時間',
-	'viewthread_userinfo_lastdate' => '最後登錄',
+	'viewthread_userinfo_lastdate' => '最後登入',
 	'viewthread_userinfo_oltime' => '在線時間',
 	'viewthread_userinfo_sellercredit' => '賣家信用',
 	'viewthread_userinfo_buyercredit' => '買家信用',
-	'viewthread_userinfo_follower' => '聽眾',
-	'viewthread_userinfo_following' => '收聽',
+	'viewthread_userinfo_follower' => '粉絲',
+	'viewthread_userinfo_following' => '關注',
 	'viewthread_userinfo_feeds' => '廣播',
 	'viewthread_userinfo_privacy' => '保密',
 	'follow_view_follow' => '我關注的',
@@ -253,17 +252,17 @@ $lang = [
 	'follow_view_type_thread' => '主題',
 	'follow_view_type_reply' => '回帖',
 	'follow_view_type_profile' => '個人資料',
-	'follow_view_type_follower' => '聽眾列表',
-	'follow_view_type_following' => '收聽用戶',
-	'follow_view_my_follower' => '我的聽眾',
-	'follow_view_my_following' => '我收聽的人',
-	'follow_view_do_follower' => '他的聽眾',
-	'follow_view_do_following' => '他收聽的人',
+	'follow_view_type_follower' => '粉絲列表',
+	'follow_view_type_following' => '關注用戶',
+	'follow_view_my_follower' => '我的粉絲',
+	'follow_view_my_following' => '我關注的人',
+	'follow_view_do_follower' => '他的粉絲',
+	'follow_view_do_following' => '他關注的人',
 	'follow_view_fulltext' => '...查看全文',
 	'follow_retract' => '收起',
 	'follow_click_play' => '點擊播放',
-	'follow_cancle_follow' => '取消收聽',
-	'follow_follow_ta' => '收聽TA',
+	'follow_cancle_follow' => '取消關注',
+	'follow_follow_ta' => '關注TA',
 
 
 ];

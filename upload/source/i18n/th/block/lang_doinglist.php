@@ -21,6 +21,6 @@ $lang =
 	'doinglist_orderby' => 'รูปแบบการจัดเรียงไทม์ไลน์',
 	'doinglist_orderby_comment' => 'ตั้งค่าฟิลด์หรือรูปแบบที่ใช้ในการจัดเรียงไทม์ไลน์',
 	'doinglist_orderby_dateline' => 'เรียงตามเวลาที่เผยแพร่ (ล่าสุดก่อน)',
-	'doinglist_orderby_replynum' => 'เรียงตามจำนวนการตอบกลับ (มากที่สุดก่อน)',
+	'doinglist_orderby_replynum' => 'เรียงตามจำนวนการตอบกลับ (มากที่สุดก่อน)'
 	];
 

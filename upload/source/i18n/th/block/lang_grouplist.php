@@ -32,6 +32,6 @@ $lang =
 	'grouplist_orderby_membernum' => 'เรียงตามจำนวนสมาชิก (มากที่สุดก่อน)',
 	'grouplist_orderby_activity' => 'เรียงตามความเคลื่อนไหว (มากที่สุดก่อน)',
 	'grouplist_orderby_commoncredits' => 'เรียงตามเครดิตส่วนกลาง (มากที่สุดก่อน)',
-	'grouplist_orderby_displayorder' => 'เรียงตามลำดับเริ่มต้น',
+	'grouplist_orderby_displayorder' => 'เรียงตามลำดับเริ่มต้น'
 	];
 

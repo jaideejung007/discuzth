@@ -147,7 +147,6 @@ $_config['output']['language'] 			= 'zh_cn';	// 页面语言 zh_cn/zh_tw
 $_config['output']['staticurl'] 		= 'static/';	// 站点静态文件路径，“/”结尾
 $_config['output']['ajaxvalidate']		= 0;		// 是否严格验证 Ajax 页面的真实性 0=关闭，1=打开
 $_config['output']['upgradeinsecure']		= 0;		// 在HTTPS环境下请求浏览器升级HTTP内链到HTTPS，此选项影响外域资源链接且与自定义CSP冲突 0=关闭(默认)，1=打开
-$_config['output']['css4legacyie']		= 1;		// 是否加载兼容低版本IE的css文件 0=关闭，1=打开（默认），关闭可避免现代浏览器加载不必要的数据，但IE6-8的显示效果会受较大影响，IE9受较小影响。
 $_config['output']['forcehttps']		= 0;            // 是否强制HTTPS访问 0=关闭，1=打开
 
 // COOKIE 设置
@@ -174,14 +173,13 @@ $_config['security']['querysafe']['afullnote']	= 0;
 $_config['security']['creditsafe']['second'] 	= 0;		// 开启用户积分信息安全，可防止并发刷分，满足 times(次数)/second(秒) 的操作无法提交
 $_config['security']['creditsafe']['times'] 	= 10;
 
-$_config['security']['fsockopensafe']['status']	        = 0;                            // 是否开启fsockopen安全检测
+$_config['security']['fsockopensafe']['status']	        = 1;                            // 是否开启fsockopen安全检测
 $_config['security']['fsockopensafe']['port']	        = array(80, 443);	        //fsockopen 有效的端口
 $_config['security']['fsockopensafe']['ipversion']	= array('ipv6', 'ipv4');	//fsockopen 有效的IP协议
 $_config['security']['fsockopensafe']['verifypeer']	= false;	                // fsockopen是否验证证书有效性，开启可提升安全性，但需自行解决证书配置问题
-$_config['security']['fsockopensafe']['allow_host'][0]  = '****.com';                   // 域名白名单
 
-$_config['security']['error']['showerror']      = '1';	//是否在数据库或系统严重异常时显示错误详细信息，0=不显示(更安全)，1=显示详细信息(默认)，2=只显示错误本身
-$_config['security']['error']['guessplugin']    = '1';	//是否在数据库或系统严重异常时猜测可能报错的插件，0=不猜测，1=猜测(默认)
+$_config['security']['error']['showerror']      = 2;	//是否在数据库或系统严重异常时显示错误详细信息，0=不显示(更安全)，1=显示详细信息，2=只显示错误本身(默认)
+$_config['security']['error']['guessplugin']    = 1;	//是否在数据库或系统严重异常时猜测可能报错的插件，0=不猜测，1=猜测(默认)
 
 // 管理中心设置
 $_config['admincp']['founder']			= '1';		// 站点创始人：拥有站点管理后台的最高权限，每个站点可以设置 1名或多名创始人

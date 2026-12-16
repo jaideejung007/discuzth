@@ -25,6 +25,74 @@
 <script type="text/javascript">
 	initdhnav("#dhnav_li");
 </script>
+<!--{if $_G['uid'] && helper_access::check_module('doing')}-->
+<!-- กล่องโพสต์แบบฝังด้านบนสไตล์ Weibo: ผู้ใช้ที่เข้าสู่ระบบสามารถโพสต์สเตตัสในหน้าปัจจุบันได้โดยตรง -->
+<div class="doing_quickpost">
+	<!--{template home/space_doing_form}-->
+</div>
+<!--{/if}-->
+<script type="text/javascript">
+// DPlayer 资源加载状态（移动端 common.js 无 html5Player，需自行加载）
+// 注意：必须定义在记录列表之前，视频项的内联脚本在解析时就会调用
+var doingDpLoaded = false;
+var doingDpLoading = false;
+var doingDpCallbacks = [];
+function doingVideoPlayer(id, src) {
+	var box = document.getElementById(id);
+	if (!box) {
+		return;
+	}
+	var start = function() {
+		box.innerHTML = '';
+		new DPlayer({
+			container: box,
+			autoplay: false,
+			preload: 'none',
+			mutex: true,
+			video: {
+				url: src,
+				pic: src + '.thumb.jpg'
+			}
+		});
+	};
+	if (typeof DPlayer !== 'undefined') {
+		start();
+		return;
+	}
+	doingDpCallbacks.push(start);
+	if (!doingDpLoaded && !doingDpLoading) {
+		doingDpLoading = true;
+		var css = document.createElement('link');
+		css.rel = 'stylesheet';
+		css.href = STATICURL + 'js/player/dplayer.min.css';
+		document.head.appendChild(css);
+		var js = document.createElement('script');
+		js.src = STATICURL + 'js/player/dplayer.min.js';
+		js.onload = function() {
+			doingDpLoaded = true;
+			var cbs = doingDpCallbacks;
+			doingDpCallbacks = [];
+			for (var i = 0; i < cbs.length; i++) {
+				cbs[i]();
+			}
+		};
+		document.body.appendChild(js);
+	}
+	var timer = setInterval(function() {
+		if (typeof DPlayer !== 'undefined') {
+			clearInterval(timer);
+			var cbs = doingDpCallbacks;
+			doingDpCallbacks = [];
+			for (var i = 0; i < cbs.length; i++) {
+				cbs[i]();
+			}
+		}
+	}, 100);
+	setTimeout(function() {
+		clearInterval(timer);
+	}, 10000);
+}
+</script>
 <div class="doing_list threadlist_box cl">
 	<div class="doing_list_box threadlist cl">
 		<!--{if $tagname}-->
@@ -66,6 +134,9 @@
 								<!--{loop $dv['attachments'] $attach}-->
 								<!--{if $attach['isimage']}-->
 								<div class="doing_card_piclist_item "><img lass="hl_noloadimage lazy lazy-fade-in" width="300" height="300" src="{$attach['thumb']}" data-src="{if $attach['remote']}{$_G['setting']['ftp']['attachurl']}{else}{$_G['setting']['attachurl']}{/if}doing/{$attach['attachment']}" zoomfile="{if $attach['remote']}{$_G['setting']['ftp']['attachurl']}{else}{$_G['setting']['attachurl']}{/if}doing/{$attach['attachment']}"></div>
+								<!--{else}-->
+								<div class="doing_card_video_item"><div id="doingvideo_$attach[aid]"></div></div>
+								<script type="text/javascript">doingVideoPlayer('doingvideo_$attach[aid]', '{if $attach['remote']}{$_G['setting']['ftp']['attachurl']}{else}{$_G['setting']['attachurl']}{/if}doing/$attach[attachment]');</script>
 								<!--{/if}-->
 								<!--{/loop}-->
 							</div>
@@ -85,6 +156,25 @@
 						</div>
 					</div>
 				<!--{/if}-->
+				<!--{if $dv['hotcomments']}-->
+				<div class="doing_hotcomments">
+					<!--{loop $dv['hotcomments'] $cm}-->
+					<div class="doing_hotcomment">
+						<div class="doing_hotcomment_avt"><a href="home.php?mod=space&uid=$cm['uid']"><!--{avatar($cm['uid'],'small')}--></a></div>
+						<div class="doing_hotcomment_body">
+							<p class="doing_hotcomment_text">
+								<a href="home.php?mod=space&uid=$cm['uid']" class="doing_hotcomment_author">$cm['username']</a>
+								<span class="doing_hotcomment_msg">：$cm['message']</span>
+							</p>
+							<p class="doing_hotcomment_meta"><span><!--{date($cm['dateline'], 'u')}--></span></p>
+						</div>
+					</div>
+					<!--{/loop}-->
+					<!--{if $hotcomment_count[$doid] > count($dv['hotcomments'])}-->
+					<a href="home.php?mod=space&do=doing&doid=$doid" class="doing_hotcomments_more"><!--{eval echo str_replace('@num@', $hotcomment_count[$doid], lang('home/template', 'doing_hotcomment_more'));}--><i class="dm-c-right"></i></a>
+					<!--{/if}-->
+				</div>
+				<!--{/if}-->
 				<div class="doing_card_bottom">
 					<div class="doing_card_bottom_left">
 						<span class="doing_card_info-bottom-info"></span>
@@ -92,13 +182,13 @@
 					<div class="doing_card_bottom_right">
 						<!--{if helper_access::check_module('doing')}-->
 						<!--{if count($dolist) == 1}-->
-						<!-- 单条记录页面：弹出评论框 -->
+						<!-- หน้าสเตตัสเดี่ยว: แสดงป๊อปอัปกล่องแสดงความคิดเห็น -->
 						<a href="home.php?mod=spacecp&ac=doing&op=docomment&handlekey=msg_0&doid=$doid&docid=0&key=$key" class="recommend{if $_G['uid']} dialog{/if}" data-doid="$doid">
 							<i class="dm-chat-s"></i>
 							<span class="bottom_num"><!--{if $dv['replynum']}-->$dv['replynum']<!--{else}-->{lang reply}<!--{/if}--></span>
 						</a>
 						<!--{else}-->
-						<!-- 列表页面：跳转详情页 -->
+						<!-- หน้ารายการ: ไปยังหน้ารายละเอียด -->
 						<a href="home.php?mod=space&do=doing&doid=$doid" class="recommend doing_comment_btn" data-doid="$doid">
 							<i class="dm-chat-s"></i>
 							<span class="bottom_num"><!--{if $dv['replynum']}-->$dv['replynum']<!--{else}-->{lang reply}<!--{/if}--></span>
@@ -144,7 +234,7 @@
 </div>
 </div>
 <script type="html" id="commentItemTemplate">
-	<!-- 完整的评论项模板 -->
+	<!-- เทมเพลตรายการความคิดเห็นฉบับสมบูรณ์ -->
 	<div id="comment_{:id:}_li" class="{:comment_class:}" data-root-id="{:root_id:}">
 		<!--{:avatar_html:}-->
 		<div class="comment-content">
@@ -166,16 +256,16 @@
 </script>
 
 <script type="html" id="commentToggleTemplate">
-	<!-- 评论展开/折叠按钮模板 -->
+	<!-- เทมเพลตปุ่มขยาย/ย่อความคิดเห็น -->
 	<div class="comment-toggle" data-root-id="{:root_id:}">
 		<a href="javascript:;" class="toggle-comment-btn" onclick="toggle_child_comments({:root_id:});">
-			<span class="toggle-icon">+</span> ดูความคิดเห็นเพิ่มเติมอีก {:hide_count:} รายการ
+			<span class="toggle-icon">+</span> ดูเพิ่มเติมอีก {:hide_count:} ความคิดเห็น
 		</a>
 	</div>
 </script>
 
 <script type="html" id="commentListTemplate">
-	<!-- 评论列表模板 -->
+	<!-- เทมเพลตรายการความคิดเห็น -->
 	<span id="{:key:}_form_{:doid:}_0"></span>
 	<div class="doing-card-comments">
 		{:comment_items:}
@@ -185,34 +275,34 @@
 </script>
 
 <script type="html" id="noCommentsTemplate">
-	<!-- 简化的无评论模板 -->
+	<!-- เทมเพลตแบบย่อเมื่อไม่มีความคิดเห็น -->
 	<span id="{:key:}_form_{:doid:}_0"></span>
-	<div class="no-comments">ยังไม่มีความคิดเห็น มาเป็นคนแรกที่เจิมเลย!</div>
+	<div class="no-comments">ยังไม่มีความคิดเห็น มาเจิมเป็นคนแรกเลย</div>
 	<div class="comment-triangle"></div>
 </script>
 
 <script type="html" id="toggleOpenTemplate">
-	<!-- 评论展开按钮模板 -->
-	<span class="toggle-icon">-</span> พับเก็บความคิดเห็น
+	<!-- เทมเพลตปุ่มขยายความคิดเห็น -->
+	<span class="toggle-icon">-</span> ย่อความคิดเห็น
 </script>
 
 <script type="html" id="toggleCloseTemplate">
-	<!-- 评论折叠按钮模板 -->
-	<span class="toggle-icon">+</span> ดูความคิดเห็นเพิ่มเติมอีก {:hide_count:} รายการ
+	<!-- เทมเพลตปุ่มย่อความคิดเห็น -->
+	<span class="toggle-icon">+</span> ดูเพิ่มเติมอีก {:hide_count:} ความคิดเห็น
 </script>
 
 <script type="html" id="loadMoreBtnTemplate">
-	<!-- 加载更多按钮模板 -->
-	<a href="javascript:;" onclick="loadMoreComments({:doid:}, '{:key:}', {:next_page:});">โหลดความคิดเห็นเพิ่มเติม......</a>
+	<!-- เทมเพลตปุ่มโหลดเพิ่มเติม -->
+	<a href="javascript:;" onclick="loadMoreComments({:doid:}, '{:key:}', {:next_page:});">โหลดความคิดเห็นเพิ่มเติม...</a>
 </script>
 
 <script type="text/javascript">
-// ตัวแปร Global สำหรับเก็บเลขหน้าปัจจุบัน เพื่อให้สอดคล้องกับเวอร์ชัน PC
+// 保存当前页码的全局变量，与电脑版保持一致
 var current_comment_pages = {};
 
-// สร้าง HTML สำหรับรายการความคิดเห็นเดี่ยว - ใช้เทมเพลต <script type="html">
+// 生成单个评论项HTML - 使用<script type="html">模板
 function generateCommentItemHTML(comment, doid, key) {
-	// หากเป็นปุ่มขยาย/พับเก็บ ให้ใช้เทมเพลต toggle
+	// 如果是展开/折叠按钮，使用toggle模板
 	if (comment.is_toggle) {
 		var template = document.getElementById('commentToggleTemplate').innerHTML;
 		var data = {
@@ -223,31 +313,32 @@ function generateCommentItemHTML(comment, doid, key) {
 			.replace(/{:hide_count:}/g, data.hide_count);
 	}
 	
-	// ความคิดเห็นทั่วไป ให้ใช้เทมเพลต commentItem
+	// 普通评论，使用commentItem模板
 	var template = document.getElementById('commentItemTemplate').innerHTML;
 	var commentClass = 'comment-item';
 	if (comment.layer > 0) commentClass += ' comment-item-child';
 	if (comment.is_hidden) commentClass += ' comment-item-hidden';
 	
-	// สร้าง HTML รูปโปรไฟล์
+	// 生成头像HTML（一级、二级评论都显示头像，二级评论头像更小）
 	var avatarHtml = '';
-	if (comment.layer == 0) {
-		avatarHtml = '<div class="comment-avatar"><a href="home.php?mod=space&uid=' + comment.uid + '"><img src="' + comment.avatar + '" alt="' + comment.username + '" class="avatar-small"></a></div>';
+	{
+		var avatarSize = comment.layer == 0 ? 34 : 24;
+		avatarHtml = '<div class="comment-avatar"><a href="home.php?mod=space&uid=' + comment.uid + '"><img src="' + comment.avatar + '" alt="' + comment.username + '" class="avatar-small" style="width:' + avatarSize + 'px;height:' + avatarSize + 'px;"></a></div>';
 	}
 	
-	// สร้าง HTML ข้อมูลการตอบกลับ
+	// 生成回复信息HTML
 	var replyToUserHtml = '';
 	if (comment.reply_to_user) {
 		replyToUserHtml = '<span class="comment-reply-to">ตอบกลับ <a href="home.php?mod=space&uid=' + comment.reply_uid + '">' + comment.reply_to_user + '</a></span>';
 	}
 	
-	// สร้าง HTML ปุ่มลบ
+	// 生成删除按钮HTML
 	var deleteBtnHtml = '';
 	if (comment.can_delete) {
 		deleteBtnHtml = '<a href="home.php?mod=spacecp&ac=doing&op=delete&doid=' + comment.doid + '&docid=' + comment.id + '&handlekey=doinghk_' + comment.doid + '_' + comment.id + '" id="' + key + '_doing_delete_' + comment.doid + '_' + comment.id + '" class="comment-action comment-action-delete dialog">ลบ</a>';
 	}
 	
-	// แทนที่ตัวแปรในเทมเพลต
+	// 替换模板变量
 	var html = template;
 	html = html.replace(/{:id:}/g, comment.id);
 	html = html.replace(/{:uid:}/g, comment.uid);
@@ -265,31 +356,31 @@ function generateCommentItemHTML(comment, doid, key) {
 	html = html.replace(/{:reply_to_user:}/g, replyToUserHtml);
 	html = html.replace(/{:delete_btn:}/g, deleteBtnHtml);
 	
-	// ลบแท็กคอมเมนต์ที่ไม่มีเนื้อหาออกทั้งหมด
+	// 移除所有没有内容的注释标签
 	html = html.replace(/<!--\s*-->\s*/g, '');
 	
 	return html;
 }
 
-// สร้าง HTML รายการความคิดเห็น - ใช้เทมเพลต <script type="html">
+// 生成评论列表HTML - 使用<script type="html">模板
 function generateCommentHTML(data, doid, key) {
-	// หากไม่มีความคิดเห็น ให้ใช้เทมเพลต noComments
+	// 如果没有评论，使用noComments模板
 	if (!data.list || data.list.length === 0) {
 		var template = document.getElementById('noCommentsTemplate').innerHTML;
 		return template.replace(/{:key:}/g, key)
 			.replace(/{:doid:}/g, doid);
 	}
 	
-	// หากมีแสดงความคิดเห็น ให้ใช้เทมเพลต commentList
+	// 有评论，使用commentList模板
 	var template = document.getElementById('commentListTemplate').innerHTML;
 	
-	// สร้าง HTML สำหรับรายการความคิดเห็นทั้งหมด
+	// 生成所有评论项的HTML
 	var commentItemsHTML = '';
 	for (var i = 0; i < data.list.length; i++) {
 		commentItemsHTML += generateCommentItemHTML(data.list[i], doid, key);
 	}
 	
-	// สร้าง HTML สำหรับปุ่มโหลดเพิ่มเติม
+	// 生成加载更多按钮HTML
 	var loadMoreHtml = '';
 	var hasMore = data.total_pages > 1 && data.page < data.total_pages;
 	if (hasMore) {
@@ -299,14 +390,14 @@ function generateCommentHTML(data, doid, key) {
 		loadMoreHtml += '</div>';
 	}
 	
-	// แทนที่ตัวแปรในเทมเพลต
+	// 替换模板变量
 	var html = template;
 	html = html.replace(/{:key:}/g, key);
 	html = html.replace(/{:doid:}/g, doid);
 	html = html.replace(/{:comment_items:}/g, commentItemsHTML);
 	html = html.replace(/{:load_more_html:}/g, loadMoreHtml);
 	
-	// ลบแท็กคอมเมนต์ที่ไม่มีเนื้อหาออกทั้งหมด
+	// 移除所有没有内容的注释标签
 	html = html.replace(/<!--\s*-->/g, '');
 	
 	return html;
@@ -319,7 +410,7 @@ function generateCommentHTML(data, doid, key) {
 	var hiddenComments = document.querySelectorAll('.comment-item-hidden[data-root-id="' + root_id + '"]');
 	
 	if (toggleIcon.textContent === '+') {
-		// ขยายความคิดเห็น
+		// 展开评论
 		var openTemplate = document.getElementById('toggleOpenTemplate').innerHTML;
 		toggleBtn.innerHTML = openTemplate;
 		for (var i = 0; i < hiddenComments.length; i++) {
@@ -327,7 +418,7 @@ function generateCommentHTML(data, doid, key) {
 			hiddenComments[i].classList.remove('comment-item-hidden');
 		}
 	} else {
-		// พับเก็บความคิดเห็น
+		// 折叠评论
 		var closeTemplate = document.getElementById('toggleCloseTemplate').innerHTML;
 		var data = {
 			hide_count: hiddenComments.length
@@ -346,8 +437,8 @@ function generateCommentHTML(data, doid, key) {
 		var formContainer = document.getElementById(formId);
 		
 		if (formContainer && formContainer.innerHTML === '') {
-			// หากยังไม่มีแบบฟอร์ม ให้โหลดแบบฟอร์ม
-			var url = 'home.php?mod=spacecp&ac=doing&op=docomment&handlekey=msg_' + doid + '&doid=' + doid + '&docid=' + docid + '&key=' + key;
+			// 如果表单不存在，加载表单
+			var url = 'home.php?mod=spacecp&ac=doing&op=docomment&handlekey=msg_' + doid + '&doid=' + doid + '&docid=' + docid + '&key=' + key + '&fragment=1';
 			var xhr = new XMLHttpRequest();
 			xhr.onreadystatechange = function() {
 				if (xhr.readyState === 4 && xhr.status === 200) {
@@ -357,7 +448,7 @@ function generateCommentHTML(data, doid, key) {
 			xhr.open('GET', url, true);
 			xhr.send();
 		} else if (formContainer) {
-			// หากมีแบบฟอร์มอยู่แล้ว ให้สลับการแสดงผล/ซ่อน
+			// 如果表单已存在，切换显示/隐藏
 			if (formContainer.style.display === 'none') {
 				formContainer.style.display = '';
 			} else {
@@ -366,57 +457,57 @@ function generateCommentHTML(data, doid, key) {
 		}
 	}
 
-	// ฟังก์ชันโหลดความคิดเห็นเฉพาะสำหรับมือถือ ร้องขอข้อมูล JSON และนำมาแทรก - กำหนดไว้ใน Global Scope
-	function docomment_get(doid, key, page, append) {
+	// 移动端专用的评论加载函数，请求JSON数据并解析插入 - 定义在全局作用域
+	function docomment_get(doid, key, page, append, callback) {
 		var showid = key + '_' + doid;
 		var opid = key + '_do_a_op_' + doid;
 		var commentContainerId = key + 'dl' + doid;
 		
-		// สร้าง URL คำร้องขอ Discuz! จะตรวจหาอุปกรณ์เคลื่อนที่โดยอัตโนมัติและส่งข้อมูลกลับเป็น JSON
+		// 构建请求URL，Discuz!会自动判断移动端并返回JSON数据
 		var url = 'home.php?mod=spacecp&ac=doing&op=getcomment&handlekey=msg_' + doid + '&doid=' + doid + '&key=' + key;
 		
-		// จัดการตรรกะเลขหน้า
+		// 处理页码逻辑
 		var current_page = page || current_comment_pages[doid] || 1;
 		current_comment_pages[doid] = current_page;
 		
-		// ตรวจสอบว่า URL ปัจจุบันมีพารามิเตอร์ doid (หน้าสเตตัสเดี่ยว) หรือบันทึกเลขหน้าไว้แล้วหรือไม่
+		// 检查当前页面URL是否包含doid参数（单条动态详情页）或是否已经保存了页码
 		var currentUrl = window.location.href;
 		if (currentUrl.indexOf('doid=') > -1 || typeof current_comment_pages[doid] !== 'undefined') {
-			// หน้าสเตตัสเดี่ยวหรือบันทึกเลขหน้าแล้ว ให้เพิ่มพารามิเตอร์ page_c
+			// 单条动态详情页或已经保存过页码，添加page_c参数
 			url += '&page_c=' + current_page;
 		}
 		
-		// ร้องขอรายการความคิดเห็นแบบ Asynchronous (รูปแบบ JSON)
+		// 异步请求评论列表（JSON格式）
 		var xhr = new XMLHttpRequest();
 		xhr.onreadystatechange = function() {
 			if (xhr.readyState === 4 && xhr.status === 200) {
 				try {
-					// วิเคราะห์ข้อมูล JSON
+					// 解析JSON数据
 					var response = JSON.parse(xhr.responseText);
 					
-					// แทรกผลลัพธ์ลงในคอนเทนเนอร์ {$key}dl{$doid}
+					// 将结果插入到 {$key}dl{$doid} 容器中
 					var commentContainer = document.getElementById(commentContainerId);
 					if (commentContainer) {
 						if (append && response.list.length > 0) {
-							// เพิ่มความคิดเห็นต่อท้ายรายการที่มีอยู่
+							// 追加评论到现有列表
 							var commentsHtml = '';
 							for (var i = 0; i < response.list.length; i++) {
 								commentsHtml += generateCommentItemHTML(response.list[i], doid, key);
 							}
 							
-							// ค้นหาคอนเทนเนอร์รายการความคิดเห็น
+							// 找到评论列表容器
 							var commentList = commentContainer.querySelector('.doing-card-comments');
 							if (commentList) {
-								// ค้นหาปุ่มโหลดเพิ่มเติม และแทรกไว้ข้างหน้าปุ่มนั้น
+								// 找到加载更多按钮，插入到其前面
 								var loadMoreBtn = commentContainer.querySelector('.comment-load-more');
 								if (loadMoreBtn) {
 									loadMoreBtn.insertAdjacentHTML('beforebegin', commentsHtml);
 								} else {
-									// หากไม่มีปุ่มโหลดเพิ่มเติม ให้เพิ่มไว้ท้ายรายการโดยตรง
+									// 如果没有加载更多按钮，直接添加到列表末尾
 									commentList.insertAdjacentHTML('beforeend', commentsHtml);
 								}
 								
-								// อัปเดตปุ่มโหลดเพิ่มเติม
+								// 更新加载更多按钮
 			if (loadMoreBtn) {
 				if (response.page < response.total_pages) {
 					var nextPage = response.page + 1;
@@ -432,17 +523,25 @@ function generateCommentHTML(data, doid, key) {
 						.replace(/{:next_page:}/g, data.next_page);
 					loadMoreBtn.innerHTML = html;
 				} else {
-					// ไม่มีเนื้อหาความคิดเห็นเพิ่มเติม ให้ลบปุ่มโหลดเพิ่มเติมออก
+					// 没有更多评论，移除加载更多按钮
 					loadMoreBtn.remove();
 				}
 			}
 							}
 						} else {
-							// สร้าง HTML รายการความคิดเห็นและแทนที่เนื้อหาเดิม
+							// 生成评论列表HTML并替换现有内容
 							var html = generateCommentHTML(response, doid, key);
 							commentContainer.innerHTML = html;
-							// แสดงคอนเทนเนอร์ความคิดเห็น
+							// 显示评论容器
 							commentContainer.style.display = '';
+						}
+					}
+					// 评论渲染完成后触发回调（如单条详情页自动拉起回复框）
+					if (typeof callback === 'function') {
+						try {
+							callback(response);
+						} catch (e) {
+							console.error('docomment_get callback error:', e);
 						}
 					}
 				} catch (error) {
@@ -454,119 +553,166 @@ function generateCommentHTML(data, doid, key) {
 		xhr.send();
 	}
 
-	// ฟังก์ชันโหลดความคิดเห็นเพิ่มเติม
+	// 加载更多评论函数
 	function loadMoreComments(doid, key, page) {
 		docomment_get(doid, key, page, true);
 	}
 
-	// ใช้สไตล์ดั้งเดิมของ Discuz แทบไม่มีการใช้ CSS ที่กำหนดเอง
+	// 使用Discuz原生样式，几乎不使用自定义CSS
 var style = document.createElement('style');
-style.textContent = `		/* คอนเทนเนอร์ความคิดเห็น - ใช้สไตล์ดั้งเดิม .do_comment ของ Discuz */
+style.textContent = `		/* 评论列表容器 */
 		.doing-card-comments {
-			padding: 10px;
+			padding: 2px 2px 0;
 		}
 
-		/* รายการความคิดเห็น - ใช้สไตล์ดั้งเดิม .imglist li ของ Discuz */
+		/* 一级评论：微博式 头像 + 昵称 + 内容 + 底部操作栏 */
 		.comment-item {
 			display: flex;
-			margin-bottom: 10px;
-			padding: 10px 0;
+			padding: 14px 0;
 			border-bottom: 1px solid var(--dz-BOR-ed);
 		}
-
-		/* ความคิดเห็นย่อย */
-		.comment-item-child {
-			margin-left: 40px;
-			margin-top: 8px;
+		.comment-item:last-child {
+			border-bottom: none;
 		}
-
-		/* ความคิดเห็นที่ถูกซ่อน */
-		.comment-item-hidden {
-			display: none;
-		}
-
-		/* รูปโปรไฟล์ในความคิดเห็น - ใช้สไตล์ดั้งเดิม .imglist .mimg ของ Discuz */
 		.comment-avatar {
+			flex-shrink: 0;
 			margin-right: 10px;
 		}
-
-		/* รูปโปรไฟล์ขนาดเล็ก - ใช้สไตล์รูปโปรไฟล์ดั้งเดิมของ Discuz */
 		.comment-avatar img {
-			width: 32px;
-			height: 32px;
+			width: 34px;
+			height: 34px;
 			border-radius: 50%;
+			display: block;
 		}
-
-		/* เนื้อหาความคิดเห็น */
 		.comment-content {
 			flex: 1;
+			min-width: 0;
 		}
-
-		/* ส่วนหัวความคิดเห็น */
 		.comment-header {
+			display: flex;
+			align-items: baseline;
+			gap: 6px;
 			margin-bottom: 5px;
 		}
-
-		/* ผู้เขียนความคิดเห็น - ใช้สไตล์ดั้งเดิมของ Discuz */
 		.comment-author {
-			font-weight: 700;
-			color: var(--dz-FC-color);
-			margin-right: 5px;
+			font-size: 14px;
+			font-weight: 600;
+			color: var(--dz-BG-color);
+			text-decoration: none;
 		}
-
-		/* ข้อมูลการตอบกลับ */
 		.comment-reply-to {
-			color: var(--dz-FC-999);
 			font-size: 12px;
+			color: var(--dz-FC-999);
 		}
-
-		/* การดำเนินการกับความคิดเห็น */
+		.comment-reply-to a {
+			color: var(--dz-BG-color);
+		}
+		.comment-body {
+			font-size: 14px;
+			line-height: 21px;
+			color: var(--dz-FC-333);
+			word-break: break-all;
+			overflow-wrap: break-word;
+		}
+		.comment-footer {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-top: 8px;
+		}
+		.comment-time {
+			font-size: 12px;
+			color: var(--dz-FC-999);
+		}
 		.comment-actions {
 			display: flex;
-			gap: 10px;
+			gap: 16px;
 			font-size: 12px;
 		}
-
-		/* ปุ่มดำเนินการกับความคิดเห็น - ใช้สไตล์ดั้งเดิมของ Discuz */
 		.comment-action {
 			color: var(--dz-FC-999);
 			text-decoration: none;
 		}
-
-		/* ปุ่มตอบกลับ - ใช้สไตล์ดั้งเดิมของ Discuz */
-		.comment-action-reply {
-			color: var(--dz-FC-color);
+		.comment-action:active {
+			color: var(--dz-BG-color);
 		}
 
-		/* ปุ่มลบ - ใช้สไตล์ดั้งเดิมของ Discuz */
-		.comment-action-delete {
-			color: var(--dz-FC-a);
+		/* 二级评论：灰底圆角卡片，紧凑排版，无头像 */
+		.comment-item-child {
+			display: flex;
+			margin: 8px 0 0 44px;
+			padding: 8px 10px;
+			background: var(--dz-BG-5);
+			border-radius: 8px;
+			border-bottom: none;
+		}
+		.comment-item-child .comment-avatar {
+			flex-shrink: 0;
+			margin-right: 8px;
+		}
+		.comment-item-child .comment-header {
+			margin-bottom: 2px;
+		}
+		.comment-item-child .comment-author {
+			font-size: 13px;
+		}
+		.comment-item-child .comment-body {
+			font-size: 13px;
+			line-height: 19px;
+		}
+		.comment-item-child .comment-footer {
+			margin-top: 4px;
 		}
 
-		/* ปุ่มขยาย/พับเก็บ */
+		/* 隐藏的评论 */
+		.comment-item-hidden {
+			display: none;
+		}
+
+		/* 展开/收起更多二级评论 */
 		.comment-toggle {
 			text-align: center;
-			margin: 10px 0;
+			margin: 8px 0 0 44px;
+			padding: 6px 0;
+			font-size: 12px;
+			color: var(--dz-FC-999);
+		}
+		.comment-toggle a {
+			color: inherit;
+			text-decoration: none;
+		}
+		.comment-toggle .toggle-icon {
+			display: inline-block;
+			margin-right: 4px;
+			font-weight: 700;
 		}
 
-		/* ปุ่มโหลดเพิ่มเติม - ใช้สไตล์ปุ่มดั้งเดิมของ Discuz */
+		/* 加载更多评论：整块灰色按钮 */
 		.comment-load-more {
+			margin-top: 12px;
+		}
+		.comment-load-more a {
+			display: block;
 			text-align: center;
-			margin-top: 10px;
+			padding: 10px 0;
+			font-size: 13px;
+			color: var(--dz-FC-999);
+			background: var(--dz-BG-5);
+			border-radius: 8px;
+			text-decoration: none;
 		}
 
-		/* แจ้งเตือนเมื่อไม่มีความคิดเห็น - ใช้สไตล์สถานะว่างดั้งเดิมของ Discuz */
+		/* 无评论提示 */
 		.no-comments {
 			text-align: center;
 			color: var(--dz-FC-999);
 			padding: 20px;
-			background-color: var(--dz-BG-5);
-			border-radius: 4px;
+			font-size: 13px;
 		}
 	`;
 document.head.appendChild(style);
 	document.addEventListener('DOMContentLoaded', function() {
-		// ฟีเจอร์กดถูกใจ
+		// 点赞功能
 		var recommendBtns = document.querySelectorAll('.doing_recommend_btn');
 		for (let i = 0; i < recommendBtns.length; i++) {
 			recommendBtns[i].addEventListener('click', function() {
@@ -607,53 +753,56 @@ document.head.appendChild(style);
 			});
 		}
 
-		// หน้าสเตตัสเดี่ยว โหลดรายการความคิดเห็นแบบ Asynchronous
-		// ใช้ตัวแปรเทมเพลต PHP เพื่อตรวจสอบว่าเป็นหน้าสเตตัสเดี่ยวหรือไม่
+		// 单条记录页面异步加载评论列表
+		// 使用PHP模板变量判断是否为单条记录页面
 		<!--{if count($dolist) == 1}-->
-		// หากเป็นหน้าสเตตัสเดี่ยว ให้ดำเนินการโหลดรายการความคิดเห็นแบบ Asynchronous
+		// 单条记录页面，执行异步加载评论列表
 		var doid = '<!--{$doid}-->';
 		var key = '<!--{$key}-->';
 
-		// เรียกใช้ฟังก์ชัน docomment_get ซึ่งเหมือนกับเวอร์ชัน PC
-		docomment_get(doid, key, 1);
+		// 调用与电脑版一致的docomment_get函数
+		// 评论列表渲染完成后自动拉起顶部回复框，对齐电脑端单条详情页交互
+		docomment_get(doid, key, 1, false, function() {
+			docomment_form(doid, 0, key);
+		});
 
-		// ฟีเจอร์โหลดความคิดเห็นเพิ่มเติมโดยอัตโนมัติ
+		// 自动加载更多评论功能
 		var autoLoadEnabled = true;
 		var isLoading = false;
 
-		// ตรวจจับเหตุการณ์การเลื่อน เพื่อโหลดข้อมูลอัตโนมัติเมื่อเลื่อนลงถึงด้านล่าง
+		// 监听滚动事件，实现滑动到底部自动加载
 		window.addEventListener('scroll', function() {
 			if (!autoLoadEnabled || isLoading) {
 				return;
 			}
 
-			// คำนวณตำแหน่งการเลื่อน
+			// 计算滚动位置
 			var scrollTop = window.scrollY || document.documentElement.scrollTop;
 			var scrollHeight = document.body.scrollHeight || document.documentElement.scrollHeight;
 			var clientHeight = window.innerHeight || document.documentElement.clientHeight;
 			var distanceToBottom = scrollHeight - (scrollTop + clientHeight);
 
-			// ตรวจสอบว่าเลื่อนถึงด้านล่างหรือไม่ (ภายในระยะ 100px จากขอบล่าง)
+			// 检查是否滚动到底部（距离底部100px以内）
 			if (distanceToBottom <= 100) {
-				// ดึงปุ่มโหลดเพิ่มเติมทั้งหมด
+				// 获取所有加载更多按钮
 				var loadMoreBtns = document.querySelectorAll('.comment-load-more');
 				if (loadMoreBtns.length > 0) {
 					isLoading = true;
-					// กระตุ้นเหตุการณ์การคลิกที่ปุ่มโหลดเพิ่มเติมปุ่มสุดท้าย (เพื่อรองรับกรณีที่มีหลายสเตตัส)
+					// 触发最后一个加载更多按钮的点击事件（处理可能存在的多个动态）
 					var lastLoadMoreBtn = loadMoreBtns[loadMoreBtns.length - 1];
-					// เรียกใช้ฟังก์ชัน loadMoreComments โดยตรง แทนที่จะพึ่งพาการคลิกปุ่ม
+					// 直接调用loadMoreComments函数，而不是依赖按钮点击
 					var doid = lastLoadMoreBtn.getAttribute('data-doid');
 					var key = lastLoadMoreBtn.getAttribute('data-key');
 					var nextPage = lastLoadMoreBtn.getAttribute('data-next-page');
 					if (doid && key && nextPage) {
 						loadMoreComments(doid, key, nextPage);
 					}
-					// ตั้งค่าสถานะการโหลด เพื่อป้องกันการทำงานซ้ำซ้อน
+					// 设置加载状态，防止重复触发
 					setTimeout(function() {
 						isLoading = false;
-					}, 1500); // กลับสู่สถานะพร้อมโหลดหลังจากผ่านไป 1.5 วินาที เพื่อให้เวลาในการประมวลผลคำร้องขออย่างเพียงพอ
+					}, 1500); // 1.5秒后恢复加载状态，给足够的时间完成请求
 				} else {
-					// ไม่มีเนื้อหาเพิ่มเติม ให้ปิดการใช้งานการโหลดอัตโนมัติ
+					// 没有更多评论，禁用自动加载
 					autoLoadEnabled = false;
 				}
 			}
