@@ -245,7 +245,7 @@
 			<!--{eval $maVals = array_values($maTop);}-->
 			<!--{if count($maPos) > 15}-->
 				<!--{eval $maVals[] = array_sum(array_slice($maPos, 15));}-->
-				<!--{eval $maCats[] = '其他';}-->
+				<!--{eval $maCats[] = 'อื่น ๆ';}-->
 			<!--{/if}-->
 			<!--{eval $mmNames = array_column((array)$members, 'username', 'uid');}-->
 			<!--{eval $mmTotals = array_replace(array_fill_keys(array_keys($mmNames), 0), array_map('intval', array_column((array)$members, 'total', 'uid')));}-->

@@ -126,6 +126,11 @@ if($_GET['view'] == 'online') {
 		$backlist = table_home_blacklist::t()->fetch_all_by_uid($space['uid'], $start, $perpage);
 		$members = table_common_member::t()->fetch_all(array_keys($backlist));
 		foreach($backlist as $buid => $value) {
+			
+			
+			if(empty($members[$buid])) {
+				continue;
+			}
 			$value = array_merge($value, $members[$buid]);
 			$value['isfriend'] = 0;
 			$fuids[] = $value['uid'];

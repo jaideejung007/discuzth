@@ -33,7 +33,7 @@ $lang =
 
 	'feed_showcredit' => '{actor} ได้มอบเครดิตติดอันดับจำนวน {credit} เครดิต ให้แก่ {fusername} เพื่อช่วยเพิ่มอันดับใน <a href="misc.php?mod=ranklist&type=member" target="_blank">ท็อปชาร์ตยอดนิยม</a>',
 	'feed_showcredit_self' => '{actor} ได้เพิ่มเครดิตติดอันดับจำนวน {credit} เครดิต เพื่อเพิ่มอันดับของตัวเองใน <a href="misc.php?mod=ranklist&type=member" target="_blank">ท็อปชาร์ตยอดนิยม</a>',
-	'feed_doing_title' => '{actor}：{message}',
+	'feed_doing_title' => '{actor}: {message}',
 	'feed_friend_title' => '{actor} และ {touser} ได้กลายเป็นเพื่อนกันเรียบร้อยแล้ว',
 
 
@@ -87,13 +87,13 @@ $lang =
 	'feed_reply_reward_message' => '',
 
 	'feed_thread_activity_title' => '{actor} ได้สร้างกิจกรรมใหม่',
-	'feed_thread_activity_message' => '<b>{subject}</b><br />เวลาเริ่มต้น：{starttimefrom}<br />สถานที่จัดกิจกรรม：{activityplace}<br />{message}',
+	'feed_thread_activity_message' => '<b>{subject}</b><br />เวลาเริ่มต้น: {starttimefrom}<br />สถานที่จัดกิจกรรม: {activityplace}<br />{message}',
 
 	'feed_reply_activity_title' => '{actor} ได้ลงชื่อเข้าร่วมกิจกรรม: {subject}',
 	'feed_reply_activity_message' => '',
 
 	'feed_thread_debate_title' => '{actor} ได้สร้างกระทู้โต้วาทีใหม่',
-	'feed_thread_debate_message' => '<b>{subject}</b><br />ฝ่ายสนับสนุน：{affirmpoint}<br />ฝ่ายค้าน：{negapoint}<br />{message}',
+	'feed_thread_debate_message' => '<b>{subject}</b><br />ฝ่ายสนับสนุน: {affirmpoint}<br />ฝ่ายค้าน: {negapoint}<br />{message}',
 
 	'feed_thread_debatevote_title_1' => '{actor} เข้าร่วมการโต้วาที {subject} ในฐานะฝ่ายสนับสนุน',
 	'feed_thread_debatevote_title_2' => '{actor} เข้าร่วมการโต้วาที {subject} ในฐานะฝ่ายค้าน',

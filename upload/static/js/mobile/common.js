@@ -791,7 +791,7 @@ function footlink() {
 function initdhnav(containerSelector = '#dhnavs_li', activeClass = 'mon', customOptions = {}) {
     const container = document.querySelector(containerSelector);
     if (!container) {
-        console.warn('Swiper容器不存在:', containerSelector);
+        console.warn('ไม่พบคอนเทนเนอร์ Swiper:', containerSelector);
         return null;
     }
 
@@ -853,11 +853,11 @@ function home_getgroup(gid) {
                 if (targetNames) {
                     targetNames.innerHTML += s + ',';
                 } else {
-                    console.warn('未找到ID为target_names的元素');
+                    console.warn('ไม่พบอิลิเมนต์ที่มี ID เป็น target_names');
                 }
             })
             .catch(error => {
-                console.error('请求失败:', error);
+                console.error('คำขอไม่สำเร็จ:', error);
             });
     }
 }
@@ -896,7 +896,7 @@ function showmobilecalendar(event, controlid1, addtime1, startdate1, enddate1, h
 	}
 
 	const title = popup.querySelector('.title');
-	if (title) title.textContent = $L('select_datetime') || '选择日期时间';
+	if (title) title.textContent = $L('select_datetime') || 'เลือกวันที่และเวลา';
 
 	const content = popup.querySelector('.discuz-calendar-content');
 	content.innerHTML = '';
@@ -920,7 +920,7 @@ function showmobilecalendar(event, controlid1, addtime1, startdate1, enddate1, h
 
 	const yearDisplay = document.createElement('span');
 	yearDisplay.className = 'nav-label';
-	yearDisplay.textContent = selectedYear + ($L('year') || '年');
+	yearDisplay.textContent = selectedYear + ($L('year') || ' ปี');
 
 	const nextYear = document.createElement('a');
 	nextYear.href = 'javascript:;';
@@ -955,7 +955,7 @@ function showmobilecalendar(event, controlid1, addtime1, startdate1, enddate1, h
 
 	const monthDisplay = document.createElement('span');
 	monthDisplay.className = 'nav-label';
-	monthDisplay.textContent = (selectedMonth + 1) + ($L('month') || '月');
+	monthDisplay.textContent = (selectedMonth + 1) + ($L('month') || ' เดือน');
 
 	const nextMonth = document.createElement('a');
 	nextMonth.href = 'javascript:;';
@@ -978,7 +978,7 @@ function showmobilecalendar(event, controlid1, addtime1, startdate1, enddate1, h
 	// 星期标题
 	const weekHeader = document.createElement('div');
 	weekHeader.className = 'discuz-calendar-week';
-	const weekDays = [$L('sun')||'日', $L('mon')||'一', $L('tue')||'二', $L('wed')||'三', $L('thu')||'四', $L('fri')||'五', $L('sat')||'六'];
+	const weekDays = [$L('sun')||'อา', $L('mon')||'จ', $L('tue')||'อ', $L('wed')||'พ', $L('thu')||'พฤ', $L('fri')||'ศ', $L('sat')||'ส'];
 	for (let i = 0; i < 7; i++) {
 		const wd = document.createElement('span');
 		wd.textContent = weekDays[i];
@@ -999,7 +999,7 @@ function showmobilecalendar(event, controlid1, addtime1, startdate1, enddate1, h
 
 		const timeLabel = document.createElement('div');
 		timeLabel.className = 'discuz-calendar-time-label';
-		timeLabel.textContent = $L('select_time') || '选择时间';
+		timeLabel.textContent = $L('select_time') || 'เลือกเวลา';
 		timeSection.appendChild(timeLabel);
 
 		const timeRow = document.createElement('div');
@@ -1009,7 +1009,7 @@ function showmobilecalendar(event, controlid1, addtime1, startdate1, enddate1, h
 		for (let h = 0; h < 24; h++) {
 			const opt = document.createElement('option');
 			opt.value = h;
-			opt.textContent = zerofill(h) + ($L('hour') || '时');
+			opt.textContent = zerofill(h) + ($L('hour') || ' น.');
 			if (h == selectedHour) opt.selected = true;
 			hourSelect.appendChild(opt);
 		}
@@ -1022,7 +1022,7 @@ function showmobilecalendar(event, controlid1, addtime1, startdate1, enddate1, h
 		for (let m = 0; m < 60; m += (halfhour ? 30 : 1)) {
 			const opt = document.createElement('option');
 			opt.value = m;
-			opt.textContent = zerofill(m) + ($L('min') || '分');
+			opt.textContent = zerofill(m) + ($L('min') || ' นาที');
 			if (m == selectedMinute) opt.selected = true;
 			minuteSelect.appendChild(opt);
 		}
@@ -1071,8 +1071,8 @@ function showmobilecalendar(event, controlid1, addtime1, startdate1, enddate1, h
 	}
 
 	function updateCalendar() {
-		yearDisplay.textContent = selectedYear + ($L('year') || '年');
-		monthDisplay.textContent = (selectedMonth + 1) + ($L('month') || '月');
+		yearDisplay.textContent = selectedYear + ($L('year') || ' ปี');
+		monthDisplay.textContent = (selectedMonth + 1) + ($L('month') || ' เดือน');
 
 		daysGrid.innerHTML = '';
 
@@ -1135,9 +1135,9 @@ function createCalendarDom() {
 	popup.className = 'discuz-calendar-popup';
 	popup.innerHTML = `
 		<div class="discuz-calendar-header">
-			<button class="btn-cancel">${$L('cancel') || '取消'}</button>
-			<div class="title">${$L('select_datetime') || '选择日期时间'}</div>
-			<button class="btn-confirm">${$L('confirm') || '确定'}</button>
+			<button class="btn-cancel">${$L('cancel') || 'ยกเลิก'}</button>
+			<div class="title">${$L('select_datetime') || 'เลือกวันที่และเวลา'}</div>
+			<button class="btn-confirm">${$L('confirm') || 'ยืนยัน'}</button>
 		</div>
 		<div class="discuz-calendar-content"></div>
 	`;

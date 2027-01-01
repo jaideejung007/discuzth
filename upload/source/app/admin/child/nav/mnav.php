@@ -59,6 +59,10 @@ EOT;
 		}
 
 		// 先将所有导航项的identifier设为空
+		$navlist = [];
+		foreach(table_common_nav::t()->fetch_all_by_navtype(6) as $nav) {
+			$navlist[$nav['id']] = $nav;
+		}
 		foreach($navlist as $nav) {
 			table_common_nav::t()->update($nav['id'], ['identifier' => '']);
 		}
@@ -138,7 +142,7 @@ EOT;
 
 		showformheader("nav&operation=mnav&do=edit&id=$id");
 		showtableheader();
-		showsetting('misc_customnav_icon', 'iconnew', $nav['icon'], 'text', '', 0, '支持图片URL或字体图标代码，例如：<br/>图片URL: http://example.com/icon.png<br/>字体图标: &amp;#xf015; (FontAwesome图标代码)');
+		showsetting('misc_customnav_icon', 'iconnew', $nav['icon'], 'text', '', 0, 'รองรับ URL รูปภาพหรือโค้ดฟอนต์ไอคอน เช่น:<br/>URL รูปภาพ: http://example.com/icon.png<br/>ฟอนต์ไอคอน: &amp;#xf015; (โค้ดไอคอน FontAwesome)');
 		showsetting('misc_customnav_name', 'namenew', $nav['name'], 'text');
 		showsetting('misc_customnav_url', 'urlnew', $nav['url'], 'text', $nav['type'] == '0');
 		if($nav['type']) {

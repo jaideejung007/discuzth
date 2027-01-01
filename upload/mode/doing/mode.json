@@ -1,0 +1,55 @@
+{
+    "id": "doing",
+    "name": "โหมดชุมชนขนาดย่อม",
+    "description": "รูปแบบชุมชนขนาดย่อมที่เน้นสเตตัส (เนื้อหาสั้น) เป็นหลัก: หน้าแรกแสดงฟีดสเตตัสทั้งเว็บไซต์ รองรับข้อความ รูปภาพ การกดถูกใจ และความคิดเห็น ใช้ธีมชุมชนขนาดย่อมทั้งบนเดสก์ท็อปและมือถือ",
+    "version": "1.0.0",
+    "compat": {
+        "discuz": ">=X5.0"
+    },
+    "scope": "site",
+    "front": {
+        "type": "app",
+        "target": "home.php?mod=space&do=doing&view=all",
+        "title": "สเตตัส"
+    },
+    "skin": {
+        "dir": "discuz_doing",
+        "assign": true,
+        "mobile": true,
+        "optional": false
+    },
+    "modules": {
+        "doing": 1
+    },
+    "nav": {
+        "upsert": [
+            {
+                "key": "doing-home",
+                "name": "สเตตัส",
+                "title": "Doing",
+                "url": "home.php?mod=space&do=doing&view=all",
+                "navtype": 0,
+                "type": 1,
+                "available": 1,
+                "displayorder": 3
+            }
+        ]
+    },
+    "settings": {
+        "doingstatus": "1"
+    },
+    "data": [],
+    "requires": {
+        "modules": [
+            "doing"
+        ]
+    },
+    "teardown": {
+        "data": "keep",
+        "nav": "restore",
+        "skin": "keep"
+    },
+    "mobile": {
+        "strategy": "touch"
+    }
+}

@@ -1,0 +1,83 @@
+{
+    "id": "portal",
+    "name": "โหมดพอร์ทัล",
+    "description": "เว็บไซต์เนื้อหาที่เน้นบทความพอร์ทัลเป็นหลัก: รวมบทความล่าสุดแสดงที่หน้าแรก สร้างหมวดหมู่ “ข่าวสาร” และเมนูนำทางหมวดหมู่ให้อัตโนมัติ ใช้ธีมพอร์ทัลทั้งบนเดสก์ท็อปและมือถือ",
+    "version": "1.0.0",
+    "compat": {
+        "discuz": ">=X5.0"
+    },
+    "scope": "site",
+    "front": {
+        "type": "app",
+        "target": "portal.php",
+        "title": "Portal"
+    },
+    "skin": {
+        "dir": "discuz_portal",
+        "assign": true,
+        "mobile": true,
+        "optional": false
+    },
+    "modules": {
+        "portal": 1,
+        "forum": 1
+    },
+    "nav": {
+        "enable": [
+            { "id": 1 },
+            { "id": 2 }
+        ],
+        "upsert": [
+            {
+                "key": "portal-news-channel",
+                "name": "ข่าวสาร",
+                "title": "News",
+                "url": "portal.php?mod=list&catid={catid:ข่าวสาร}",
+                "identifier": "{catid:ข่าวสาร}",
+                "navtype": 0,
+                "type": 4,
+                "available": 1,
+                "displayorder": 2
+            }
+        ]
+    },
+    "settings": {
+        "portalstatus": "1",
+        "mobile": {
+            "portal": {
+                "catnav": 1,
+                "wzpicture": 1,
+                "wzlist": 1
+            }
+        }
+    },
+    "data": [
+        {
+            "type": "portalcategory",
+            "match": { "catname": "ข่าวสาร" },
+            "attrs": {
+                "catname": "ข่าวสาร",
+                "upid": 0,
+                "shownav": 1,
+                "closed": 0,
+                "allowcomment": 1,
+                "displayorder": 0,
+                "primaltplname": "./template/default:portal/list",
+                "articleprimaltplname": "./template/default:portal/view"
+            }
+        }
+    ],
+    "requires": {
+        "modules": [
+            "portal"
+        ]
+    },
+    "teardown": {
+        "data": "keep",
+        "nav": "restore",
+        "skin": "keep"
+    },
+    "mobile": {
+        "strategy": "touch"
+    }
+}

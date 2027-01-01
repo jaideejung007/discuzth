@@ -83,6 +83,7 @@ $actives = [$_GET['view'] => ' class="a"'];
 
 $tagid = empty($_GET['tagid']) ? 0 : intval($_GET['tagid']);
 $doid = empty($_GET['doid']) ? 0 : intval($_GET['doid']);
+$isdoingdetail = !$tagid && $doid > 0;
 $all_doids = $clist = $newdoids = [];
 $pricount = 0;
 if($doid) {
@@ -137,6 +138,8 @@ if($count) {
 			$dolist[] = $value;
 		}
 	}
+	
+	doing_article_attach($dolist, $_G['uid'], null, $isdoingdetail);
 }
 if($doid && is_numeric($doid)) {
 	$dovalue = empty($dolist) ? [] : $dolist[0];
@@ -167,10 +170,34 @@ foreach ($dolist as &$dv) {
 unset($dv);
 
 
+$debate_doids = [];
+foreach($dolist as $dv) {
+	if(empty($dv['status']) && !empty($dv['fields']['debate'])) {
+		$debate_doids[] = $dv['doid'];
+	}
+}
+if($debate_doids) {
+	$debate_stat = table_home_docomment::t()->fetch_debate_stat_by_doids($debate_doids, $_G['uid']);
+	foreach($dolist as &$dv) {
+		if(empty($dv['status']) && !empty($dv['fields']['debate'])) {
+			$dv['debate'] = doing_debate_format($dv['fields']['debate'], $_G['uid'], isset($debate_stat[$dv['doid']]) ? $debate_stat[$dv['doid']] : [], $dv['uid']);
+		}
+	}
+	unset($dv);
+}
+
+
 
 $hotcomment_count = [];
 if (empty($doid) && !empty($all_doids)) {
 	$hotcomments = table_home_docomment::t()->fetch_hot_top_by_doids($all_doids, 3);
+	$hot_docids = array_column($hotcomments, 'id');
+	$hot_recommend_status = $_G['uid'] && $hot_docids ? table_home_docomment_recomend_log::t()->fetch_all_by_docids_uid($hot_docids, $_G['uid']) : [];
+	foreach($hotcomments as &$cm) {
+		$cm['recomends'] = intval($cm['recomends']);
+		$cm['recommendstatus'] = !empty($hot_recommend_status[$cm['id']]) ? 1 : 0;
+	}
+	unset($cm);
 	foreach ($hotcomments as $cm) {
 		$dv_hot[$cm['doid']][] = $cm;
 	}

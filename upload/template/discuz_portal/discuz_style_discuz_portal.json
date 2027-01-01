@@ -1,0 +1,570 @@
+{
+    "Title": "Discuz! Style",
+    "Version": "X5.0",
+    "Time": "2026-11-25 00:00",
+    "From": "Discuz!",
+    "Data": {
+        "styleid": "0",
+        "name": "เทมเพลตพอร์ทัล X5",
+        "desc": "ธีมสไตล์นิตยสารที่ออกแบบมาสำหรับโหมดพอร์ทัล ครอบคลุมหน้าแรกพอร์ทัล รายการหมวดหมู่ รายละเอียดบทความ และหน้าหัวข้อพิเศษ พร้อมรองรับข้อมูลส่วนตัว ศูนย์ตั้งค่า การแจ้งเตือน และหน้าต่างป๊อปอัปทั้งเว็บไซต์ แสดงผลสวยงามเป็นหนึ่งเดียวทั้งเดสก์ท็อปและมือถือ รองรับการเปิด-ปิดและปรับแต่งข้อความผ่านระบบหลังบ้าน",
+        "available": "1",
+        "templateid": "0",
+        "extstyle": "",
+        "version": "X5.0",
+        "tplname": "เทมเพลตพอร์ทัล X5",
+        "directory": ".\/template\/discuz_portal",
+        "copyright": "Discuz!",
+        "style": {
+            "menuhoverbgcolor": "#14283f",
+            "menucurbgcolor": "#14283f",
+            "lightlink": "#78828f",
+            "floatbgcolor": "#ffffff",
+            "dropmenubgcolor": "#ffffff",
+            "floatmaskbgcolor": "#0f1720",
+            "dropmenuborder": "#e4e8ee",
+            "specialbg": "#f2f4f7",
+            "specialborder": "#e4e8ee",
+            "commonbg": "#ffffff",
+            "commonborder": "#e4e8ee",
+            "inputbg": "#ffffff",
+            "stypeid": "1",
+            "inputborderdarkcolor": "#ccd4de",
+            "headerbgcolor": "",
+            "headerborder": "0",
+            "sidebgcolor": "#f2f4f7",
+            "msgfontsize": "15px",
+            "bgcolor": "#f5f6f8",
+            "noticetext": "#b3401f",
+            "highlightlink": "#14283f",
+            "link": "#1a2430",
+            "lighttext": "#78828f",
+            "midtext": "#4e5b6a",
+            "tabletext": "#1a2430",
+            "smfontsize": "12px",
+            "threadtitlefont": "Georgia,'Songti SC','Noto Serif SC',serif",
+            "threadtitlefontsize": "22px",
+            "smfont": "-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft Yahei',sans-serif",
+            "titlebgcolor": "#f2f4f7",
+            "fontsize": "15px\/1.7",
+            "font": "-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft Yahei',sans-serif",
+            "styleimgdir": "template\/discuz_portal\/static\/",
+            "imgdir": "",
+            "boardimg": "logo.svg",
+            "searchimg": "",
+            "touchimg": "logo.svg",
+            "available": "",
+            "headertext": "#1a2430",
+            "footertext": "#78828f",
+            "menubgcolor": "#14283f",
+            "menutext": "#e8ecf2",
+            "menuhovertext": "#ffffff",
+            "wrapbg": "#ffffff",
+            "wrapbordercolor": "#e4e8ee",
+            "contentwidth": "1200px",
+            "contentseparate": "#f2f4f7",
+            "inputborder": "#ccd4de",
+            "btnbg": "#b3401f",
+            "btntxt": "#ffffff",
+            "btnbga": "#8f3115",
+            "btntxta": "#ffffff"
+        },
+        "var": {
+            "pt_ui_page": {
+                "displayorder": "0",
+                "title": "โทนสีและเลย์เอาต์",
+                "description": "โทนสีหลักของเทมเพลต ความกว้างคอนเทนเนอร์ และความโค้งมน การเปลี่ยนแปลงจะมีผลทันทีทั้งบนเดสก์ท็อปและมือถือ",
+                "variable": "pt_ui_page",
+                "type": "stylePage",
+                "value": "",
+                "extra": ""
+            },
+            "pt_accent": {
+                "displayorder": "1",
+                "title": "สีเน้น",
+                "description": "สีที่ใช้กับปุ่ม แท็ก และข้อความเน้น ค่าเริ่มต้น #b3401f",
+                "variable": "pt_accent",
+                "type": "color",
+                "value": "#b3401f",
+                "extra": ""
+            },
+            "pt_ink": {
+                "displayorder": "2",
+                "title": "สีตัวอักษรเนื้อหา",
+                "description": "สีหลักของหัวข้อและเนื้อหา ค่าเริ่มต้น #1a2430",
+                "variable": "pt_ink",
+                "type": "color",
+                "value": "#1a2430",
+                "extra": ""
+            },
+            "pt_bg": {
+                "displayorder": "3",
+                "title": "สีพื้นหลังหน้าเว็บ",
+                "description": "สีพื้นหลังของหน้าเว็บทั้งหมด ค่าเริ่มต้น #f5f6f8",
+                "variable": "pt_bg",
+                "type": "color",
+                "value": "#f5f6f8",
+                "extra": ""
+            },
+            "pt_line": {
+                "displayorder": "4",
+                "title": "สีเส้นขอบ",
+                "description": "สีขอบการ์ด ตาราง และเส้นแบ่ง ค่าเริ่มต้น #e4e8ee",
+                "variable": "pt_line",
+                "type": "color",
+                "value": "#e4e8ee",
+                "extra": ""
+            },
+            "pt_width": {
+                "displayorder": "5",
+                "title": "ความกว้างคอนเทนเนอร์หน้าเว็บ",
+                "description": "ความกว้างสูงสุดของพื้นที่เนื้อหาบนคอมพิวเตอร์ หน่วย px ค่าเริ่มต้น 1200",
+                "variable": "pt_width",
+                "type": "number",
+                "value": "1200",
+                "extra": ""
+            },
+            "pt_radius": {
+                "displayorder": "6",
+                "title": "ขนาดความโค้งมน",
+                "description": "ความโค้งมนของการ์ดและแผงควบคุม หน่วย px ค่าเริ่มต้น 14",
+                "variable": "pt_radius",
+                "type": "number",
+                "value": "14",
+                "extra": ""
+            },
+            "pt_serif": {
+                "displayorder": "7",
+                "title": "ใช้ฟอนต์แบบมีเชิงสำหรับหัวข้อ",
+                "description": "ใช้ฟอนต์ตระกูลมีเชิง (Serif) สำหรับหัวข้อและเนื้อหาบทความเพื่อให้ใกล้เคียงการจัดหน้านิตยสาร หากเลือก “ไม่” จะใช้ฟอนต์ไม่มีเชิง (Sans-serif) ทั้งหมด",
+                "variable": "pt_serif",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_brand_page": {
+                "displayorder": "10",
+                "title": "ส่วนหัวเว็บไซต์",
+                "description": "",
+                "variable": "pt_brand_page",
+                "type": "stylePage",
+                "value": "",
+                "extra": ""
+            },
+            "pt_logo_text": {
+                "displayorder": "11",
+                "title": "ข้อความโลโก้",
+                "description": "เว้นว่างไว้เพื่อใช้รูปภาพโลโก้จากการตั้งค่าสไตล์ในระบบหลังบ้าน หากกรอกข้อความจะแสดงเป็นโลโก้ข้อความแทน",
+                "variable": "pt_logo_text",
+                "type": "text",
+                "value": "",
+                "extra": ""
+            },
+            "pt_slogan": {
+                "displayorder": "12",
+                "title": "คำโปรยใต้โลโก้",
+                "description": "ข้อความสั้น ๆ ที่แสดงด้านล่างหรือด้านขวาของข้อความโลโก้ เว้นว่างไว้หากไม่ต้องการแสดง",
+                "variable": "pt_slogan",
+                "type": "text",
+                "value": "บันทึกเรื่องราวที่ควรค่าแก่การมองเห็น",
+                "extra": ""
+            },
+            "pt_header_search": {
+                "displayorder": "13",
+                "title": "ช่องค้นหาส่วนหัว",
+                "description": "แสดงช่องค้นหาทั้งเว็บไซต์ในส่วนหัวหรือไม่",
+                "variable": "pt_header_search",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_header_sticky": {
+                "displayorder": "14",
+                "title": "ตรึงเมนูนำทางด้านบน",
+                "description": "เมื่อเลื่อนหน้าเว็บขึ้น เมนูนำทางหลักจะตรึงติดอยู่ด้านบนของหน้าต่าง",
+                "variable": "pt_header_sticky",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_header_topbar": {
+                "displayorder": "15",
+                "title": "แถบเครื่องมือด้านบน",
+                "description": "แสดงแถบเครื่องมือขนาดเล็กด้านบนเว็บไซต์ (เมนูนำทางเว็บไซต์และทางลัด)",
+                "variable": "pt_header_topbar",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_nav_num": {
+                "displayorder": "16",
+                "title": "จำนวนรายการเมนูนำทางหลัก",
+                "description": "จำนวนรายการสูงสุดที่แสดงในเมนูนำทางหลัก ส่วนที่เหลือจะเก็บไว้ใน “เพิ่มเติม” ค่าเริ่มต้น 8",
+                "variable": "pt_nav_num",
+                "type": "number",
+                "value": "8",
+                "extra": ""
+            },
+            "pt_publish": {
+                "displayorder": "17",
+                "title": "ปุ่มส่งบทความส่วนหัว",
+                "description": "แสดงทางเข้าส่งบทความที่ส่วนหัวหรือไม่",
+                "variable": "pt_publish",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_publish_text": {
+                "displayorder": "18",
+                "title": "ข้อความปุ่มส่งบทความ",
+                "description": "เว้นว่างไว้จะแสดงเป็น “ส่งบทความ”",
+                "variable": "pt_publish_text",
+                "type": "text",
+                "value": "ร่วมส่งบทความ",
+                "extra": ""
+            },
+            "pt_home_page": {
+                "displayorder": "20",
+                "title": "หน้าแรกพอร์ทัล",
+                "description": "",
+                "variable": "pt_home_page",
+                "type": "stylePage",
+                "value": "",
+                "extra": ""
+            },
+            "pt_home_hero": {
+                "displayorder": "21",
+                "title": "ข่าวเด่นพาดหัว",
+                "description": "แสดงบทความพาดหัวล่าสุดที่ด้านบนของหน้าแรกหรือไม่",
+                "variable": "pt_home_hero",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_home_hero_style": {
+                "displayorder": "22",
+                "title": "รูปแบบพาดหัว",
+                "description": "เลือกรูปแบบการแสดงผลของพื้นที่พาดหัว",
+                "variable": "pt_home_hero_style",
+                "type": "select",
+                "value": "2",
+                "extra": "1 = ภาพใหญ่เต็มความกว้าง\n2 = ภาพซ้ายข้อความขวา\n3 = ข้อความล้วน"
+            },
+            "pt_home_grid": {
+                "displayorder": "23",
+                "title": "จำนวนคอลัมน์การ์ด",
+                "description": "จำนวนการ์ดบทความที่แสดงต่อแถวในหน้าแรก ค่าเริ่มต้น 3",
+                "variable": "pt_home_grid",
+                "type": "number",
+                "value": "3",
+                "extra": ""
+            },
+            "pt_home_sections": {
+                "displayorder": "24",
+                "title": "จำนวนบล็อกหมวดหมู่",
+                "description": "แสดงเนื้อหาแยกตามหมวดหมู่ในหน้าแรก สูงสุดกี่หมวดหมู่ ค่าเริ่มต้น 3 ใส่ 0 เพื่อปิดการแบ่งโซน",
+                "variable": "pt_home_sections",
+                "type": "number",
+                "value": "3",
+                "extra": ""
+            },
+            "pt_home_section_num": {
+                "displayorder": "25",
+                "title": "จำนวนบทความต่อหมวดหมู่",
+                "description": "จำนวนบทความที่แสดงในแต่ละบล็อกหมวดหมู่บนหน้าแรก ค่าเริ่มต้น 4",
+                "variable": "pt_home_section_num",
+                "type": "number",
+                "value": "4",
+                "extra": ""
+            },
+            "pt_home_sidebar": {
+                "displayorder": "26",
+                "title": "แถบด้านข้างหน้าแรก",
+                "description": "แสดงแถบด้านขวาในหน้าแรกหรือไม่",
+                "variable": "pt_home_sidebar",
+                "type": "radio",
+                "value": "0",
+                "extra": ""
+            },
+            "pt_home_pic": {
+                "displayorder": "27",
+                "title": "แสดงภาพย่อบทความ",
+                "description": "แสดงรูปภาพบทความในแบบรายการและแบบการ์ดหรือไม่",
+                "variable": "pt_home_pic",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_home_summary": {
+                "displayorder": "28",
+                "title": "แสดงบทคัดย่อบทความ",
+                "description": "แสดงบทคัดย่อบทความในแบบรายการและแบบการ์ดหรือไม่",
+                "variable": "pt_home_summary",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_more_text": {
+                "displayorder": "29",
+                "title": "ข้อความลิงก์ “เพิ่มเติม”",
+                "description": "ข้อความลิงก์ทางด้านขวาของหัวข้อบล็อกหมวดหมู่ เว้นว่างไว้จะแสดงเป็น “เพิ่มเติม”",
+                "variable": "pt_more_text",
+                "type": "text",
+                "value": "ดูทั้งหมด",
+                "extra": ""
+            },
+            "pt_channel_page": {
+                "displayorder": "30",
+                "title": "หน้าหมวดหมู่",
+                "description": "",
+                "variable": "pt_channel_page",
+                "type": "stylePage",
+                "value": "",
+                "extra": ""
+            },
+            "pt_list_style": {
+                "displayorder": "31",
+                "title": "การจัดเรียงบทความในหมวดหมู่",
+                "description": "เลือกรูปแบบการแสดงผลรายการบทความในหน้าหมวดหมู่",
+                "variable": "pt_list_style",
+                "type": "select",
+                "value": "1",
+                "extra": "1 = รายการภาพและข้อความ\n2 = ตารางการ์ด"
+            },
+            "pt_list_thumb": {
+                "displayorder": "32",
+                "title": "ภาพย่อในรายการ",
+                "description": "แสดงภาพย่อบทความในรายการภาพและข้อความหรือไม่",
+                "variable": "pt_list_thumb",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_list_sidebar": {
+                "displayorder": "33",
+                "title": "แถบด้านข้างหมวดหมู่",
+                "description": "แสดงแถบด้านขวาในหน้าหมวดหมู่หรือไม่",
+                "variable": "pt_list_sidebar",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_list_num": {
+                "displayorder": "34",
+                "title": "จำนวนบทความแนะนำในแถบด้านข้าง",
+                "description": "จำนวนรายการ “บทความล่าสุด” ที่แสดงในแถบด้านข้างของหน้าหมวดหมู่และหน้าบทความ ค่าเริ่มต้น 8",
+                "variable": "pt_list_num",
+                "type": "number",
+                "value": "8",
+                "extra": ""
+            },
+            "pt_article_page": {
+                "displayorder": "40",
+                "title": "หน้ารายละเอียดบทความ",
+                "description": "",
+                "variable": "pt_article_page",
+                "type": "stylePage",
+                "value": "",
+                "extra": ""
+            },
+            "pt_view_width": {
+                "displayorder": "41",
+                "title": "ความกว้างพื้นที่อ่านเนื้อหา",
+                "description": "ความกว้างสูงสุดของเนื้อหาบทความ หน่วย px ค่าเริ่มต้น 760",
+                "variable": "pt_view_width",
+                "type": "number",
+                "value": "760",
+                "extra": ""
+            },
+            "pt_view_meta": {
+                "displayorder": "42",
+                "title": "แถบข้อมูลบทความ",
+                "description": "แสดงข้อมูลเวลาเผยแพร่ ผู้เขียน ยอดเข้าชม และความคิดเห็นหรือไม่",
+                "variable": "pt_view_meta",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_view_author": {
+                "displayorder": "43",
+                "title": "นามบัตรผู้เขียน",
+                "description": "แสดงการ์ดข้อมูลผู้เขียนไว้ใต้เนื้อหาบทความ",
+                "variable": "pt_view_author",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_view_share": {
+                "displayorder": "44",
+                "title": "รายการโปรดและแชร์",
+                "description": "แสดงปุ่มเพิ่มในรายการโปรด แชร์ และเชิญเพื่อน",
+                "variable": "pt_view_share",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_view_prevnext": {
+                "displayorder": "45",
+                "title": "บทความก่อนหน้า/ถัดไป",
+                "description": "แสดงลิงก์นำทางไปยังบทความก่อนหน้าและถัดไป",
+                "variable": "pt_view_prevnext",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_view_tags": {
+                "displayorder": "46",
+                "title": "แท็กบทความ",
+                "description": "แสดงแท็กของบทความ",
+                "variable": "pt_view_tags",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_view_related": {
+                "displayorder": "47",
+                "title": "บทความที่เกี่ยวข้อง",
+                "description": "แสดงรายการบทความแนะนำที่เกี่ยวข้อง",
+                "variable": "pt_view_related",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_view_comment": {
+                "displayorder": "48",
+                "title": "ความคิดเห็นบทความ",
+                "description": "แสดงส่วนความคิดเห็น (ควบคุมร่วมกับการตั้งค่า “อนุญาตให้แสดงความคิดเห็น” ของหมวดหมู่)",
+                "variable": "pt_view_comment",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_view_sidebar": {
+                "displayorder": "49",
+                "title": "แถบด้านข้างบทความ",
+                "description": "แสดงแถบด้านขวาในหน้าบทความหรือไม่",
+                "variable": "pt_view_sidebar",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_footer_page": {
+                "displayorder": "50",
+                "title": "ส่วนท้ายเว็บไซต์",
+                "description": "",
+                "variable": "pt_footer_page",
+                "type": "stylePage",
+                "value": "",
+                "extra": ""
+            },
+            "pt_footer_about": {
+                "displayorder": "51",
+                "title": "คำแนะนำเว็บไซต์ส่วนท้าย",
+                "description": "ข้อความแนะนำสั้น ๆ ที่แสดงในคอลัมน์แรกของส่วนท้าย",
+                "variable": "pt_footer_about",
+                "type": "textarea",
+                "value": "เนื้อหาบนเว็บไซต์นี้ดูแลโดยทีมบรรณาธิการ หากต้องการนำไปเผยแพร่ต่อกรุณาติดต่อขออนุญาต",
+                "extra": ""
+            },
+            "pt_footer_links": {
+                "displayorder": "52",
+                "title": "ลิงก์ส่วนท้าย",
+                "description": "หนึ่งลิงก์ต่อหนึ่งบรรทัด รูปแบบ: ชื่อ|ลิงก์ เช่น เกี่ยวกับเรา|about.php",
+                "variable": "pt_footer_links",
+                "type": "textarea",
+                "value": "เกี่ยวกับเรา|about.php\nติดต่อเรา|contact.php\nคำแนะนำการส่งบทความ|portal.php?mod=portalcp&ac=article",
+                "extra": ""
+            },
+            "pt_footer_qr": {
+                "displayorder": "53",
+                "title": "คิวอาร์โค้ดส่วนท้าย",
+                "description": "อัปโหลดรูปภาพคิวอาร์โค้ด เว้นว่างไว้หากไม่ต้องการแสดง",
+                "variable": "pt_footer_qr",
+                "type": "uploadimage",
+                "value": "",
+                "extra": ""
+            },
+            "pt_footer_qrtext": {
+                "displayorder": "54",
+                "title": "ข้อความอธิบายคิวอาร์โค้ด",
+                "description": "ข้อความอธิบายที่แสดงใต้คิวอาร์โค้ด",
+                "variable": "pt_footer_qrtext",
+                "type": "text",
+                "value": "สแกนเพื่อติดตาม",
+                "extra": ""
+            },
+            "pt_footer_copyright": {
+                "displayorder": "55",
+                "title": "ข้อความลิขสิทธิ์ส่วนท้าย",
+                "description": "เว้นว่างไว้เพื่อแสดงข้อมูลลิขสิทธิ์เริ่มต้นของระบบ",
+                "variable": "pt_footer_copyright",
+                "type": "text",
+                "value": "",
+                "extra": ""
+            },
+            "pt_footer_top": {
+                "displayorder": "56",
+                "title": "ปุ่มกลับขึ้นด้านบน",
+                "description": "แสดงปุ่มกลับขึ้นด้านบนที่มุมขวาล่าง",
+                "variable": "pt_footer_top",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_member_page": {
+                "displayorder": "60",
+                "title": "ศูนย์ผู้ใช้",
+                "description": "",
+                "variable": "pt_member_page",
+                "type": "stylePage",
+                "value": "",
+                "extra": ""
+            },
+            "pt_space_cover": {
+                "displayorder": "61",
+                "title": "ภาพปกหน้าข้อมูลส่วนตัว",
+                "description": "ใช้พื้นที่ภาพปกโทนสีเข้มที่ด้านบนของหน้าข้อมูลส่วนตัว",
+                "variable": "pt_space_cover",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_space_side": {
+                "displayorder": "62",
+                "title": "แถบด้านข้างหน้าข้อมูลส่วนตัว",
+                "description": "แสดงการ์ดทางลัดการจัดการทางด้านขวาของหน้าข้อมูลส่วนตัว",
+                "variable": "pt_space_side",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_notice_style": {
+                "displayorder": "63",
+                "title": "รูปแบบรายการแจ้งเตือน",
+                "description": "รูปแบบการแสดงรายการในหน้าแจ้งเตือนข้อความ",
+                "variable": "pt_notice_style",
+                "type": "select",
+                "value": "1",
+                "extra": "1 = รายการแบบการ์ด\n2 = ไทม์ไลน์แบบกระชับ"
+            },
+            "pt_extra_page": {
+                "displayorder": "70",
+                "title": "ขั้นสูง",
+                "description": "",
+                "variable": "pt_extra_page",
+                "type": "stylePage",
+                "value": "",
+                "extra": ""
+            },
+            "pt_custom_css": {
+                "displayorder": "71",
+                "title": "CSS ที่กำหนดเอง",
+                "description": "สไตล์ที่กำหนดเองซึ่งจะเพิ่มเข้าไปในหน้าเว็บ ใช้เฉพาะเมื่อต้องการปรับแต่งอย่างละเอียด",
+                "variable": "pt_custom_css",
+                "type": "textarea",
+                "value": "",
+                "extra": ""
+            }
+        },
+        "diy": []
+    }
+}

@@ -178,10 +178,12 @@ textarea {font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 .txtnobd{cursor:pointer; }
 .radio, .checkbox, .pr, .pc { border:none; background:none; vertical-align:middle;margin-right: 4px; margin-left: 4px; }
 .btn{ margin:10px; border:0; padding:7px 18px; background:var(--admincp-color); color:var(--admincp-ff); cursor:pointer; vertical-align:middle; border-radius:var(--admincp-radius-s); box-shadow:0 1px 3px rgba(var(--root-base-value), 0.2); transition:opacity .2s, box-shadow .2s, transform .1s; }
+a.btn { margin: 0; padding: 8px 8px; } /*discuzth*/
 .btn:hover { text-decoration:none; opacity:0.88; box-shadow:0 2px 6px rgba(var(--root-base-value), 0.25); }
 .btn:focus { outline:0; box-shadow:0 0 0 3px rgba(var(--root-base-value), 0.15); }
 .btn:active { transform:translateY(1px); opacity:0.95; }
 .btn_big { display: inline-block; width: 90px; height: 30px; line-height: 30px; text-align: center; background: url(btn_big.png) no-repeat 0 0; font-size: 18px; font-weight: 700; color:  var(--admincp-ff); }
+a#checking.btn_big { font-size: 14px; } /*discuzth*/
 .btn_big:hover { text-decoration: none; }
 .uploadbtn{ width:250px; border-color:var(--admincp-fc); }
 .line { border-bottom: 1px solid #0F0; }

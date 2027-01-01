@@ -1,0 +1,55 @@
+{
+    "id": "note",
+    "name": "โหมดบล็อกไดอารี่",
+    "description": "รูปแบบบล็อกที่ใช้ไดอารี่ส่วนตัวเป็นแหล่งเนื้อหา: หน้าแรกแสดงฟีดไดอารี่ทั้งเว็บไซต์ มีรายการไดอารี่ รายละเอียด และความคิดเห็น ใช้ธีมสไตล์สมุดบันทึกทั้งบนเดสก์ท็อปและมือถือ",
+    "version": "1.0.0",
+    "compat": {
+        "discuz": ">=X5.0"
+    },
+    "scope": "site",
+    "front": {
+        "type": "app",
+        "target": "home.php?mod=space&do=blog&view=all",
+        "title": "ไดอารี่"
+    },
+    "skin": {
+        "dir": "discuz_note",
+        "assign": true,
+        "mobile": true,
+        "optional": false
+    },
+    "modules": {
+        "blog": 1
+    },
+    "nav": {
+        "upsert": [
+            {
+                "key": "blog-home",
+                "name": "ไดอารี่",
+                "title": "Blog",
+                "url": "home.php?mod=space&do=blog&view=all",
+                "navtype": 0,
+                "type": 1,
+                "available": 1,
+                "displayorder": 2
+            }
+        ]
+    },
+    "settings": {
+        "blogstatus": "1"
+    },
+    "data": [],
+    "requires": {
+        "modules": [
+            "blog"
+        ]
+    },
+    "teardown": {
+        "data": "keep",
+        "nav": "restore",
+        "skin": "keep"
+    },
+    "mobile": {
+        "strategy": "touch"
+    }
+}

@@ -1,0 +1,993 @@
+{
+    "Title": "Discuz! Style",
+    "Version": "X5.0",
+    "Time": "2026-11-24 00:00",
+    "From": "Discuz!",
+    "Data": {
+        "styleid": "0",
+        "name": "เทมเพลตชุมชนขนาดย่อม X5",
+        "desc": "ธีมชุมชนขนาดย่อมสไตล์กระดาษ: รองรับการตั้งค่าโทนสี ฟอนต์ ความกว้างเนื้อหา การโพสต์แบบป๊อปอัป/กล่องโพสต์ในหน้า การเปิด-ปิดโมดูลและข้อความส่วนหัว-ส่วนท้ายผ่านระบบหลังบ้าน ออกแบบใหม่เน้นการโพสต์สเตตัส ฟีดข่าว ความคิดเห็นยอดนิยม และการแสดงความคิดเห็น แสดงผลสอดคล้องกันทั้งเดสก์ท็อปและมือถือ",
+        "available": "1",
+        "templateid": "0",
+        "extstyle": "",
+        "version": "X5.0",
+        "tplname": "เทมเพลตชุมชนขนาดย่อม X5",
+        "directory": ".\/template\/discuz_doing",
+        "copyright": "Discuz!",
+        "style": {
+            "menuhoverbgcolor": "#2e6b56",
+            "menucurbgcolor": "#2e6b56",
+            "lightlink": "#79847d",
+            "floatbgcolor": "#fffefb",
+            "dropmenubgcolor": "#fffefb",
+            "floatmaskbgcolor": "#161a18",
+            "dropmenuborder": "#e6e2d8",
+            "specialbg": "#e8f0ea",
+            "specialborder": "#d9e6dd",
+            "commonbg": "#fffefb",
+            "commonborder": "#e6e2d8",
+            "inputbg": "#fffefb",
+            "stypeid": "1",
+            "inputborderdarkcolor": "#d9d4c7",
+            "headerbgcolor": "",
+            "headerborder": "0",
+            "sidebgcolor": "#f0eee7",
+            "msgfontsize": "15px",
+            "bgcolor": "#f5f3ed",
+            "noticetext": "#2e6b56",
+            "highlightlink": "#1c4738",
+            "link": "#161a18",
+            "lighttext": "#79847d",
+            "midtext": "#5c6a62",
+            "tabletext": "#161a18",
+            "smfontsize": "12px",
+            "threadtitlefont": "\"Noto Serif SC\",\"Songti SC\",Georgia,'Microsoft Yahei',serif",
+            "threadtitlefontsize": "18px",
+            "smfont": "Tahoma,Helvetica,'Microsoft Yahei',sans-serif",
+            "titlebgcolor": "#f0eee7",
+            "fontsize": "15px\/1.75",
+            "font": "-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft Yahei',sans-serif",
+            "styleimgdir": "template\/discuz_doing\/static\/",
+            "imgdir": "",
+            "boardimg": "logo.svg",
+            "searchimg": "",
+            "touchimg": "",
+            "available": "",
+            "headertext": "#161a18",
+            "footertext": "#79847d",
+            "menubgcolor": "#161a18",
+            "menutext": "#f5f3ed",
+            "menuhovertext": "#ffffff",
+            "wrapbg": "#fffefb",
+            "wrapbordercolor": "#e6e2d8",
+            "contentwidth": "1240px",
+            "contentseparate": "#f0eee7",
+            "inputborder": "#d9d4c7",
+            "btnbg": "#2e6b56",
+            "btntxt": "#ffffff",
+            "btnbga": "#1c4738",
+            "btntxta": "#ffffff"
+        },
+        "var": {
+            "template": {
+                "displayorder": "0",
+                "title": "ตั้งค่าพื้นฐาน",
+                "description": "",
+                "variable": "template",
+                "type": "stylePage",
+                "value": "",
+                "extra": ""
+            },
+            "basic_color": {
+                "displayorder": "1",
+                "title": "โทนสี",
+                "description": "",
+                "variable": "basic_color",
+                "type": "styleTitle",
+                "value": "",
+                "extra": ""
+            },
+            "color_accent": {
+                "displayorder": "2",
+                "title": "สีเน้นหลักของธีม",
+                "description": "สีหลักที่ใช้กับปุ่ม ลิงก์ และสถานะที่ถูกเลือก",
+                "variable": "color_accent",
+                "type": "color",
+                "value": "#2e6b56",
+                "extra": ""
+            },
+            "color_accent_strong": {
+                "displayorder": "3",
+                "title": "สีเน้นโทนเข้ม",
+                "description": "ใช้เมื่อวางเมาส์เหนือปุ่มและการเน้นหัวข้อ",
+                "variable": "color_accent_strong",
+                "type": "color",
+                "value": "#1c4738",
+                "extra": ""
+            },
+            "color_accent_soft": {
+                "displayorder": "4",
+                "title": "สีพื้นหลังโทนอ่อนของสีเน้น",
+                "description": "พื้นหลังสำหรับแท็ก กล่องคำแนะนำ และปุ่มสีอ่อน",
+                "variable": "color_accent_soft",
+                "type": "color",
+                "value": "#e8f0ea",
+                "extra": ""
+            },
+            "color_bg": {
+                "displayorder": "5",
+                "title": "สีพื้นหลังหน้าเว็บ",
+                "description": "",
+                "variable": "color_bg",
+                "type": "color",
+                "value": "#f5f3ed",
+                "extra": ""
+            },
+            "color_bg_deep": {
+                "displayorder": "6",
+                "title": "สีพื้นหลังหน้าเว็บโทนเข้ม",
+                "description": "สีพื้นหลังเมื่อวางเมาส์เหนือและพื้นที่แบ่งส่วน",
+                "variable": "color_bg_deep",
+                "type": "color",
+                "value": "#eeece4",
+                "extra": ""
+            },
+            "color_surface": {
+                "displayorder": "7",
+                "title": "สีพื้นหลังการ์ด",
+                "description": "",
+                "variable": "color_surface",
+                "type": "color",
+                "value": "#fffefb",
+                "extra": ""
+            },
+            "color_surface_2": {
+                "displayorder": "8",
+                "title": "สีพื้นหลังโทนอ่อนในการ์ด",
+                "description": "ช่องกรอกข้อมูล แถบเครื่องมือ และการ์ดรอง",
+                "variable": "color_surface_2",
+                "type": "color",
+                "value": "#faf8f2",
+                "extra": ""
+            },
+            "color_ink": {
+                "displayorder": "9",
+                "title": "สีตัวอักษรหลัก",
+                "description": "",
+                "variable": "color_ink",
+                "type": "color",
+                "value": "#161a18",
+                "extra": ""
+            },
+            "color_muted": {
+                "displayorder": "10",
+                "title": "สีตัวอักษรรอง",
+                "description": "",
+                "variable": "color_muted",
+                "type": "color",
+                "value": "#79847d",
+                "extra": ""
+            },
+            "color_line": {
+                "displayorder": "11",
+                "title": "สีเส้นขอบ",
+                "description": "",
+                "variable": "color_line",
+                "type": "color",
+                "value": "#e6e2d8",
+                "extra": ""
+            },
+            "color_line_soft": {
+                "displayorder": "12",
+                "title": "สีเส้นขอบโทนอ่อน",
+                "description": "เส้นแบ่งและเส้นคั่นภายใน",
+                "variable": "color_line_soft",
+                "type": "color",
+                "value": "#efede6",
+                "extra": ""
+            },
+            "color_line_strong": {
+                "displayorder": "13",
+                "title": "สีเส้นขอบโทนเข้ม",
+                "description": "กรอบเส้นประและเส้นขอบเน้น",
+                "variable": "color_line_strong",
+                "type": "color",
+                "value": "#d9d4c7",
+                "extra": ""
+            },
+            "color_footer_bg": {
+                "displayorder": "14",
+                "title": "สีพื้นหลังส่วนท้ายบนคอมพิวเตอร์",
+                "description": "สีพื้นหลังส่วนท้ายโทนเข้ม",
+                "variable": "color_footer_bg",
+                "type": "color",
+                "value": "#141917",
+                "extra": ""
+            },
+            "color_footer_text": {
+                "displayorder": "15",
+                "title": "สีตัวอักษรส่วนท้ายบนคอมพิวเตอร์",
+                "description": "สีตัวอักษรพื้นฐานสำหรับส่วนท้ายโทนเข้ม",
+                "variable": "color_footer_text",
+                "type": "color",
+                "value": "#b6c1ba",
+                "extra": ""
+            },
+            "basic_font": {
+                "displayorder": "16",
+                "title": "ฟอนต์และขนาด",
+                "description": "",
+                "variable": "basic_font",
+                "type": "styleTitle",
+                "value": "",
+                "extra": ""
+            },
+            "font_display": {
+                "displayorder": "17",
+                "title": "ฟอนต์หัวข้อ",
+                "description": "ค่า font-family สำหรับหัวข้อแบบมีเชิง เว้นว่างไว้เพื่อใช้ค่าเริ่มต้น",
+                "variable": "font_display",
+                "type": "text",
+                "value": "\"Noto Serif SC\",\"Songti SC\",\"STSong\",Georgia,\"Times New Roman\",\"SimSun\",serif",
+                "extra": ""
+            },
+            "radius_card": {
+                "displayorder": "18",
+                "title": "ความโค้งมนของการ์ด",
+                "description": "หน่วย px แนะนำ 12-28",
+                "variable": "radius_card",
+                "type": "number",
+                "value": "22",
+                "extra": ""
+            },
+            "pc_content_width": {
+                "displayorder": "19",
+                "title": "ความกว้างเนื้อหาบนคอมพิวเตอร์",
+                "description": "หน่วย px แนะนำ 1120-1440",
+                "variable": "pc_content_width",
+                "type": "number",
+                "value": "1240",
+                "extra": ""
+            },
+            "basic_copy": {
+                "displayorder": "20",
+                "title": "ข้อความทั่วไป",
+                "description": "",
+                "variable": "basic_copy",
+                "type": "styleTitle",
+                "value": "",
+                "extra": ""
+            },
+            "txt_site_sub": {
+                "displayorder": "21",
+                "title": "คำโปรยแบรนด์",
+                "description": "ข้อความภาษาอังกฤษขนาดเล็กที่แสดงใต้ชื่อเว็บไซต์",
+                "variable": "txt_site_sub",
+                "type": "text",
+                "value": "LIGHT COMMUNITY",
+                "extra": ""
+            },
+            "txt_publish_btn": {
+                "displayorder": "22",
+                "title": "ข้อความปุ่มโพสต์",
+                "description": "ปุ่มส่วนหัวบนคอมพิวเตอร์",
+                "variable": "txt_publish_btn",
+                "type": "text",
+                "value": "เขียนสเตตัส",
+                "extra": ""
+            },
+            "txt_publish_title": {
+                "displayorder": "23",
+                "title": "หัวข้อหน้าโพสต์",
+                "description": "ใช้ร่วมกันทั้งหน้าต่างป๊อปอัป หน้าโพสต์แยก และหน้าโพสต์บนมือถือ",
+                "variable": "txt_publish_title",
+                "type": "text",
+                "value": "เขียนสเตตัสใหม่",
+                "extra": ""
+            },
+            "txt_publish_desc": {
+                "displayorder": "24",
+                "title": "คำอธิบายหน้าโพสต์",
+                "description": "ข้อความอธิบายใต้หัวข้อหน้าโพสต์",
+                "variable": "txt_publish_desc",
+                "type": "textarea",
+                "value": "ข้อความสั้น ๆ รูปภาพสักใบ หรือวิดีโอสักคลิป ล้วนกลายเป็นช่วงเวลานี้บนไทม์ไลน์ได้",
+                "extra": ""
+            },
+            "txt_search_placeholder": {
+                "displayorder": "25",
+                "title": "ข้อความตัวอย่างในช่องค้นหา",
+                "description": "ช่องค้นหาส่วนหัวบนคอมพิวเตอร์และบนมือถือ",
+                "variable": "txt_search_placeholder",
+                "type": "text",
+                "value": "ค้นหาสเตตัส / คำค้นหา",
+                "extra": ""
+            },
+            "pc": {
+                "displayorder": "30",
+                "title": "คอมพิวเตอร์",
+                "description": "",
+                "variable": "pc",
+                "type": "stylePage",
+                "value": "",
+                "extra": ""
+            },
+            "pc_head": {
+                "displayorder": "31",
+                "title": "ส่วนหัว",
+                "description": "",
+                "variable": "pc_head",
+                "type": "styleTitle",
+                "value": "",
+                "extra": ""
+            },
+            "pc_header_fixed": {
+                "displayorder": "32",
+                "title": "ตรึงส่วนหัวด้านบน",
+                "description": "หากปิดใช้งาน ส่วนหัวจะเลื่อนไปตามหน้าเว็บ",
+                "variable": "pc_header_fixed",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_nav_show": {
+                "displayorder": "33",
+                "title": "แสดงเมนูนำทางหลัก",
+                "description": "",
+                "variable": "pc_nav_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_search_show": {
+                "displayorder": "34",
+                "title": "แสดงช่องค้นหาส่วนหัว",
+                "description": "",
+                "variable": "pc_search_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_publish_show": {
+                "displayorder": "35",
+                "title": "แสดงปุ่มโพสต์",
+                "description": "ทางเข้าโพสต์ทางด้านขวาของส่วนหัวบนคอมพิวเตอร์",
+                "variable": "pc_publish_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_publish_popup": {
+                "displayorder": "36",
+                "title": "โพสต์ผ่านหน้าต่างป๊อปอัป",
+                "description": "เลือก “ใช่” เพื่อเปิดหน้าต่างป๊อปอัปเมื่อคลิกปุ่มโพสต์ เลือก “ไม่” เพื่อแสดงกล่องโพสต์ในหน้าสเตตัส โดยทางเข้าโพสต์ทั้งหมดจะเลื่อนโฟกัสไปยังบริเวณนั้น และหน้าที่ไม่มีกล่องโพสต์จะนำไปยังหน้าโพสต์แยก",
+                "variable": "pc_publish_popup",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_notice_show": {
+                "displayorder": "37",
+                "title": "แสดงทางเข้าข้อความ",
+                "description": "ไอคอนแจ้งเตือนที่ส่วนหัวบนคอมพิวเตอร์",
+                "variable": "pc_notice_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_user_menu": {
+                "displayorder": "38",
+                "title": "เมนูดรอปดาวน์ผู้ใช้",
+                "description": "หากปิดใช้งานจะแสดงเฉพาะไอคอนรูปโปรไฟล์",
+                "variable": "pc_user_menu",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_home": {
+                "displayorder": "40",
+                "title": "หน้าสเตตัส",
+                "description": "",
+                "variable": "pc_home",
+                "type": "styleTitle",
+                "value": "",
+                "extra": ""
+            },
+            "pc_hero_show": {
+                "displayorder": "41",
+                "title": "แสดงแบนเนอร์ส่วนบน",
+                "description": "พื้นที่หัวข้อด้านบนของรายการสเตตัส",
+                "variable": "pc_hero_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_hero_stats": {
+                "displayorder": "42",
+                "title": "แสดงสถิติบนแบนเนอร์",
+                "description": "สเตตัส / ผู้บันทึก / อัปเดตวันนี้",
+                "variable": "pc_hero_stats",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_hero_cta_show": {
+                "displayorder": "43",
+                "title": "แสดงปุ่มโพสต์บนแบนเนอร์",
+                "description": "",
+                "variable": "pc_hero_cta_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_hero_title": {
+                "displayorder": "44",
+                "title": "หัวข้อหลักแบนเนอร์",
+                "description": "ไม่รวมส่วนคำเน้น",
+                "variable": "pc_hero_title",
+                "type": "text",
+                "value": "บันทึกช่วงเวลานี้ ",
+                "extra": ""
+            },
+            "pc_hero_title_em": {
+                "displayorder": "45",
+                "title": "คำเน้นบนแบนเนอร์",
+                "description": "ประโยคส่วนหลังที่แสดงด้วยสีหลักของธีม",
+                "variable": "pc_hero_title_em",
+                "type": "text",
+                "value": "มองเห็นกันและกัน",
+                "extra": ""
+            },
+            "pc_hero_desc": {
+                "displayorder": "46",
+                "title": "คำอธิบายแบนเนอร์",
+                "description": "",
+                "variable": "pc_hero_desc",
+                "type": "textarea",
+                "value": "ข้อความสั้น ๆ รูปภาพสักใบ หรือวิดีโอสักคลิป เก็บเรื่องราวประจำวันไว้ที่นี่ พร้อมแวะดูช่วงเวลาที่คนอื่นกำลังพบเจออยู่ในตอนนี้",
+                "extra": ""
+            },
+            "pc_hero_cta_text": {
+                "displayorder": "47",
+                "title": "ข้อความปุ่มแบนเนอร์",
+                "description": "",
+                "variable": "pc_hero_cta_text",
+                "type": "text",
+                "value": "เขียนสเตตัสใหม่",
+                "extra": ""
+            },
+            "pc_hero_cta_sub": {
+                "displayorder": "48",
+                "title": "คำอธิบายปุ่มแบนเนอร์",
+                "description": "",
+                "variable": "pc_hero_cta_sub",
+                "type": "text",
+                "value": "รองรับรูปภาพและวิดีโอ",
+                "extra": ""
+            },
+            "pc_composer_title": {
+                "displayorder": "49",
+                "title": "หัวข้อกล่องโพสต์ในหน้า",
+                "description": "ใช้เมื่อปิดใช้งานการโพสต์ผ่านหน้าต่างป๊อปอัป",
+                "variable": "pc_composer_title",
+                "type": "text",
+                "value": "เขียนอะไรสักหน่อย",
+                "extra": ""
+            },
+            "pc_composer_desc": {
+                "displayorder": "50",
+                "title": "คำอธิบายกล่องโพสต์ในหน้า",
+                "description": "",
+                "variable": "pc_composer_desc",
+                "type": "textarea",
+                "value": "ข้อความสั้น ๆ รูปภาพสักใบ หรือวิดีโอสักคลิป ล้วนกลายเป็นสเตตัสได้",
+                "extra": ""
+            },
+            "pc_toolbar_show": {
+                "displayorder": "51",
+                "title": "แสดงแถบตัวกรอง",
+                "description": "แถบตัวกรองแบบตรึงติดในหน้าสเตตัส",
+                "variable": "pc_toolbar_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_tabs_show": {
+                "displayorder": "52",
+                "title": "แสดงแท็กตัวกรอง",
+                "description": "หากปิดใช้งานจะแสดงเฉพาะสถิติจำนวนรายการ",
+                "variable": "pc_tabs_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_rail_show": {
+                "displayorder": "53",
+                "title": "แสดงแถบด้านขวา",
+                "description": "หากปิดใช้งาน ฟีดข่าวจะขยายเต็มความกว้าง",
+                "variable": "pc_rail_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_rail_stats": {
+                "displayorder": "54",
+                "title": "แถบด้านข้าง: ภาพรวมชุมชน",
+                "description": "",
+                "variable": "pc_rail_stats",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_rail_people": {
+                "displayorder": "55",
+                "title": "แถบด้านข้าง: สมาชิกที่เคลื่อนไหวบ่อย",
+                "description": "",
+                "variable": "pc_rail_people",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_rail_quick": {
+                "displayorder": "56",
+                "title": "แถบด้านข้าง: ทางลัด",
+                "description": "",
+                "variable": "pc_rail_quick",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_rail_promo": {
+                "displayorder": "57",
+                "title": "แถบด้านข้าง: การ์ดโปรโมต",
+                "description": "",
+                "variable": "pc_rail_promo",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_rail_promo_title": {
+                "displayorder": "58",
+                "title": "หัวข้อการ์ดโปรโมต",
+                "description": "",
+                "variable": "pc_rail_promo_title",
+                "type": "text",
+                "value": "เก็บเรื่องราวประจำวันไว้ที่นี่",
+                "extra": ""
+            },
+            "pc_rail_promo_desc": {
+                "displayorder": "59",
+                "title": "คำอธิบายการ์ดโปรโมต",
+                "description": "",
+                "variable": "pc_rail_promo_desc",
+                "type": "textarea",
+                "value": "ไม่ต้องตามกระแส ไม่ต้องเร่งรีบ เขียนความรู้สึกในตอนนี้ ถ่ายแสงสวย ๆ ริมทาง การบันทึกเองก็มีความหมายในตัวมันแล้ว",
+                "extra": ""
+            },
+            "pc_rail_promo_btn": {
+                "displayorder": "60",
+                "title": "ข้อความปุ่มการ์ดโปรโมต",
+                "description": "",
+                "variable": "pc_rail_promo_btn",
+                "type": "text",
+                "value": "โพสต์สเตตัส",
+                "extra": ""
+            },
+            "pc_feed_hot": {
+                "displayorder": "61",
+                "title": "แสดงความคิดเห็นยอดนิยม",
+                "description": "ตัวอย่างความคิดเห็นยอดนิยมในการ์ดสเตตัส",
+                "variable": "pc_feed_hot",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_feed_like": {
+                "displayorder": "62",
+                "title": "แสดงปุ่มถูกใจ",
+                "description": "",
+                "variable": "pc_feed_like",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_feed_share": {
+                "displayorder": "63",
+                "title": "แสดงปุ่มแชร์",
+                "description": "",
+                "variable": "pc_feed_share",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_feed_delete": {
+                "displayorder": "64",
+                "title": "แสดงปุ่มลบ",
+                "description": "มองเห็นได้เฉพาะผู้โพสต์และกลุ่มผู้ดูแลระบบ",
+                "variable": "pc_feed_delete",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "txt_empty_title": {
+                "displayorder": "65",
+                "title": "หัวข้อเมื่อไม่มีข้อมูล",
+                "description": "",
+                "variable": "txt_empty_title",
+                "type": "text",
+                "value": "ยังไม่มีสเตตัส",
+                "extra": ""
+            },
+            "txt_empty_desc": {
+                "displayorder": "66",
+                "title": "คำอธิบายเมื่อไม่มีข้อมูล",
+                "description": "",
+                "variable": "txt_empty_desc",
+                "type": "textarea",
+                "value": "พื้นที่นี้ยังรอสเตตัสแรกอยู่ มาเป็นคนแรกที่ฝากช่วงเวลานี้ไว้กันเถอะ",
+                "extra": ""
+            },
+            "pc_footer": {
+                "displayorder": "70",
+                "title": "ส่วนท้าย",
+                "description": "",
+                "variable": "pc_footer",
+                "type": "styleTitle",
+                "value": "",
+                "extra": ""
+            },
+            "pc_footer_show": {
+                "displayorder": "71",
+                "title": "แสดงส่วนท้าย",
+                "description": "",
+                "variable": "pc_footer_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_footer_dark": {
+                "displayorder": "72",
+                "title": "ส่วนท้ายโทนเข้ม",
+                "description": "หากปิดใช้งานจะใช้ส่วนท้ายโทนสว่าง",
+                "variable": "pc_footer_dark",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_footer_cols": {
+                "displayorder": "73",
+                "title": "แสดงคอลัมน์ลิงก์ส่วนท้าย",
+                "description": "สามคอลัมน์: สเตตัส / มีส่วนร่วม / เว็บไซต์",
+                "variable": "pc_footer_cols",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_footer_legal": {
+                "displayorder": "74",
+                "title": "แสดงลิขสิทธิ์และเลขทะเบียนเว็บไซต์",
+                "description": "",
+                "variable": "pc_footer_legal",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_footer_debug": {
+                "displayorder": "75",
+                "title": "แสดงข้อมูลดีบัก",
+                "description": "Processed in / queries",
+                "variable": "pc_footer_debug",
+                "type": "radio",
+                "value": "0",
+                "extra": ""
+            },
+            "txt_footer_desc": {
+                "displayorder": "76",
+                "title": "คำอธิบายเว็บไซต์ส่วนท้าย",
+                "description": "รองรับตัวแปร {bbname}",
+                "variable": "txt_footer_desc",
+                "type": "textarea",
+                "value": "บันทึกช่วงเวลานี้ พร้อมมองเห็นกันและกัน ที่นี่คือชุมชนขนาดย่อมของ {bbname} ใช้ข้อความสั้น ๆ และภาพถ่ายในชีวิตประจำวัน เพื่อเก็บเรื่องราวชีวิตไว้บนไทม์ไลน์เดียวกัน",
+                "extra": ""
+            },
+            "txt_footer_quote": {
+                "displayorder": "77",
+                "title": "คำคมส่วนท้าย",
+                "description": "เว้นว่างไว้หากไม่ต้องการแสดง",
+                "variable": "txt_footer_quote",
+                "type": "text",
+                "value": "“ เมื่อเขียนเรื่องราวประจำวันลงไป มันจะไม่ใช่แค่เรื่องธรรมดาอีกต่อไป ”",
+                "extra": ""
+            },
+            "mobile": {
+                "displayorder": "80",
+                "title": "มือถือ",
+                "description": "",
+                "variable": "mobile",
+                "type": "stylePage",
+                "value": "",
+                "extra": ""
+            },
+            "m_page": {
+                "displayorder": "81",
+                "title": "หน้าเว็บ",
+                "description": "",
+                "variable": "m_page",
+                "type": "styleTitle",
+                "value": "",
+                "extra": ""
+            },
+            "m_title": {
+                "displayorder": "82",
+                "title": "ชื่อหน้าเว็บ",
+                "description": "ชื่อแถบด้านบนของหน้ารายการสเตตัส",
+                "variable": "m_title",
+                "type": "text",
+                "value": "สเตตัส",
+                "extra": ""
+            },
+            "m_title_sub": {
+                "displayorder": "83",
+                "title": "คำโปรยหน้าเว็บ",
+                "description": "",
+                "variable": "m_title_sub",
+                "type": "text",
+                "value": "เรื่องราวและแรงบันดาลใจในตอนนี้",
+                "extra": ""
+            },
+            "m_detail_title": {
+                "displayorder": "84",
+                "title": "ชื่อหน้ารายละเอียด",
+                "description": "",
+                "variable": "m_detail_title",
+                "type": "text",
+                "value": "รายละเอียดสเตตัส",
+                "extra": ""
+            },
+            "m_search_show": {
+                "displayorder": "85",
+                "title": "แสดงการค้นหา",
+                "description": "ปุ่มและแถบค้นหาที่แถบด้านบน",
+                "variable": "m_search_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "m_notice_show": {
+                "displayorder": "86",
+                "title": "แสดงทางเข้าข้อความ",
+                "description": "ไอคอนข้อความที่แถบด้านบน",
+                "variable": "m_notice_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "m_hero_show": {
+                "displayorder": "87",
+                "title": "แสดงส่วนหัวหน้าแรก",
+                "description": "",
+                "variable": "m_hero_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "m_hero_stats": {
+                "displayorder": "88",
+                "title": "แสดงสถิติส่วนหัวหน้าแรก",
+                "description": "",
+                "variable": "m_hero_stats",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "m_hero_title": {
+                "displayorder": "89",
+                "title": "หัวข้อหลักส่วนหัวหน้าแรก",
+                "description": "",
+                "variable": "m_hero_title",
+                "type": "text",
+                "value": "บันทึกช่วงเวลานี้ ",
+                "extra": ""
+            },
+            "m_hero_title_em": {
+                "displayorder": "90",
+                "title": "คำเน้นส่วนหัวหน้าแรก",
+                "description": "",
+                "variable": "m_hero_title_em",
+                "type": "text",
+                "value": "มองเห็นกันและกัน",
+                "extra": ""
+            },
+            "m_hero_desc": {
+                "displayorder": "91",
+                "title": "คำอธิบายส่วนหัวหน้าแรก",
+                "description": "",
+                "variable": "m_hero_desc",
+                "type": "textarea",
+                "value": "ข้อความสั้น ๆ รูปภาพสักใบ หรือวิดีโอสักคลิป เก็บเรื่องราวประจำวันไว้ที่นี่ พร้อมดูช่วงเวลาที่คนอื่นกำลังพบเจออยู่ในตอนนี้",
+                "extra": ""
+            },
+            "m_tabs_show": {
+                "displayorder": "92",
+                "title": "แสดงแท็กตัวกรอง",
+                "description": "",
+                "variable": "m_tabs_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "m_tab_all": {
+                "displayorder": "93",
+                "title": "แท็บ: ทั้งหมด",
+                "description": "",
+                "variable": "m_tab_all",
+                "type": "text",
+                "value": "ทั้งหมด",
+                "extra": ""
+            },
+            "m_tab_me": {
+                "displayorder": "94",
+                "title": "แท็บ: สเตตัสของฉัน",
+                "description": "",
+                "variable": "m_tab_me",
+                "type": "text",
+                "value": "สเตตัสของฉัน",
+                "extra": ""
+            },
+            "m_tab_follow": {
+                "displayorder": "95",
+                "title": "แท็บ: กำลังติดตาม",
+                "description": "",
+                "variable": "m_tab_follow",
+                "type": "text",
+                "value": "กำลังติดตาม",
+                "extra": ""
+            },
+            "m_tab_we": {
+                "displayorder": "96",
+                "title": "แท็บ: เพื่อน",
+                "description": "",
+                "variable": "m_tab_we",
+                "type": "text",
+                "value": "สเตตัสเพื่อน",
+                "extra": ""
+            },
+            "m_feed": {
+                "displayorder": "100",
+                "title": "การโพสต์และฟีดข่าว",
+                "description": "",
+                "variable": "m_feed",
+                "type": "styleTitle",
+                "value": "",
+                "extra": ""
+            },
+            "m_composer_show": {
+                "displayorder": "101",
+                "title": "แสดงกล่องโพสต์ในหน้า",
+                "description": "พื้นที่โพสต์ด่วนในหน้ารายการสเตตัส",
+                "variable": "m_composer_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "m_composer_title": {
+                "displayorder": "102",
+                "title": "หัวข้อกล่องโพสต์ในหน้า",
+                "description": "",
+                "variable": "m_composer_title",
+                "type": "text",
+                "value": "เขียนอะไรสักหน่อย",
+                "extra": ""
+            },
+            "m_composer_desc": {
+                "displayorder": "103",
+                "title": "คำอธิบายกล่องโพสต์ในหน้า",
+                "description": "",
+                "variable": "m_composer_desc",
+                "type": "text",
+                "value": "ข้อความสั้น ๆ รูปภาพสักใบ หรือวิดีโอสักคลิป",
+                "extra": ""
+            },
+            "m_fab_show": {
+                "displayorder": "104",
+                "title": "แสดงปุ่มโพสต์ที่แถบด้านล่าง",
+                "description": "ปุ่มโพสต์แบบลอยตรงกลางเมนูนำทางด้านล่าง",
+                "variable": "m_fab_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "m_feed_hot": {
+                "displayorder": "105",
+                "title": "แสดงความคิดเห็นยอดนิยม",
+                "description": "",
+                "variable": "m_feed_hot",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "m_feed_like": {
+                "displayorder": "106",
+                "title": "แสดงปุ่มถูกใจ",
+                "description": "",
+                "variable": "m_feed_like",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "m_feed_share": {
+                "displayorder": "107",
+                "title": "แสดงปุ่มแชร์",
+                "description": "",
+                "variable": "m_feed_share",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "m_feed_delete": {
+                "displayorder": "108",
+                "title": "แสดงปุ่มลบ",
+                "description": "มองเห็นได้เฉพาะผู้โพสต์และกลุ่มผู้ดูแลระบบ",
+                "variable": "m_feed_delete",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "m_nav": {
+                "displayorder": "110",
+                "title": "เมนูนำทางด้านล่าง",
+                "description": "",
+                "variable": "m_nav",
+                "type": "styleTitle",
+                "value": "",
+                "extra": ""
+            },
+            "m_nav_show": {
+                "displayorder": "111",
+                "title": "แสดงเมนูนำทางด้านล่าง",
+                "description": "หากปิดใช้งาน หน้าเว็บจะไม่แสดงเมนูนำทางด้านล่าง",
+                "variable": "m_nav_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "m_nav_home": {
+                "displayorder": "112",
+                "title": "เมนูนำทาง: สเตตัส",
+                "description": "",
+                "variable": "m_nav_home",
+                "type": "text",
+                "value": "สเตตัส",
+                "extra": ""
+            },
+            "m_nav_discover": {
+                "displayorder": "113",
+                "title": "เมนูนำทาง: สำรวจ",
+                "description": "",
+                "variable": "m_nav_discover",
+                "type": "text",
+                "value": "สำรวจ",
+                "extra": ""
+            },
+            "m_nav_message": {
+                "displayorder": "114",
+                "title": "เมนูนำทาง: ข้อความ",
+                "description": "",
+                "variable": "m_nav_message",
+                "type": "text",
+                "value": "ข้อความ",
+                "extra": ""
+            },
+            "m_nav_me": {
+                "displayorder": "115",
+                "title": "เมนูนำทาง: โปรไฟล์",
+                "description": "",
+                "variable": "m_nav_me",
+                "type": "text",
+                "value": "โปรไฟล์",
+                "extra": ""
+            }
+        },
+        "diy": []
+    }
+}

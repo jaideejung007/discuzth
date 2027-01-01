@@ -47,6 +47,7 @@ $lang =
 	'menu_setting_access' => 'ลงทะเบียนและเข้าชม',
 	'menu_setting_customnav' => 'ตั้งค่าเมนูนำทาง',
 	'menu_setting_styles' => 'ตั้งค่าการแสดงผล',
+	'menu_setting_modes' => 'โหมดเว็บไซต์',
 	'menu_setting_optimize' => 'เพิ่มประสิทธิภาพระบบ',
 	'menu_setting_seo' => 'ตั้งค่า SEO',
 	'menu_setting_functions' => 'ฟังก์ชันเว็บไซต์',

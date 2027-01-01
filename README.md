@@ -1,6 +1,6 @@
 <div align="center">
 
-[<img src="https://raw.githubusercontent.com/jaideejung007/discuzth/v3.5/upload/static/image/common/logo.svg" width="250"/>](logo.svg)
+[<img src="https://raw.githubusercontent.com/jaideejung007/discuzth/MitFrame/upload/static/image/common/logo.svg" width="250"/>](logo.svg)
 
 # Discuz! TH - สร้างชุมชนออนไลน์และเว็บบอร์ดของคุณเอง
 
@@ -36,7 +36,7 @@
 เพื่อให้การติดตั้งและอัปเกรดเป็นไปอย่างราบรื่น ผู้ดูแลระบบควรตรวจสอบความพร้อมและรายละเอียดสำคัญดังนี้
 
 * **ความต้องการของระบบ (Environment Requirements):**
-    * **PHP:** รองรับเวอร์ชัน **8.0 ขึ้นไป** เท่านั้น (รองรับสูงสุดถึง PHP 8.4)
+    * **PHP:** รองรับเวอร์ชัน **8.0 ขึ้นไป** เท่านั้น (แนะนำเวอร์ชัน 8.2 และรองรับสูงสุดถึง PHP 8.4)
     * **MySQL:** แนะนำเวอร์ชัน **5.7 ขึ้นไป** หรือ 8.0 เพื่อประสิทธิภาพการทำงานสูงสุด
     * **Nginx:** แนะนำให้ใช้เวอร์ชันล่าสุดเพื่อความปลอดภัย
     * **Extensions:** จำเป็นต้องเปิดใช้งาน `PHP zip`, `opcache` และ `redis`
